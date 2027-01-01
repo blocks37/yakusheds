@@ -506,11 +506,17 @@
     <p><code data-huella></code></p>
     <p>En Windows se obtiene con <code>certutil -hashfile YakuSheds-0.7.0-instalador.exe SHA256</code>.</p>
   </details>
-  <aside id="donar" hidden>
-    <h3>Apoyar el proyecto</h3>
-    <p>YakuSheds es gratis. Si te ahorró trabajo, puedes ayudar a que siga.</p>
-    <a class="boton claro" id="paypal" hidden>Donar con PayPal</a>
-    <figure id="yape" hidden><img alt="Código QR para donar con Yape o Plin" width="220" height="220"><figcaption>Yape o Plin, desde el celular</figcaption></figure>
+  <aside id="donar" aria-labelledby="donar-t" hidden>
+    <div class="apoyo">
+      <h3 id="donar-t">Apoyar el proyecto</h3>
+      <p>YakuSheds es gratis. Si te ahorró trabajo, puedes ayudar a mantenerlo con el monto que quieras.</p>
+      <form id="paypal" action="https://www.paypal.com/donate" method="post" target="_blank" hidden><button class="boton claro" type="submit">Donar con PayPal</button></form>
+    </div>
+    <div class="codigos">
+      <a id="yape" hidden><img alt="Código QR de Yape" width="220" height="220" loading="lazy"><b>Yape</b></a>
+      <a id="plin" hidden><img alt="Código QR de Plin" width="220" height="220" loading="lazy"><b>Plin</b></a>
+      <p>Escanéalo con tu app. Si estás en el celular, tócalo para guardar la imagen.</p>
+    </div>
   </aside>
 </section>
 
@@ -555,6 +561,7 @@
     <a href="https://github.com/blocks37/yakusheds/blob/main/CAMBIOS.md">Registro de cambios</a>
     <a href="https://github.com/blocks37/yakusheds/issues">Avisar de un error</a>
     <a href="https://github.com/blocks37/yakusheds/blob/main/LICENSE">Licencia Apache 2.0</a>
+    <a href="#donar" id="apoya" hidden>Apoyar el proyecto</a>
   </nav>
   <p class="legal">© 2027 Juan Pablo Sebastián Chavarría Castillo. Código con licencia Apache 2.0, sin garantía de ningún tipo. Datos del ejemplo: terreno SRTM (NASA), CAMELS-PE 2.0 (CC BY 4.0), caudales del SENAMHI y PISCOp 3.0 (GPL 3.0). <a href="https://github.com/blocks37/yakusheds/blob/main/datos/LEAME.txt">Citas completas</a>.</p>
 </footer>

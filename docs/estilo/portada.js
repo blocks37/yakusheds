@@ -1,7 +1,7 @@
 // ---------- Lo que se cambia a mano
-// PayPal: su enlace, por ejemplo "https://paypal.me/su-usuario". Yape o Plin: la imagen de su QR, por ejemplo "imagenes/yape.png".
-// Mientras estén vacíos, la página no enseña el recuadro de donaciones.
-const DONAR = { paypal: "", yape: "" };
+// PayPal: el correo de la cuenta, o un enlace como "https://paypal.me/su-usuario". Yape y Plin: la imagen de cada QR.
+// Lo que quede vacío no sale. Si está todo vacío, la página no enseña el recuadro de donaciones.
+const DONAR = { paypal: ["juanchavarriacastillo", "gmail.com"].join("@"), yape: "imagenes/yape.png", plin: "imagenes/plin.png" };
 // Peso y huella de lo que se descarga. Los escribe instalador/publica.py
 const DESCARGA = { instalador: "43 MB", datos: "30 MB", huella: "1267e75a83495ec40c5251dcce0be647bab01c38929818d1673fb2cdaf6c1326" };
 
@@ -20,10 +20,14 @@ const flechas = (bs, ir) => bs.forEach((b, i) => b.addEventListener("keydown", v
 // ---------- Descargas y donaciones
 $$("[data-peso]").forEach(e => { if (DESCARGA[e.dataset.peso]) e.textContent = DESCARGA[e.dataset.peso]; });
 $("[data-huella]").textContent = DESCARGA.huella || "se publica con cada versión";
-if (DONAR.paypal || DONAR.yape) {
-  $("#donar").hidden = false;
-  if (DONAR.paypal) Object.assign($("#paypal"), { href: DONAR.paypal, hidden: false });
-  if (DONAR.yape) { $("#yape").hidden = false; $("#yape img").src = DONAR.yape; }
+if (DONAR.paypal || DONAR.yape || DONAR.plin) {
+  $("#donar").hidden = $("#apoya").hidden = false;
+  if (DONAR.paypal) {
+    const f = $("#paypal"); f.hidden = false;
+    if (DONAR.paypal.includes("@")) for (const [name, value] of Object.entries({ business: DONAR.paypal, item_name: "YakuSheds", no_recurring: "0", currency_code: "USD" })) f.append(Object.assign(document.createElement("input"), { type: "hidden", name, value }));
+    else Object.assign(f, { action: DONAR.paypal, method: "get" });
+  }
+  for (const k of ["yape", "plin"]) if (DONAR[k]) { const a = $("#" + k); Object.assign(a, { href: DONAR[k], download: `YakuSheds-${k}.png`, hidden: false }); $("img", a).src = DONAR[k]; }
 }
 
 // ---------- Menú de pantallas chicas

@@ -249,7 +249,7 @@ La sirve GitHub Pages desde la carpeta `docs` de la rama `main`. Se enciende en 
 | Qué cambiar | Dónde |
 |---|---|
 | Textos, enlaces y orden de la portada | `docs/index.html`. Cada sección tiene su comentario o su `id` |
-| Enlace de PayPal y QR de Yape o Plin | Las primeras líneas de `docs/estilo/portada.js`. Mientras estén vacías, el recuadro de donaciones no sale |
+| PayPal y los QR de Yape y Plin | Las primeras líneas de `docs/estilo/portada.js`. Lo que quede vacío no sale |
 | Colores, tamaños y pantallas chicas | `docs/estilo/portada.css`, con una parte por sección. Las letras y los colores de los manuales, en `tipos.css` y `manual.css` |
 | Menú, avance lateral y entradas al bajar | `docs/estilo/portada.js` |
 | Módulos, etapas, resultados y visor de capturas | `docs/estilo/secciones.js` |
