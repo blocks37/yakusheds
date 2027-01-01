@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Validación · YakuSheds</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="../estilo/manual.css">
+</head>
+<body>
+<a class="salta" href="#texto">Ir al texto</a>
+<div class="barra"><a class="marca" href="../index.html"><img src="logo.svg" alt="" width="30" height="30">YakuSheds</a><div class="der"><a href="../index.html#descargar">Descargar</a><a href="https://github.com/blocks37/yakusheds">Código</a></div></div>
+<div class="c">
+<nav class="lado" aria-label="Manuales"><b>Aprender</b><a href="tutorial-antapucro.html">Tutorial: río Lurín</a><a href="manual-de-usuario.html">Manual de la interfaz</a><a href="instalacion.html">Instalación</a><b>Fundamento</b><a href="guia-cientifica.html">Guía científica</a><a href="calibracion-lurin.html">Calibración con aforos</a><a href="validacion.html" aria-current=page>Validación</a><ul><li><a href="#que-se-comparo">Qué se comparó</a></li><li><a href="#por-metodo">Por método</a></li><li><a href="#sin-caso-numerico-propio">Sin caso numérico propio</a></li><li><a href="#ejemplos-publicados">Ejemplos publicados</a></li><li><a href="#terreno">Terreno</a></li><li><a href="#errores-conocidos-convertidos-en-pruebas">Errores conocidos, convertidos en pruebas</a></li><li><a href="#lo-que-falta-comprobar">Lo que falta comprobar</a></li></ul><b>Para programar</b><a href="python.html">Python</a><a href="manual-de-mantenimiento.html">Mantenimiento</a><a href="compilacion.html">Compilación</a></nav>
+<main id="texto">
+<h1 id="validacion">Validación</h1>
+<p>Versión 0.7.0. Esta página se escribe sola al correr las comparaciones.</p>
+<h2 id="que-se-comparo">Qué se comparó</h2>
+<ul>
+<li><strong>Segunda implementación.</strong> 141 métodos se compararon con otra implementación: una biblioteca ajena cuando existe (SciPy, lmoments3, hydrogr, climate-indices, SALib, pyet y el Fortran de Sacramento del NWS) y, si no, el método programado otra vez en Python. Son 3464 valores.</li>
+<li><strong>Ejemplos publicados.</strong> 38 valores impresos en libros y manuales. 12 se leyeron en la publicación; los demás se anotaron de memoria y falta mirarlos en el libro.</li>
+<li><strong>Terreno.</strong> Figuras con solución conocida y dos cuencas de Lima contra una segunda implementación. La interpolación de estaciones se comparó con SciPy y el balance por celda, con cálculos a mano.</li>
+<li><strong>Conservación.</strong> El volumen de los hidrogramas y el cierre del balance del suelo.</li>
+</ul>
+<p>Una segunda implementación descubre errores de programación. Las dos las escribió el mismo asistente de inteligencia artificial, así que una ecuación mal entendida podría repetirse en ambas. Por eso hay que cotejar cada ecuación con su publicación. Y ninguna de estas pruebas dice si el método sirve para su cuenca: eso se ve con aforos.</p>
+<h2 id="por-metodo">Por método</h2>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th style="text-align: right;">Casos</th>
+<th style="text-align: right;">Valores</th>
+<th style="text-align: right;">Peor diferencia relativa</th>
+<th style="text-align: right;">Tolerancia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estadística descriptiva</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">1 × 10<sup>−11</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Tendencia: Mann-Kendall y Sen</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">7 × 10<sup>−11</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Cambio brusco: Pettitt, t, Welch y F</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">2 × 10<sup>−14</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Riesgo de falla y periodo de retorno</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Regresión simple</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">3 × 10<sup>−11</sup></td>
+<td style="text-align: right;">1 × 10<sup>−5</sup></td>
+</tr>
+<tr>
+<td>Bondad de un modelo: NSE, KGE, PBIAS y otros</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">3 × 10<sup>−14</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Análisis de frecuencia: una distribución con banda</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">866</td>
+<td style="text-align: right;">9 × 10<sup>−6</sup></td>
+<td style="text-align: right;">2 × 10<sup>−4</sup></td>
+</tr>
+<tr>
+<td>Forma de la cuenca</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">6 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Curva hipsométrica</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">7 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Pendiente del cauce principal</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">6 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Red de drenaje</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Tiempo de concentración: diez fórmulas</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">3 × 10<sup>−12</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Escorrentía por número de curva</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Infiltración de Horton</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8 × 10<sup>−10</sup></td>
+<td style="text-align: right;">2 × 10<sup>−5</sup></td>
+</tr>
+<tr>
+<td>Infiltración de Green y Ampt</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3 × 10<sup>−11</sup></td>
+<td style="text-align: right;">2 × 10<sup>−5</sup></td>
+</tr>
+<tr>
+<td>Infiltración de Philip y de Kostiakov-Lewis</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Índice φ</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Método racional</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Caudal instantáneo desde el medio de un día: Fuller</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Racional modificado de Témez</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">4 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Hidrograma unitario del SCS</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">6 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Hidrograma unitario de Clark</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1 × 10<sup>−7</sup></td>
+<td style="text-align: right;">1 × 10<sup>−4</sup></td>
+</tr>
+<tr>
+<td>Hidrograma unitario de Nash</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">3 × 10<sup>−15</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Convolución</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Crecida de diseño</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">4 × 10<sup>−15</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Tránsito de Muskingum</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Tránsito en embalse (Puls modificado)</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Curva cota, área y volumen</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Curva de duración</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Recesión de Maillet</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Separación del caudal base (Eckhardt)</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1 × 10<sup>−15</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Pérdida de suelo: RUSLE</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Sedimento de una crecida: MUSLE</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>ETo de Penman-Monteith FAO-56</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;">1 × 10<sup>−15</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>ETo mensual: cinco métodos sobre los mismos datos</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">2 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Máximos anuales desde una serie diaria</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Serie mensual desde una diaria</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Relleno de un dato faltante</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Doble masa</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Lluvia media de la cuenca</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Polígonos de Thiessen</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">2 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Ajuste de una ecuación IDF</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">5 × 10<sup>−8</sup></td>
+<td style="text-align: right;">1 × 10<sup>−4</sup></td>
+</tr>
+<tr>
+<td>Tabla IDF</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Tormenta de diseño (hietograma)</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">9 × 10<sup>−15</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Balance de humedad del suelo</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Índice de sequía: SPI, SPEI, RDI, SRI, SDI y SSI</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">3 × 10<sup>−7</sup></td>
+<td style="text-align: right;">2 × 10<sup>−2</sup></td>
+</tr>
+<tr>
+<td>GR4J: simular</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4 × 10<sup>−14</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Ley de Darcy</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Pozo en régimen permanente: Thiem y Dupuit</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Descenso de Theis</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">3 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Ensayo de bombeo: Theis y Cooper-Jacob</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2 × 10<sup>−9</sup></td>
+<td style="text-align: right;">1 × 10<sup>−5</sup></td>
+</tr>
+<tr>
+<td>Ensayo de recuperación</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Recarga por fluctuación del nivel</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Recarga por balance del suelo o por cloruros</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2 × 10<sup>−12</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Acuífero y río: balance e intercambio</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2 × 10<sup>−7</sup></td>
+<td style="text-align: right;">2 × 10<sup>−3</sup></td>
+</tr>
+<tr>
+<td>ETP diaria de Oudin, solo con temperatura</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1 × 10<sup>−10</sup></td>
+<td style="text-align: right;">2 × 10<sup>−3</sup></td>
+</tr>
+<tr>
+<td>ETo mensual de Blaney y Criddle (FAO-24)</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">8 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>ETo horaria: ASCE estandarizada</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">7 × 10<sup>−3</sup></td>
+<td style="text-align: right;">8 × 10<sup>−3</sup></td>
+</tr>
+<tr>
+<td>Agua que pide un cultivo: Kc por etapa o Kcb + Ke</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">3 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Rellenar una serie con estaciones vecinas</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">7 × 10<sup>−14</sup></td>
+<td style="text-align: right;">2 × 10<sup>−5</sup></td>
+</tr>
+<tr>
+<td>Homogeneidad: SNHT, Buishand y corrección</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">5 × 10<sup>−2</sup></td>
+<td style="text-align: right;">2 × 10<sup>−1</sup></td>
+</tr>
+<tr>
+<td>Gradiente con la altitud (lluvia orográfica o temperatura)</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">7 × 10<sup>−13</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Series sobre umbral: Pareto generalizada</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">2 × 10<sup>−6</sup></td>
+<td style="text-align: right;">2 × 10<sup>−5</sup></td>
+</tr>
+<tr>
+<td>Análisis regional de frecuencia (momentos L)</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">2 × 10<sup>−1</sup></td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Frecuencia cuando los máximos cambian con los años</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">2 × 10<sup>−8</sup></td>
+<td style="text-align: right;">1 × 10<sup>−4</sup></td>
+</tr>
+<tr>
+<td>Balance hídrico de la cuenca</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">3 × 10<sup>−15</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Caudal ecológico</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">3 × 10<sup>−15</sup></td>
+<td style="text-align: right;">1 × 10<sup>−5</sup></td>
+</tr>
+<tr>
+<td>Oferta y demanda de agua, con escenarios</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Operación de un reservorio: balance, garantía y escenarios</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2 × 10<sup>−9</sup></td>
+<td style="text-align: right;">1 × 10<sup>−5</sup></td>
+</tr>
+<tr>
+<td>Curva de gasto sólido y sedimento del año</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">1 × 10<sup>−15</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Arrastre de fondo</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">9 × 10<sup>−14</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Colmatación de un reservorio</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">3 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>GR5J: simular</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1 × 10<sup>−10</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>GR6J: simular</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1 × 10<sup>−10</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>HBV: simular</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1 × 10<sup>−10</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Modelo de tanques: simular</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9 × 10<sup>−11</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>TOPMODEL: simular</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1 × 10<sup>−10</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Sacramento (SAC-SMA): simular</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1 × 10<sup>−10</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Cuenca partida en subcuencas</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1 × 10<sup>−8</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Nieve por grados-día o CemaNeige</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">3 × 10<sup>−12</sup></td>
+<td style="text-align: right;">1 × 10<sup>−8</sup></td>
+</tr>
+<tr>
+<td>Balance de masa de un glaciar</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">2 × 10<sup>−5</sup></td>
+<td style="text-align: right;">2 × 10<sup>−3</sup></td>
+</tr>
+<tr>
+<td>Balance de energía de la nieve o el hielo</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3 × 10<sup>−15</sup></td>
+<td style="text-align: right;">1 × 10<sup>−5</sup></td>
+</tr>
+<tr>
+<td>Balance de agua de un bofedal o humedal</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5 × 10<sup>−13</sup></td>
+<td style="text-align: right;">1 × 10<sup>−7</sup></td>
+</tr>
+<tr>
+<td>Siembra de agua: qochas y zanjas de infiltración</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1 × 10<sup>−3</sup></td>
+<td style="text-align: right;">2 × 10<sup>−2</sup></td>
+</tr>
+<tr>
+<td>Infiltración de Holtan</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8 × 10<sup>−7</sup></td>
+<td style="text-align: right;">2 × 10<sup>−3</sup></td>
+</tr>
+<tr>
+<td>Percolación bajo las raíces y recarga</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">2 × 10<sup>−12</sup></td>
+<td style="text-align: right;">1 × 10<sup>−8</sup></td>
+</tr>
+<tr>
+<td>Intercepción de la lluvia por las plantas</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">3 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Agua retenida en charcos</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Hidrograma distribuido: ModClark</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1 × 10<sup>−4</sup></td>
+<td style="text-align: right;">2 × 10<sup>−3</sup></td>
+</tr>
+<tr>
+<td>Tránsito por onda cinemática o difusiva</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9 × 10<sup>−5</sup></td>
+<td style="text-align: right;">1 × 10<sup>−2</sup></td>
+</tr>
+<tr>
+<td>Tránsito de Muskingum-Cunge</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3 × 10<sup>−3</sup></td>
+<td style="text-align: right;">1 × 10<sup>−2</sup></td>
+</tr>
+<tr>
+<td>Índice de Palmer: PDSI y PDSI autocalibrado</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">2 × 10<sup>−1</sup></td>
+<td style="text-align: right;">6 × 10<sup>−1</sup></td>
+</tr>
+<tr>
+<td>GR2M: simular</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3 × 10<sup>−15</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Témez mensual: simular</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">6 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Lutz Scholz: caudales mensuales de la sierra</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">2 × 10<sup>−13</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Caudal sin estación de aforo</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">2 × 10<sup>−8</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Aforo con correntómetro</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">4 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−9</sup></td>
+</tr>
+<tr>
+<td>Aforo con flotador</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">2 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−9</sup></td>
+</tr>
+<tr>
+<td>Aforo con trazador</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">3 × 10<sup>−14</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Curva de gasto</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1 × 10<sup>−8</sup></td>
+<td style="text-align: right;">1 × 10<sup>−4</sup></td>
+</tr>
+<tr>
+<td>Nivel y velocidad en un cauce</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">3 × 10<sup>−14</sup></td>
+<td style="text-align: right;">1 × 10<sup>−7</sup></td>
+</tr>
+<tr>
+<td>Tiempo de concentración por recorridos</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5 × 10<sup>−5</sup></td>
+<td style="text-align: right;">3 × 10<sup>−4</sup></td>
+</tr>
+<tr>
+<td>Pendiente de la cuenca desde un plano</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−12</sup></td>
+</tr>
+<tr>
+<td>Muskingum: hallar K y X</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">4 × 10<sup>−14</sup></td>
+<td style="text-align: right;">1 × 10<sup>−4</sup></td>
+</tr>
+<tr>
+<td>Curva del embalse y del vertedero</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−9</sup></td>
+</tr>
+<tr>
+<td>Mac Math</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2 × 10<sup>−6</sup></td>
+<td style="text-align: right;">2 × 10<sup>−5</sup></td>
+</tr>
+<tr>
+<td>Creager para el Perú</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 × 10<sup>−10</sup></td>
+</tr>
+<tr>
+<td>Hidrograma unitario desde una crecida</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">7 × 10<sup>−15</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Cambiar la duración de un hidrograma unitario</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 × 10<sup>−9</sup></td>
+</tr>
+<tr>
+<td>Separar una crecida</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">7 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−8</sup></td>
+</tr>
+<tr>
+<td>Índice W</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 × 10<sup>−12</sup></td>
+</tr>
+<tr>
+<td>Pérdida inicial y constante</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3 × 10<sup>−4</sup></td>
+<td style="text-align: right;">2 × 10<sup>−3</sup></td>
+</tr>
+<tr>
+<td>Horton desde un ensayo</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">2 × 10<sup>−8</sup></td>
+<td style="text-align: right;">1 × 10<sup>−4</sup></td>
+</tr>
+<tr>
+<td>Trasladar caudales a otro punto</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−10</sup></td>
+</tr>
+<tr>
+<td>Caudal desde cuencas vecinas</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">2 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−9</sup></td>
+</tr>
+<tr>
+<td>Histograma y ojiva</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">1 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−9</sup></td>
+</tr>
+<tr>
+<td>Intervalos de la media y la variancia</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">5 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−8</sup></td>
+</tr>
+<tr>
+<td>Regresión múltiple</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">2 × 10<sup>−12</sup></td>
+<td style="text-align: right;">1 × 10<sup>−7</sup></td>
+</tr>
+<tr>
+<td>Posición de graficación</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">2 × 10<sup>−15</sup></td>
+<td style="text-align: right;">1 × 10<sup>−9</sup></td>
+</tr>
+<tr>
+<td>Distribución con parámetros dados</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">2 × 10<sup>−15</sup></td>
+<td style="text-align: right;">1 × 10<sup>−6</sup></td>
+</tr>
+<tr>
+<td>Persistencia mensual</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−9</sup></td>
+</tr>
+<tr>
+<td>Dos variables a la vez</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">3 × 10<sup>−4</sup></td>
+<td style="text-align: right;">5 × 10<sup>−3</sup></td>
+</tr>
+<tr>
+<td>Pronóstico mensual</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">4 × 10<sup>−13</sup></td>
+<td style="text-align: right;">1 × 10<sup>−7</sup></td>
+</tr>
+<tr>
+<td>Series sintéticas y volumen de embalse</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">2 × 10<sup>−2</sup></td>
+<td style="text-align: right;">2 × 10<sup>−1</sup></td>
+</tr>
+<tr>
+<td>Satélite o rejilla contra la estación</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">2 × 10<sup>−14</sup></td>
+<td style="text-align: right;">1 × 10<sup>−9</sup></td>
+</tr>
+<tr>
+<td>Corregir el sesgo de una serie</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">9 × 10<sup>−6</sup></td>
+<td style="text-align: right;">2 × 10<sup>−4</sup></td>
+</tr>
+<tr>
+<td>Cambio climático: método delta</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1 × 10<sup>−14</sup></td>
+<td style="text-align: right;">1 × 10<sup>−9</sup></td>
+</tr>
+<tr>
+<td>El Niño y otros índices</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">9 × 10<sup>−14</sup></td>
+<td style="text-align: right;">1 × 10<sup>−8</sup></td>
+</tr>
+<tr>
+<td>Sequía de la lluvia al río</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1 × 10<sup>−15</sup></td>
+<td style="text-align: right;">1 × 10<sup>−4</sup></td>
+</tr>
+<tr>
+<td>Pluviograma: hietograma y máximas por duración</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">5 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−9</sup></td>
+</tr>
+<tr>
+<td>Curvas de altura, área y duración</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">2 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−8</sup></td>
+</tr>
+<tr>
+<td>Leer una tabla IDF</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 × 10<sup>−9</sup></td>
+</tr>
+<tr>
+<td>Evaporación de un espejo de agua</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">2 × 10<sup>−2</sup></td>
+<td style="text-align: right;">3 × 10<sup>−2</sup></td>
+</tr>
+<tr>
+<td>Agua útil del suelo y turno de riego</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 × 10<sup>−10</sup></td>
+</tr>
+<tr>
+<td>Evapotranspiración real anual</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−10</sup></td>
+</tr>
+<tr>
+<td>Demanda de riego de varios cultivos</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1 × 10<sup>−9</sup></td>
+</tr>
+<tr>
+<td>De mensual a anual</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">3 × 10<sup>−16</sup></td>
+<td style="text-align: right;">1 × 10<sup>−9</sup></td>
+</tr>
+<tr>
+<td>Ajustar mi ecuación</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">4 × 10<sup>−8</sup></td>
+<td style="text-align: right;">1 × 10<sup>−4</sup></td>
+</tr>
+<tr>
+<td>Incertidumbre de mi fórmula</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2 × 10<sup>−2</sup></td>
+<td style="text-align: right;">4 × 10<sup>−1</sup></td>
+</tr>
+<tr>
+<td>Escribir mi modelo</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1 × 10<sup>−13</sup></td>
+<td style="text-align: right;">1 × 10<sup>−9</sup></td>
+</tr>
+<tr>
+<td>Control de lluvia y caudal</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">3 × 10<sup>−14</sup></td>
+<td style="text-align: right;">1 × 10<sup>−8</sup></td>
+</tr>
+</tbody>
+</table></div>
+<p>Donde la tolerancia es mayor que 10<sup>−6</sup>, la referencia usa integración numérica o un optimizador que no llega más lejos.</p>
+<h2 id="sin-caso-numerico-propio">Sin caso numérico propio</h2>
+<ul>
+<li><strong>Análisis de frecuencia: comparar distribuciones:</strong> ajusta lo mismo que el análisis de una distribución, que sí está comparado; se prueba que ordene bien.</li>
+<li><strong>Curvas IDF desde el pluviógrafo:</strong> se prueba que recupere θ y η de lluvias hechas con una ecuación conocida, a menos de 5 % y 1 %, y que su tabla siga esa ecuación.</li>
+<li><strong>Hidrograma unitario de Snyder:</strong> se compara con el ejemplo publicado, abajo.</li>
+<li><strong>GR4J: calibrar y comprobar:</strong> se prueba que recupere parámetros conocidos: X1 a menos de 15 % y X4 a menos de 10 %, con KGE mayor que 0.9.</li>
+<li><strong>GR5J: calibrar y comprobar:</strong> el modelo está comparado en su simulación, y los buscadores hallan máximos conocidos; se prueba que ajuste y que la simulación repita el mismo caudal.</li>
+<li><strong>GR6J: calibrar y comprobar:</strong> el modelo está comparado en su simulación, y los buscadores hallan máximos conocidos; se prueba que ajuste y que la simulación repita el mismo caudal.</li>
+<li><strong>HBV: calibrar y comprobar:</strong> el modelo está comparado en su simulación, y los buscadores hallan máximos conocidos; se prueba que ajuste y que la simulación repita el mismo caudal.</li>
+<li><strong>Sacramento (SAC-SMA): calibrar y comprobar:</strong> el modelo está comparado en su simulación, y los buscadores hallan máximos conocidos; se prueba que ajuste y que la simulación repita el mismo caudal.</li>
+<li><strong>TOPMODEL: calibrar y comprobar:</strong> el modelo está comparado en su simulación, y los buscadores hallan máximos conocidos; se prueba que ajuste y que la simulación repita el mismo caudal.</li>
+<li><strong>Modelo de tanques: calibrar y comprobar:</strong> el modelo está comparado en su simulación, y los buscadores hallan máximos conocidos; se prueba que ajuste y que la simulación repita el mismo caudal.</li>
+<li><strong>Comparar modelos, también en años secos:</strong> se prueba que gane el modelo con que se hizo la serie y que los años secos sean de verdad los de menos lluvia.</li>
+<li><strong>Calibrar con dos objetivos: NSGA-II:</strong> el buscador llega al frente exacto de una función conocida (ZDT1); en el modelo se prueba que ningún extremo sea peor que el equilibrio.</li>
+<li><strong>Incertidumbre del modelo: GLUE:</strong> se prueba que queden suficientes ajustes buenos y que la banda contenga más de 80 % de los caudales de la comprobación.</li>
+<li><strong>Sensibilidad de los parámetros: Morris y Sobol:</strong> Morris y Sobol dan los índices exactos de la función de Ishigami; en el modelo se prueba un caso de respuesta evidente.</li>
+<li><strong>GR2M: calibrar y comprobar:</strong> se prueba que recupere X1 y X2 conocidos, a menos de 2 %.</li>
+<li><strong>Témez mensual: calibrar y comprobar:</strong> se prueba que recupere sus cuatro parámetros conocidos, a menos de 5 %.</li>
+</ul>
+<h2 id="ejemplos-publicados">Ejemplos publicados</h2>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Fuente</th>
+<th>Resultado</th>
+<th style="text-align: right;">Publicado</th>
+<th style="text-align: right;">YakuSheds</th>
+<th style="text-align: right;">Diferencia admitida</th>
+<th>Leído en la fuente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FAO-56, ejemplo 8: Ra el 3 de septiembre a 20° S = 32.2 MJ/m²/día</td>
+<td><code>ra</code></td>
+<td style="text-align: right;">32.2</td>
+<td style="text-align: right;">32.194</td>
+<td style="text-align: right;">0.05</td>
+<td>sí</td>
+</tr>
+<tr>
+<td>FAO-56, ejemplo 9: horas de luz el 3 de septiembre a 20° S = 11.7 h</td>
+<td><code>horas</code></td>
+<td style="text-align: right;">11.7</td>
+<td style="text-align: right;">11.666</td>
+<td style="text-align: right;">0.05</td>
+<td>sí</td>
+</tr>
+<tr>
+<td>FAO-56, ejemplo 18: Uccle, 6 de julio</td>
+<td><code>eto</code></td>
+<td style="text-align: right;">3.88</td>
+<td style="text-align: right;">3.8803</td>
+<td style="text-align: right;">0.01</td>
+<td>sí</td>
+</tr>
+<tr>
+<td>FAO-56, ejemplo 18: Uccle, 6 de julio</td>
+<td><code>rn</code></td>
+<td style="text-align: right;">13.28</td>
+<td style="text-align: right;">13.283</td>
+<td style="text-align: right;">0.01</td>
+<td>sí</td>
+</tr>
+<tr>
+<td>FAO-56, ejemplo 18: Uccle, 6 de julio</td>
+<td><code>u2</code></td>
+<td style="text-align: right;">2.078</td>
+<td style="text-align: right;">2.0776</td>
+<td style="text-align: right;">0.001</td>
+<td>sí</td>
+</tr>
+<tr>
+<td>FAO-56, ejemplo 18: Uccle, 6 de julio</td>
+<td><code>ea</code></td>
+<td style="text-align: right;">1.409</td>
+<td style="text-align: right;">1.4086</td>
+<td style="text-align: right;">0.001</td>
+<td>sí</td>
+</tr>
+<tr>
+<td>FAO-56, ejemplo 20: Lyon, julio, por Hargreaves = 5.0 mm/día</td>
+<td><code>hargreaves</code></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5.0331</td>
+<td style="text-align: right;">0.05</td>
+<td>sí</td>
+</tr>
+<tr>
+<td>FAO-56, ejemplo 20: Lyon, julio, por Hargreaves = 5.0 mm/día</td>
+<td><code>eto</code></td>
+<td style="text-align: right;">4.56</td>
+<td style="text-align: right;">4.5604</td>
+<td style="text-align: right;">0.02</td>
+<td>sí</td>
+</tr>
+<tr>
+<td>FAO-56, ejemplo 20: Lyon, julio, por Hargreaves = 5.0 mm/día</td>
+<td><code>ra</code></td>
+<td style="text-align: right;">40.55</td>
+<td style="text-align: right;">40.555</td>
+<td style="text-align: right;">0.05</td>
+<td>sí</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 5.5.1: 5 pulgadas, NC 83.8</td>
+<td><code>q</code></td>
+<td style="text-align: right;">82.55</td>
+<td style="text-align: right;">82.577</td>
+<td style="text-align: right;">0.13</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 5.5.1: 5 pulgadas, NC 83.8</td>
+<td><code>s</code></td>
+<td style="text-align: right;">49.022</td>
+<td style="text-align: right;">49.103</td>
+<td style="text-align: right;">0.13</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 5.5.1: suelo húmedo</td>
+<td><code>q</code></td>
+<td style="text-align: right;">104.902</td>
+<td style="text-align: right;">104.54</td>
+<td style="text-align: right;">0.38</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 5.5.1: suelo húmedo</td>
+<td><code>nc</code></td>
+<td style="text-align: right;">92.3</td>
+<td style="text-align: right;">92.247</td>
+<td style="text-align: right;">0.06</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 7.7.2: Snyder, 2500 km², 6 h (la fuente corta el retardo de 25.59 a 25.5 h)</td>
+<td><code>retardo</code></td>
+<td style="text-align: right;">25.5</td>
+<td style="text-align: right;">25.586</td>
+<td style="text-align: right;">0.1</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 7.7.2: Snyder, 2500 km², 6 h (la fuente corta el retardo de 25.59 a 25.5 h)</td>
+<td><code>tr</code></td>
+<td style="text-align: right;">4.64</td>
+<td style="text-align: right;">4.652</td>
+<td style="text-align: right;">0.02</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 7.7.2: Snyder, 2500 km², 6 h (la fuente corta el retardo de 25.59 a 25.5 h)</td>
+<td><code>tl</code></td>
+<td style="text-align: right;">25.8</td>
+<td style="text-align: right;">25.923</td>
+<td style="text-align: right;">0.13</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 7.7.2: Snyder, 2500 km², 6 h (la fuente corta el retardo de 25.59 a 25.5 h)</td>
+<td><code>qp</code></td>
+<td style="text-align: right;">14.92</td>
+<td style="text-align: right;">14.852</td>
+<td style="text-align: right;">0.08</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 7.7.2: Snyder, 2500 km², 6 h (la fuente corta el retardo de 25.59 a 25.5 h)</td>
+<td><code>w75</code></td>
+<td style="text-align: right;">25.6</td>
+<td style="text-align: right;">25.74</td>
+<td style="text-align: right;">0.15</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 7.7.2: Snyder, 2500 km², 6 h (la fuente corta el retardo de 25.59 a 25.5 h)</td>
+<td><code>w50</code></td>
+<td style="text-align: right;">44.9</td>
+<td style="text-align: right;">45.151</td>
+<td style="text-align: right;">0.3</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 7.7.3: SCS, 3 km², Tc 1.25 h, 10 min</td>
+<td><code>tp</code></td>
+<td style="text-align: right;">0.833</td>
+<td style="text-align: right;">0.83333</td>
+<td style="text-align: right;">0.0005</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 7.7.3: SCS, 3 km², Tc 1.25 h, 10 min</td>
+<td><code>qp</code></td>
+<td style="text-align: right;">0.749</td>
+<td style="text-align: right;">0.7488</td>
+<td style="text-align: right;">0.0005</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 8.4.1: coeficientes de Muskingum</td>
+<td><code>c0</code></td>
+<td style="text-align: right;">0.0631</td>
+<td style="text-align: right;">0.063136</td>
+<td style="text-align: right;">5e-05</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 8.4.1: coeficientes de Muskingum</td>
+<td><code>c1</code></td>
+<td style="text-align: right;">0.3442</td>
+<td style="text-align: right;">0.3442</td>
+<td style="text-align: right;">5e-05</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 8.4.1: coeficientes de Muskingum</td>
+<td><code>c2</code></td>
+<td style="text-align: right;">0.5927</td>
+<td style="text-align: right;">0.59267</td>
+<td style="text-align: right;">5e-05</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 8.4.1: coeficientes de Muskingum</td>
+<td><code>q</code></td>
+<td style="text-align: right;">642</td>
+<td style="text-align: right;">641.79</td>
+<td style="text-align: right;">1</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 12.2.1: Gumbel por momentos, lluvia de 10 minutos en Chicago, 1913-1947</td>
+<td><code>par1</code></td>
+<td style="text-align: right;">0.569</td>
+<td style="text-align: right;">0.56904</td>
+<td style="text-align: right;">0.001</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 12.2.1: Gumbel por momentos, lluvia de 10 minutos en Chicago, 1913-1947</td>
+<td><code>par2</code></td>
+<td style="text-align: right;">0.138</td>
+<td style="text-align: right;">0.13828</td>
+<td style="text-align: right;">0.0005</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 12.2.1: Gumbel por momentos, lluvia de 10 minutos en Chicago, 1913-1947</td>
+<td><code>T5</code></td>
+<td style="text-align: right;">0.78</td>
+<td style="text-align: right;">0.77645</td>
+<td style="text-align: right;">0.005</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 12.2.1: Gumbel por momentos, lluvia de 10 minutos en Chicago, 1913-1947</td>
+<td><code>T10</code></td>
+<td style="text-align: right;">0.88</td>
+<td style="text-align: right;">0.88021</td>
+<td style="text-align: right;">0.005</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Chow, Maidment y Mays (1988), ejemplo 12.2.1: Gumbel por momentos, lluvia de 10 minutos en Chicago, 1913-1947</td>
+<td><code>T50</code></td>
+<td style="text-align: right;">1.11</td>
+<td style="text-align: right;">1.1086</td>
+<td style="text-align: right;">0.005</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Tabla de W(u) de Theis: u = 1</td>
+<td><code>W</code></td>
+<td style="text-align: right;">0.219</td>
+<td style="text-align: right;">0.21938</td>
+<td style="text-align: right;">0.006</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Tabla de W(u) de Theis: u = 0.1</td>
+<td><code>W</code></td>
+<td style="text-align: right;">1.82</td>
+<td style="text-align: right;">1.8229</td>
+<td style="text-align: right;">0.006</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Tabla de W(u) de Theis: u = 0.01</td>
+<td><code>W</code></td>
+<td style="text-align: right;">4.04</td>
+<td style="text-align: right;">4.0379</td>
+<td style="text-align: right;">0.006</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Tabla de W(u) de Theis: u = 0.001</td>
+<td><code>W</code></td>
+<td style="text-align: right;">6.33</td>
+<td style="text-align: right;">6.3315</td>
+<td style="text-align: right;">0.006</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Tabla de W(u) de Theis: u = 0.0001</td>
+<td><code>W</code></td>
+<td style="text-align: right;">8.63</td>
+<td style="text-align: right;">8.6332</td>
+<td style="text-align: right;">0.006</td>
+<td>falta</td>
+</tr>
+<tr>
+<td>Kruseman y de Ridder (1994), ensayo Oude Korendijk, piezómetro a 30 m: recta de Jacob trazada a mano</td>
+<td><code>T</code></td>
+<td style="text-align: right;">385</td>
+<td style="text-align: right;">396.06</td>
+<td style="text-align: right;">20</td>
+<td>sí</td>
+</tr>
+<tr>
+<td>Kruseman y de Ridder (1994), ensayo Oude Korendijk, piezómetro a 30 m: recta de Jacob trazada a mano</td>
+<td><code>S</code></td>
+<td style="text-align: right;">0.00017</td>
+<td style="text-align: right;">0.00016049</td>
+<td style="text-align: right;">2e-05</td>
+<td>sí</td>
+</tr>
+<tr>
+<td>Kruseman y de Ridder (1994), ensayo Oude Korendijk, piezómetro a 30 m: curva de Theis superpuesta a mano (la fuente da además S = 0.00016; por mínimos cuadrados sale 0.00018 y no se exige que coincida)</td>
+<td><code>T</code></td>
+<td style="text-align: right;">392</td>
+<td style="text-align: right;">380.1</td>
+<td style="text-align: right;">25</td>
+<td>sí</td>
+</tr>
+</tbody>
+</table></div>
+<p>La diferencia admitida es media unidad de la última cifra impresa, o algo más donde la fuente redondea pasos intermedios.</p>
+<h2 id="terreno">Terreno</h2>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">Obrajillo</th>
+<th style="text-align: right;">Referencia</th>
+<th style="text-align: right;">Río Blanco</th>
+<th style="text-align: right;">Referencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Área, km²</td>
+<td style="text-align: right;">375.27</td>
+<td style="text-align: right;">375.466</td>
+<td style="text-align: right;">202.137</td>
+<td style="text-align: right;">202.138</td>
+</tr>
+<tr>
+<td>Altitud media, m</td>
+<td style="text-align: right;">4403.1</td>
+<td style="text-align: right;">4402.63</td>
+<td style="text-align: right;">4656.25</td>
+<td style="text-align: right;">4656.15</td>
+</tr>
+<tr>
+<td>Altitud mínima, m</td>
+<td style="text-align: right;">2678.71</td>
+<td style="text-align: right;">2679.18</td>
+<td style="text-align: right;">3508.1</td>
+<td style="text-align: right;">3507.98</td>
+</tr>
+<tr>
+<td>Altitud máxima, m</td>
+<td style="text-align: right;">5319.43</td>
+<td style="text-align: right;">5336.66</td>
+<td style="text-align: right;">5557.22</td>
+<td style="text-align: right;">5557.05</td>
+</tr>
+<tr>
+<td>Pendiente, %</td>
+<td style="text-align: right;">41.7955</td>
+<td style="text-align: right;">41.8086</td>
+<td style="text-align: right;">47.8388</td>
+<td style="text-align: right;">47.8554</td>
+</tr>
+<tr>
+<td>Cauce, km</td>
+<td style="text-align: right;">45.177</td>
+<td style="text-align: right;">44.9665</td>
+<td style="text-align: right;">37.6804</td>
+<td style="text-align: right;">37.7865</td>
+</tr>
+<tr>
+<td>Drenaje, km/km²</td>
+<td style="text-align: right;">0.687288</td>
+<td style="text-align: right;">0.68827</td>
+<td style="text-align: right;">0.628674</td>
+<td style="text-align: right;">0.62976</td>
+</tr>
+<tr>
+<td>Orden de Strahler</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las dos implementaciones colocan la malla con media celda de diferencia. Por eso la cumbre y la salida no coinciden exactamente.</p>
+<h2 id="errores-conocidos-convertidos-en-pruebas">Errores conocidos, convertidos en pruebas</h2>
+<ul>
+<li><strong>Crecidas independientes.</strong> En ríos inventados con meses de caudal alto, el motor cuenta las mismas crecidas que otro algoritmo. Hasta la 0.4.0 el motor y la referencia compartían el mismo error, y por eso la comparación no lo vio.</li>
+<li><strong>Autocorrelación con años que faltan.</strong> La varianza de Mann-Kendall coincide con la fórmula programada aparte y, a menos de 3 %, con 40 000 series simuladas.</li>
+<li><strong>Lectura de la lluvia.</strong> El recorrido comprueba que sin esa respuesta no salga un caudal.</li>
+</ul>
+<h2 id="lo-que-falta-comprobar">Lo que falta comprobar</h2>
+<ul>
+<li><strong>Cotejo con las publicaciones.</strong> Las ecuaciones se programaron sin tener a la vista todas las publicaciones originales. Antes de usar un método en un estudio, compare la ecuación de la guía científica con su fuente.</li>
+<li>Los cuatro tipos de tormenta SCS se transcribieron de tablas publicadas. Solo se comprobó que sean continuos y sumen 1. Coteje los números con el libro.</li>
+<li><strong>Referencias.</strong> Los DOI de los primeros métodos se comprobaron en Crossref. De los que entraron después, no todos: abra cada enlace antes de citarlo.</li>
+<li>HBV, el modelo de tanques y TOPMODEL solo se compararon con una segunda implementación hecha por el mismo asistente.</li>
+<li>El PDSI autocalibrado se parece al de climate-indices, pero no coincide cifra a cifra.</li>
+<li><strong>Aforos.</strong> La calibración se comprobó en un solo río, el Lurín, con dos estaciones. Está en <a href="calibracion-lurin.html">Calibración con aforos</a>. En otros ríos puede ir mejor o peor.</li>
+<li>El caudal sin estación de aforo no acertó el día a día en el Lurín. Sin un caudal de apoyo sale casi cuarenta veces menor que el medido.</li>
+<li>Lutz Scholz se hizo para la sierra. Las curvas de lluvia efectiva se tomaron de una tesis de la PUCP, no del documento de 1980, y se comprobó que empalman con sus rectas.</li>
+<li>La versión 0.3 se usó en un Windows 11 real. Las 0.4 a 0.6 se probaron en Wine.</li>
+<li><strong>Ecuaciones de la 0.5.</strong> Mac Math y Creager salen de fuentes secundarias, porque no se encontró la publicación original. El programa los rotula como referenciales.</li>
+<li><strong>Lluvia PISCO en la costa.</strong> En la desembocadura del Lurín hay una celda de PISCOp 3.0 con 213 mm al año, que no es creíble para la costa de Lima. No entra en la cuenca de Antapucro.</li>
+<li>El mapa base no se ha probado con los servidores de internet: el equipo donde se compiló no llega a ellos.</li>
+</ul>
+<div class="sigue"><a href="calibracion-lurin.html">Antes: Calibración con aforos</a><a href="python.html">Sigue: Python</a></div>
+</main>
+</div>
+<script>
+const enlaces = new Map([...document.querySelectorAll("nav.lado li a")].map(a => [a.hash.slice(1), a]));
+const mira = new IntersectionObserver(v => v.forEach(e => { if (e.isIntersecting) { enlaces.forEach(a => a.classList.remove("aqui")); enlaces.get(e.target.id)?.classList.add("aqui"); } }), {rootMargin: "-70px 0px -75% 0px"});
+enlaces.forEach((a, k) => { const h = document.getElementById(k); if (h) mira.observe(h); });
+</script>
+</body>
+</html>

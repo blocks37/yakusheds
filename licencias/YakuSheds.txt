@@ -1,0 +1,11 @@
+YakuSheds
+© 2026 Juan Pablo Sebastián Chavarría Castillo
+
+Publicado con la licencia Apache 2.0 (archivo LICENSE). Quien lo reparta debe conservar este aviso.
+
+El programa se entrega sin garantía. Quien lo usa es responsable de revisar los resultados antes de
+emplearlos en un estudio o en una obra.
+
+Las bibliotecas de terceros conservan sus licencias: están en la carpeta «licencias».
+Los datos de ejemplo tienen sus propias licencias y no son Apache 2.0: están en datos/LEAME.txt.
+El nombre y el logo de YakuSheds son de su autor. La licencia del código no da permiso para usarlos como marca propia.

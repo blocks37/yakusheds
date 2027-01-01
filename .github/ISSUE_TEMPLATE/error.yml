@@ -1,0 +1,14 @@
+name: Algo falló
+description: Un error, un cierre o un resultado que no cuadra
+labels: [error]
+body:
+  - type: textarea
+    attributes: {label: Qué hizo y qué pasó, description: "Los pasos, uno por uno. Si sale un mensaje, cópielo."}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Qué esperaba}
+  - type: textarea
+    attributes: {label: Registro, description: "Lo que dice Ver, Registro y consola. Puede adjuntar el proyecto .yks o una captura.", render: text}
+  - type: input
+    attributes: {label: Versión de YakuSheds y de Windows, placeholder: "0.7.0, Windows 11"}
+    validations: {required: true}

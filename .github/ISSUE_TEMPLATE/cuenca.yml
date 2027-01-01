@@ -1,0 +1,15 @@
+name: Prueba en otra cuenca
+description: Cómo salió la calibración en un río con caudal medido
+labels: [prueba]
+body:
+  - type: input
+    attributes: {label: Río y estación}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Área publicada y área en YakuSheds, placeholder: "950.4 y 951.5 km²"}
+  - type: textarea
+    attributes: {label: Datos que usó, description: "Terreno, lluvia, caudal y años"}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Resultado, description: "Modelo, periodo de calibración y KGE en la comprobación. Si salió mal, también sirve."}
+    validations: {required: true}

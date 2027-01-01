@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yakusheds"
+version = "0.7.0"
+description = "Motor hidrológico YakuSheds desde Python"
+authors = [{name = "Juan Pablo Sebastián Chavarría Castillo"}]
+requires-python = ">=3.9"
+
+[tool.setuptools]
+packages = ["yakusheds"]

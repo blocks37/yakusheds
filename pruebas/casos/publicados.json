@@ -1,0 +1,865 @@
+[
+ {
+  "metodo": "met.eto_diaria",
+  "datos": {
+   "lat": -20,
+   "J": 246,
+   "z": 0,
+   "tmax": 25,
+   "tmin": 15,
+   "humedad": "media",
+   "hr_media": 60,
+   "viento": 2,
+   "z_viento": 2,
+   "radiacion": "temperatura",
+   "krs": 0.16
+  },
+  "cotejado": true,
+  "espera": {
+   "ra": 32.2
+  },
+  "tol_abs": {
+   "ra": 0.05
+  },
+  "nota": "FAO-56, ejemplo 8: Ra el 3 de septiembre a 20° S = 32.2 MJ/m²/día"
+ },
+ {
+  "metodo": "met.eto_diaria",
+  "datos": {
+   "lat": -20,
+   "J": 246,
+   "z": 0,
+   "tmax": 25,
+   "tmin": 15,
+   "humedad": "media",
+   "hr_media": 60,
+   "viento": 2,
+   "z_viento": 2,
+   "radiacion": "temperatura",
+   "krs": 0.16
+  },
+  "cotejado": true,
+  "espera": {
+   "horas": 11.7
+  },
+  "tol_abs": {
+   "horas": 0.05
+  },
+  "nota": "FAO-56, ejemplo 9: horas de luz el 3 de septiembre a 20° S = 11.7 h"
+ },
+ {
+  "metodo": "met.eto_diaria",
+  "datos": {
+   "lat": 50.8,
+   "J": 187,
+   "z": 100,
+   "tmax": 21.5,
+   "tmin": 12.3,
+   "humedad": "max_min",
+   "hr_max": 84,
+   "hr_min": 63,
+   "viento": 2.7777777777777777,
+   "z_viento": 10,
+   "radiacion": "horas_sol",
+   "horas_sol": 9.25
+  },
+  "cotejado": true,
+  "espera": {
+   "eto": 3.88,
+   "rn": 13.28,
+   "u2": 2.078,
+   "ea": 1.409
+  },
+  "tol_abs": {
+   "eto": 0.01,
+   "rn": 0.01,
+   "u2": 0.001,
+   "ea": 0.001
+  },
+  "nota": "FAO-56, ejemplo 18: Uccle, 6 de julio"
+ },
+ {
+  "metodo": "met.eto_diaria",
+  "datos": {
+   "lat": 45.7167,
+   "J": 196,
+   "z": 200,
+   "tmax": 26.6,
+   "tmin": 14.8,
+   "humedad": "tmin",
+   "viento": 2,
+   "z_viento": 2,
+   "radiacion": "temperatura",
+   "krs": 0.16
+  },
+  "cotejado": true,
+  "espera": {
+   "hargreaves": 5.0,
+   "eto": 4.56,
+   "ra": 40.55
+  },
+  "tol_abs": {
+   "hargreaves": 0.05,
+   "eto": 0.02,
+   "ra": 0.05
+  },
+  "nota": "FAO-56, ejemplo 20: Lyon, julio, por Hargreaves = 5.0 mm/día"
+ },
+ {
+  "metodo": "hid.numero_curva",
+  "datos": {
+   "lluvia": 127.0,
+   "cubierta": "una",
+   "nc": {
+    "v": 83.8,
+    "origen": "tabla"
+   },
+   "humedad": "media",
+   "lambda": 0.2
+  },
+  "cotejado": false,
+  "espera": {
+   "q": 82.55,
+   "s": 49.022
+  },
+  "tol_abs": {
+   "q": 0.127,
+   "s": 0.127
+  },
+  "nota": "Chow, Maidment y Mays (1988), ejemplo 5.5.1: 5 pulgadas, NC 83.8"
+ },
+ {
+  "metodo": "hid.numero_curva",
+  "datos": {
+   "lluvia": 127.0,
+   "cubierta": "una",
+   "nc": {
+    "v": 83.8,
+    "origen": "tabla"
+   },
+   "humedad": "humeda",
+   "lambda": 0.2
+  },
+  "cotejado": false,
+  "espera": {
+   "q": 104.90199999999999,
+   "nc": 92.3
+  },
+  "tol_abs": {
+   "q": 0.38099999999999995,
+   "nc": 0.06
+  },
+  "nota": "Chow, Maidment y Mays (1988), ejemplo 5.5.1: suelo húmedo"
+ },
+ {
+  "metodo": "hid.hu_snyder",
+  "datos": {
+   "area": 2500,
+   "longitud": 100,
+   "centroide": 50,
+   "ct": {
+    "v": 2.65,
+    "origen": "tabla"
+   },
+   "cp": {
+    "v": 0.56,
+    "origen": "tabla"
+   },
+   "dt": 360
+  },
+  "cotejado": false,
+  "espera": {
+   "retardo": 25.5,
+   "tr": 4.64,
+   "tl": 25.8,
+   "qp": 14.92,
+   "w75": 25.6,
+   "w50": 44.9
+  },
+  "tol_abs": {
+   "retardo": 0.1,
+   "tr": 0.02,
+   "tl": 0.13,
+   "qp": 0.08,
+   "w75": 0.15,
+   "w50": 0.3
+  },
+  "nota": "Chow, Maidment y Mays (1988), ejemplo 7.7.2: Snyder, 2500 km², 6 h (la fuente corta el retardo de 25.59 a 25.5 h)"
+ },
+ {
+  "metodo": "hid.hu_scs",
+  "datos": {
+   "area": 3,
+   "tc": {
+    "v": 1.25,
+    "origen": "tabla"
+   },
+   "dt": 10
+  },
+  "cotejado": false,
+  "espera": {
+   "tp": 0.833,
+   "qp": 0.749
+  },
+  "tol_abs": {
+   "tp": 0.0005,
+   "qp": 0.0005
+  },
+  "nota": "Chow, Maidment y Mays (1988), ejemplo 7.7.3: SCS, 3 km², Tc 1.25 h, 10 min"
+ },
+ {
+  "metodo": "hid.muskingum",
+  "datos": {
+   "entrada": [
+    93,
+    137,
+    208,
+    320,
+    442,
+    546,
+    630,
+    678,
+    691,
+    675,
+    634,
+    571,
+    477,
+    390,
+    329,
+    247,
+    184,
+    134,
+    108,
+    90
+   ],
+   "dt": 1,
+   "K": {
+    "v": 2.3,
+    "origen": "tabla"
+   },
+   "X": {
+    "v": 0.15,
+    "origen": "tabla"
+   }
+  },
+  "cotejado": false,
+  "espera": {
+   "c0": 0.0631,
+   "c1": 0.3442,
+   "c2": 0.5927,
+   "q": 642
+  },
+  "tol_abs": {
+   "c0": 5e-05,
+   "c1": 5e-05,
+   "c2": 5e-05,
+   "q": 1
+  },
+  "nota": "Chow, Maidment y Mays (1988), ejemplo 8.4.1: coeficientes de Muskingum"
+ },
+ {
+  "metodo": "est.ajuste",
+  "datos": {
+   "serie": [
+    [
+     1913,
+     0.49
+    ],
+    [
+     1914,
+     0.66
+    ],
+    [
+     1915,
+     0.36
+    ],
+    [
+     1916,
+     0.58
+    ],
+    [
+     1917,
+     0.41
+    ],
+    [
+     1918,
+     0.47
+    ],
+    [
+     1919,
+     0.74
+    ],
+    [
+     1920,
+     0.53
+    ],
+    [
+     1921,
+     0.76
+    ],
+    [
+     1922,
+     0.57
+    ],
+    [
+     1923,
+     0.8
+    ],
+    [
+     1924,
+     0.66
+    ],
+    [
+     1925,
+     0.68
+    ],
+    [
+     1926,
+     0.68
+    ],
+    [
+     1927,
+     0.61
+    ],
+    [
+     1928,
+     0.88
+    ],
+    [
+     1929,
+     0.49
+    ],
+    [
+     1930,
+     0.33
+    ],
+    [
+     1931,
+     0.96
+    ],
+    [
+     1932,
+     0.94
+    ],
+    [
+     1933,
+     0.8
+    ],
+    [
+     1934,
+     0.62
+    ],
+    [
+     1935,
+     0.71
+    ],
+    [
+     1936,
+     1.11
+    ],
+    [
+     1937,
+     0.64
+    ],
+    [
+     1938,
+     0.52
+    ],
+    [
+     1939,
+     0.64
+    ],
+    [
+     1940,
+     0.34
+    ],
+    [
+     1941,
+     0.7
+    ],
+    [
+     1942,
+     0.57
+    ],
+    [
+     1943,
+     0.92
+    ],
+    [
+     1944,
+     0.66
+    ],
+    [
+     1945,
+     0.65
+    ],
+    [
+     1946,
+     0.63
+    ],
+    [
+     1947,
+     0.6
+    ]
+   ],
+   "distribucion": "gumbel",
+   "ajuste": "momentos",
+   "periodos": [
+    5,
+    10,
+    50
+   ],
+   "confianza": 90,
+   "remuestreos": 0
+  },
+  "cotejado": false,
+  "espera": {
+   "par1": 0.569,
+   "par2": 0.138,
+   "T5": 0.78,
+   "T10": 0.88,
+   "T50": 1.11
+  },
+  "tol_abs": {
+   "par1": 0.001,
+   "par2": 0.0005,
+   "T5": 0.005,
+   "T10": 0.005,
+   "T50": 0.005
+  },
+  "nota": "Chow, Maidment y Mays (1988), ejemplo 12.2.1: Gumbel por momentos, lluvia de 10 minutos en Chicago, 1913-1947"
+ },
+ {
+  "metodo": "sub.theis",
+  "datos": {
+   "caudal": 10,
+   "T": {
+    "v": 100,
+    "origen": "tabla"
+   },
+   "S": {
+    "v": 0.001,
+    "origen": "tabla"
+   },
+   "r": 632.4555320336759,
+   "tiempo": 24
+  },
+  "cotejado": false,
+  "espera": {
+   "W": 0.219
+  },
+  "tol_abs": {
+   "W": 0.006
+  },
+  "nota": "Tabla de W(u) de Theis: u = 1"
+ },
+ {
+  "metodo": "sub.theis",
+  "datos": {
+   "caudal": 10,
+   "T": {
+    "v": 100,
+    "origen": "tabla"
+   },
+   "S": {
+    "v": 0.001,
+    "origen": "tabla"
+   },
+   "r": 200.0,
+   "tiempo": 24
+  },
+  "cotejado": false,
+  "espera": {
+   "W": 1.82
+  },
+  "tol_abs": {
+   "W": 0.006
+  },
+  "nota": "Tabla de W(u) de Theis: u = 0.1"
+ },
+ {
+  "metodo": "sub.theis",
+  "datos": {
+   "caudal": 10,
+   "T": {
+    "v": 100,
+    "origen": "tabla"
+   },
+   "S": {
+    "v": 0.001,
+    "origen": "tabla"
+   },
+   "r": 63.245553203367585,
+   "tiempo": 24
+  },
+  "cotejado": false,
+  "espera": {
+   "W": 4.04
+  },
+  "tol_abs": {
+   "W": 0.006
+  },
+  "nota": "Tabla de W(u) de Theis: u = 0.01"
+ },
+ {
+  "metodo": "sub.theis",
+  "datos": {
+   "caudal": 10,
+   "T": {
+    "v": 100,
+    "origen": "tabla"
+   },
+   "S": {
+    "v": 1e-05,
+    "origen": "tabla"
+   },
+   "r": 200.0,
+   "tiempo": 24
+  },
+  "cotejado": false,
+  "espera": {
+   "W": 6.33
+  },
+  "tol_abs": {
+   "W": 0.006
+  },
+  "nota": "Tabla de W(u) de Theis: u = 0.001"
+ },
+ {
+  "metodo": "sub.theis",
+  "datos": {
+   "caudal": 10,
+   "T": {
+    "v": 100,
+    "origen": "tabla"
+   },
+   "S": {
+    "v": 1e-05,
+    "origen": "tabla"
+   },
+   "r": 63.245553203367585,
+   "tiempo": 24
+  },
+  "cotejado": false,
+  "espera": {
+   "W": 8.63
+  },
+  "tol_abs": {
+   "W": 0.006
+  },
+  "nota": "Tabla de W(u) de Theis: u = 0.0001"
+ },
+ {
+  "metodo": "sub.bombeo",
+  "datos": {
+   "metodo": "cooper_jacob",
+   "caudal": 9.12037037037037,
+   "r": 30,
+   "lecturas": [
+    [
+     0.1,
+     0.04
+    ],
+    [
+     0.25,
+     0.08
+    ],
+    [
+     0.5,
+     0.13
+    ],
+    [
+     0.7,
+     0.18
+    ],
+    [
+     1,
+     0.23
+    ],
+    [
+     1.4,
+     0.28
+    ],
+    [
+     1.9,
+     0.33
+    ],
+    [
+     2.33,
+     0.36
+    ],
+    [
+     2.8,
+     0.39
+    ],
+    [
+     3.36,
+     0.42
+    ],
+    [
+     4,
+     0.45
+    ],
+    [
+     5.35,
+     0.5
+    ],
+    [
+     6.8,
+     0.54
+    ],
+    [
+     8.3,
+     0.57
+    ],
+    [
+     8.7,
+     0.58
+    ],
+    [
+     10,
+     0.6
+    ],
+    [
+     13.1,
+     0.64
+    ],
+    [
+     18,
+     0.68
+    ],
+    [
+     27,
+     0.742
+    ],
+    [
+     33,
+     0.753
+    ],
+    [
+     41,
+     0.779
+    ],
+    [
+     48,
+     0.793
+    ],
+    [
+     59,
+     0.819
+    ],
+    [
+     80,
+     0.855
+    ],
+    [
+     95,
+     0.873
+    ],
+    [
+     139,
+     0.915
+    ],
+    [
+     181,
+     0.935
+    ],
+    [
+     245,
+     0.966
+    ],
+    [
+     300,
+     0.99
+    ],
+    [
+     360,
+     1.007
+    ],
+    [
+     480,
+     1.05
+    ],
+    [
+     600,
+     1.053
+    ],
+    [
+     728,
+     1.072
+    ],
+    [
+     830,
+     1.088
+    ]
+   ],
+   "desde": 1.4,
+   "hasta": 30
+  },
+  "cotejado": true,
+  "espera": {
+   "T": 385,
+   "S": 0.00017
+  },
+  "tol_abs": {
+   "T": 20,
+   "S": 2e-05
+  },
+  "nota": "Kruseman y de Ridder (1994), ensayo Oude Korendijk, piezómetro a 30 m: recta de Jacob trazada a mano"
+ },
+ {
+  "metodo": "sub.bombeo",
+  "datos": {
+   "metodo": "theis",
+   "caudal": 9.12037037037037,
+   "r": 30,
+   "lecturas": [
+    [
+     0.1,
+     0.04
+    ],
+    [
+     0.25,
+     0.08
+    ],
+    [
+     0.5,
+     0.13
+    ],
+    [
+     0.7,
+     0.18
+    ],
+    [
+     1,
+     0.23
+    ],
+    [
+     1.4,
+     0.28
+    ],
+    [
+     1.9,
+     0.33
+    ],
+    [
+     2.33,
+     0.36
+    ],
+    [
+     2.8,
+     0.39
+    ],
+    [
+     3.36,
+     0.42
+    ],
+    [
+     4,
+     0.45
+    ],
+    [
+     5.35,
+     0.5
+    ],
+    [
+     6.8,
+     0.54
+    ],
+    [
+     8.3,
+     0.57
+    ],
+    [
+     8.7,
+     0.58
+    ],
+    [
+     10,
+     0.6
+    ],
+    [
+     13.1,
+     0.64
+    ],
+    [
+     18,
+     0.68
+    ],
+    [
+     27,
+     0.742
+    ],
+    [
+     33,
+     0.753
+    ],
+    [
+     41,
+     0.779
+    ],
+    [
+     48,
+     0.793
+    ],
+    [
+     59,
+     0.819
+    ],
+    [
+     80,
+     0.855
+    ],
+    [
+     95,
+     0.873
+    ],
+    [
+     139,
+     0.915
+    ],
+    [
+     181,
+     0.935
+    ],
+    [
+     245,
+     0.966
+    ],
+    [
+     300,
+     0.99
+    ],
+    [
+     360,
+     1.007
+    ],
+    [
+     480,
+     1.05
+    ],
+    [
+     600,
+     1.053
+    ],
+    [
+     728,
+     1.072
+    ],
+    [
+     830,
+     1.088
+    ]
+   ],
+   "hasta": 30
+  },
+  "cotejado": true,
+  "espera": {
+   "T": 392
+  },
+  "tol_abs": {
+   "T": 25
+  },
+  "nota": "Kruseman y de Ridder (1994), ensayo Oude Korendijk, piezómetro a 30 m: curva de Theis superpuesta a mano (la fuente da además S = 0.00016; por mínimos cuadrados sale 0.00018 y no se exige que coincida)"
+ }
+]

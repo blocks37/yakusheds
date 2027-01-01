@@ -1,0 +1,7 @@
+<RCC><qresource prefix="/">
+<file alias="icono.svg">marca/icono.svg</file><file alias="icono-pequeno.svg">marca/icono-pequeno.svg</file>
+<file alias="simbolo.svg">marca/simbolo.svg</file><file alias="simbolo-oscuro.svg">marca/simbolo-oscuro.svg</file>
+<file alias="logotipo.svg">marca/logotipo.svg</file><file alias="logotipo-oscuro.svg">marca/logotipo-oscuro.svg</file>
+<file>abajo-claro.svg</file><file>abajo-oscuro.svg</file><file>cerrar-claro.svg</file><file>cerrar-oscuro.svg</file><file>ok-claro.svg</file><file>ok-oscuro.svg</file>
+<file alias="stix.ttf">letra/STIXGeneral.ttf</file><file alias="stix-cursiva.ttf">letra/STIXGeneralItalic.ttf</file>
+</qresource></RCC>

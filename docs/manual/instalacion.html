@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instalación · YakuSheds</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="../estilo/manual.css">
+</head>
+<body>
+<a class="salta" href="#texto">Ir al texto</a>
+<div class="barra"><a class="marca" href="../index.html"><img src="logo.svg" alt="" width="30" height="30">YakuSheds</a><div class="der"><a href="../index.html#descargar">Descargar</a><a href="https://github.com/blocks37/yakusheds">Código</a></div></div>
+<div class="c">
+<nav class="lado" aria-label="Manuales"><b>Aprender</b><a href="tutorial-antapucro.html">Tutorial: río Lurín</a><a href="manual-de-usuario.html">Manual de la interfaz</a><a href="instalacion.html" aria-current=page>Instalación</a><ul><li><a href="#que-necesita">Qué necesita</a></li><li><a href="#instalar">Instalar</a></li><li><a href="#comprobar-que-quedo-bien">Comprobar que quedó bien</a></li><li><a href="#actualizar">Actualizar</a></li><li><a href="#quitar">Quitar</a></li><li><a href="#quitar-el-aviso-de-windows">Quitar el aviso de Windows</a></li></ul><b>Fundamento</b><a href="guia-cientifica.html">Guía científica</a><a href="calibracion-lurin.html">Calibración con aforos</a><a href="validacion.html">Validación</a><b>Para programar</b><a href="python.html">Python</a><a href="manual-de-mantenimiento.html">Mantenimiento</a><a href="compilacion.html">Compilación</a></nav>
+<main id="texto">
+<h1 id="instalacion">Instalación</h1>
+<h2 id="que-necesita">Qué necesita</h2>
+<ul>
+<li>Windows 10 versión 1809 o más nuevo, o Windows 11, de 64 bits.</li>
+<li>150 MB libres en disco.</li>
+<li>4 GB de memoria. Con terrenos de más de 20 millones de celdas, 8 GB.</li>
+</ul>
+<p>No necesita internet ni permisos de administrador.</p>
+<h2 id="instalar">Instalar</h2>
+<ol>
+<li>Baje el instalador de la <a href="https://blocks37.github.io/yakusheds/#descargar">página del programa</a> y abra <code>YakuSheds-0.7.0-instalador.exe</code>.</li>
+<li>Windows puede mostrar «Windows protegió su PC», porque el instalador no tiene firma digital. Pulse <strong>Más información</strong> y luego <strong>Ejecutar de todas formas</strong>. Hágalo solo si lo bajó de la página del programa.</li>
+<li>Siga los pasos. Se instala en <code>%LOCALAPPDATA%\Programs\YakuSheds</code>.</li>
+</ol>
+<p>Quedan un acceso en el escritorio y otro en el menú Inicio. Los archivos <code>.yks</code> se abren con doble clic.</p>
+<h2 id="comprobar-que-quedo-bien">Comprobar que quedó bien</h2>
+<p>En la carpeta del programa abra una terminal y escriba:</p>
+<pre><code>yakusheds-cli version
+YakuSheds --prueba %TEMP%\yakusheds-prueba
+</code></pre>
+<p>La segunda orden abre el programa y hace sola un recorrido de unos minutos: abre el terreno del Lurín, delimita, calcula, arma las láminas, guarda, escribe el informe y abre la página de los 157 métodos. Deja en esa carpeta las capturas y <code>resultado.txt</code>, que dice «Recorrido correcto» o en qué paso se detuvo.</p>
+<h2 id="actualizar">Actualizar</h2>
+<p>Instale la versión nueva encima. Los proyectos no se tocan: están donde usted los guardó.</p>
+<h2 id="quitar">Quitar</h2>
+<p><strong>Configuración → Aplicaciones → YakuSheds → Desinstalar</strong>. Sus proyectos se quedan.</p>
+<h2 id="quitar-el-aviso-de-windows">Quitar el aviso de Windows</h2>
+<p>El aviso desaparece si el instalador lleva una firma digital de código. Se compra cada año a una entidad certificadora. Mientras tanto, la página de descarga da la huella SHA-256 del instalador. Compárela con la de su archivo:</p>
+<pre><code>certutil -hashfile YakuSheds-0.7.0-instalador.exe SHA256
+</code></pre>
+<div class="sigue"><a href="manual-de-usuario.html">Antes: Manual de la interfaz</a><a href="guia-cientifica.html">Sigue: Guía científica</a></div>
+</main>
+</div>
+<script>
+const enlaces = new Map([...document.querySelectorAll("nav.lado li a")].map(a => [a.hash.slice(1), a]));
+const mira = new IntersectionObserver(v => v.forEach(e => { if (e.isIntersecting) { enlaces.forEach(a => a.classList.remove("aqui")); enlaces.get(e.target.id)?.classList.add("aqui"); } }), {rootMargin: "-70px 0px -75% 0px"});
+enlaces.forEach((a, k) => { const h = document.getElementById(k); if (h) mira.observe(h); });
+</script>
+</body>
+</html>

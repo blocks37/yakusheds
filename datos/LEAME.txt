@@ -1,0 +1,43 @@
+Datos de ejemplo: cuenca del río Lurín, Lima, Perú
+
+lurin.tif           Terreno SRTM de 1 segundo de arco (unos 30 m), en grados WGS 84, alturas enteras en metros.
+                    Recorte del que bajó Juan Pablo Chavarría con el complemento SRTM-Downloader de QGIS, que lo
+                    toma de OpenTopography con el tipo SRTMGL1. La rejilla del archivo es la de ese producto.
+                    NASA lo comparte sin restricciones. Citas:
+                    NASA JPL (2013). NASA Shuttle Radar Topography Mission Global 1 arc second. NASA LP DAAC.
+                    https://doi.org/10.5067/MEASURES/SRTM/SRTMGL1.003
+                    OpenTopography (2013). SRTM Global 30 m. https://doi.org/10.5069/G9445JDF
+
+lurin-series.csv    Un valor por día, del 1 de enero de 1981 al 31 de diciembre de 2025, para la cuenca que llega a la
+                    estación Antapucro (código PE_212700, 950.4 km²). Son los archivos de CAMELS-PE que aportó Juan
+                    Pablo Chavarría: lluvia media de la cuenca (PISCOp 3.0), temperaturas máxima y mínima (PISCOt) y
+                    evapotranspiración potencial (Hargreaves y Samani).
+                    Caudal: el medido por el SENAMHI en Antapucro, 3418 días entre el 1 de setiembre de 2014 y el 31 de
+                    diciembre de 2025. CAMELS-PE lo da en mm por día; aquí está en m³/s, con 950.4 km²:
+                    Q = mm × 950.4 / 86.4. Los días sin medición van vacíos. No hay caudal simulado en esta columna.
+                    Comprobado con dos boletines del SENAMHI: 15 de junio de 2021, 1.8 m³/s (aquí 1.83), y 13 de julio
+                    de 2021, 0.9 m³/s a las 8 de la mañana (aquí 1.01 de media del día).
+                    Cita: Llauca, H., Montesinos-Cáceres, C., Gutiérrez-Reynaga, M. y Lavado-Casimiro, W. (2026).
+                    CAMELS-PE, versión 2.0. Zenodo. https://doi.org/10.5281/zenodo.23890227. Licencia CC BY 4.0.
+
+lurin-maximos.csv   La mayor lluvia de un día de cada año, de 1981 a 2025, en la celda de PISCOp 3.0 más
+                    lluviosa de la parte alta (76.35° O, 12.05° S). Con ella se calculan las crecidas
+                    del ejemplo. Una celda de 10 km suaviza los máximos: para un diseño use los de una estación.
+                    Cita: Gutiérrez, L., Huerta, A., Vásquez, S. y Lavado-Casimiro, W. (2026). Updating a High-Resolution
+                    Gridded Rainfall Dataset for Peru (PISCOp v3.0). Hydrology, 13(11), 306.
+                    Datos: https://doi.org/10.6084/m9.figshare.32411886, con licencia GPL 3.0 o posterior. Este archivo
+                    sale de esos datos y conserva esa licencia: se puede copiar, cambiar y vender, pero quien lo
+                    reparta debe mantenerla. El texto está en licencias/Qt-GPL-3.0.txt. No afecta al programa, que
+                    es Apache 2.0 y funciona igual sin este archivo.
+                    Qué se hizo: se tomó el mayor valor diario de cada año en esa celda (enero de 2027).
+
+Número de curva     Los 83.9 del ejemplo no son un supuesto: los halla el programa para que la tormenta dé los
+                    caudales máximos medidos en Antapucro en 10 años. CAMELS-PE da para esas cuencas entre 81 y 86.
+
+limites/peru.gpkg   Límites para ubicar la cuenca en las láminas. Son de referencia: no sirven para demarcar.
+  Departamentos y provincias (2023) y distritos (2025): INEI, descargados de GeoGPS Perú
+  (geogpsperu.com). Se simplificaron y se pusieron los nombres en minúsculas con sus tildes.
+  El INEI es el autor y los ofrece para descarga en su portal de datos espaciales: cite la fuente. No se
+  encontró una licencia escrita que diga en qué condiciones se reparten. El programa funciona sin este archivo:
+  solo faltarían los mapas de ubicación de las láminas.
+  Países vecinos: Natural Earth 1:50 000 000 (dominio público), del paquete world-atlas (ISC).

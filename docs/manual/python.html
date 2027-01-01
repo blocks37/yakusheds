@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python · YakuSheds</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="../estilo/manual.css">
+</head>
+<body>
+<a class="salta" href="#texto">Ir al texto</a>
+<div class="barra"><a class="marca" href="../index.html"><img src="logo.svg" alt="" width="30" height="30">YakuSheds</a><div class="der"><a href="../index.html#descargar">Descargar</a><a href="https://github.com/blocks37/yakusheds">Código</a></div></div>
+<div class="c">
+<nav class="lado" aria-label="Manuales"><b>Aprender</b><a href="tutorial-antapucro.html">Tutorial: río Lurín</a><a href="manual-de-usuario.html">Manual de la interfaz</a><a href="instalacion.html">Instalación</a><b>Fundamento</b><a href="guia-cientifica.html">Guía científica</a><a href="calibracion-lurin.html">Calibración con aforos</a><a href="validacion.html">Validación</a><b>Para programar</b><a href="python.html" aria-current=page>Python</a><ul><li><a href="#instalar-el-modulo">Instalar el módulo</a></li><li><a href="#lo-basico">Lo básico</a></li><li><a href="#con-pandas">Con pandas</a></li><li><a href="#muchos-escenarios">Muchos escenarios</a></li><li><a href="#cuencas">Cuencas</a></li><li><a href="#errores">Errores</a></li><li><a href="#repetir-un-estudio">Repetir un estudio</a></li><li><a href="#con-un-asistente-de-ia">Con un asistente de IA</a></li><li><a href="#sin-python-la-linea-de-ordenes">Sin Python: la línea de órdenes</a></li></ul><a href="manual-de-mantenimiento.html">Mantenimiento</a><a href="compilacion.html">Compilación</a></nav>
+<main id="texto">
+<h1 id="usar-yakusheds-desde-python">Usar YakuSheds desde Python</h1>
+<p>El módulo <code>yakusheds</code> llama al mismo motor que la ventana. Da los mismos números.</p>
+<h2 id="instalar-el-modulo">Instalar el módulo</h2>
+<p>Necesita Python 3.9 o más nuevo, de 64 bits, y YakuSheds instalado.</p>
+<pre><code>pip install &quot;%LOCALAPPDATA%\Programs\YakuSheds\python&quot;
+</code></pre>
+<p>El módulo busca <code>libyakusheds.dll</code> en la carpeta del programa. Si la tiene en otro lugar, ponga la ruta en la variable <code>YAKUSHEDS_DLL</code>.</p>
+<h2 id="lo-basico">Lo básico</h2>
+<pre><code class="language-python">import yakusheds as ys
+
+ys.metodos(&quot;infiltración&quot;)          # buscar
+ys.ayuda(&quot;hid.numero_curva&quot;)        # qué pide y en qué unidades
+
+r = ys.calcula(&quot;hid.numero_curva&quot;, lluvia=60, cubierta=&quot;una&quot;,
+               nc=ys.medido(78, &quot;Mapa de suelos 1:25 000&quot;), humedad=&quot;media&quot;, **{&quot;lambda&quot;: 0.2})
+r[&quot;q&quot;]          # 17.78 mm
+r.avisos        # lista de avisos
+r.estado        # calculado, con_avisos o no_adoptar
+print(r)        # todo
+</code></pre>
+<p>Los datos que mandan en el resultado piden origen: <code>ys.medido</code>, <code>ys.calculado</code>, <code>ys.tabla</code> o <code>ys.supuesto</code>.</p>
+<p><code>lambda</code> es una palabra reservada de Python. Por eso va en un diccionario.</p>
+<h2 id="con-pandas">Con pandas</h2>
+<pre><code class="language-python">import pandas as pd
+import yakusheds as ys
+
+s = pd.read_csv(&quot;lluvia.csv&quot;, parse_dates=[&quot;fecha&quot;], index_col=&quot;fecha&quot;)[&quot;mm&quot;].asfreq(&quot;D&quot;)
+m = ys.calcula(&quot;met.maximos&quot;, inicio=int(s.index[0].strftime(&quot;%Y%m%d&quot;)), serie=s, mes_inicio=9, minimo=90)
+anual = m.tabla(&quot;anual&quot;)[[&quot;anio&quot;, &quot;valor&quot;]]
+
+f = ys.calcula(&quot;est.ajuste&quot;, serie=anual, distribucion=&quot;gumbel&quot;, ajuste=&quot;momentos_l&quot;,
+               periodos=[2, 10, 50, 100], confianza=90, remuestreos=1000, semilla=1)
+f.tabla(&quot;cuantiles&quot;)
+</code></pre>
+<p><code>NaN</code> cuenta como hueco. Con la misma semilla, el remuestreo da siempre lo mismo.</p>
+<h2 id="muchos-escenarios">Muchos escenarios</h2>
+<pre><code class="language-python">base = ys.ejemplo(&quot;hid.crecida&quot;)
+for nc in range(65, 91, 5):
+    print(nc, ys.calcula(&quot;hid.crecida&quot;, base, nc=ys.supuesto(nc))[&quot;Q100&quot;])
+</code></pre>
+<h2 id="cuencas">Cuencas</h2>
+<pre><code class="language-python">c = ys.cuenca(&quot;terreno.tif&quot;, -76.6245, -11.4578, grados=True, radio=150, exporta=[&quot;cuenca.gpkg&quot;])
+c[&quot;area&quot;], c[&quot;pendiente&quot;]
+c.json[&quot;propuestas&quot;]     # los cauces cercanos; elija otro con propuesta=1
+</code></pre>
+<h2 id="errores">Errores</h2>
+<pre><code class="language-python">try:
+    ys.calcula(&quot;hid.crecida&quot;, base, nc=75)
+except ys.ErrorYaku as e:
+    print(e, e.codigo, e.campo)   # falta el origen del número de curva
+</code></pre>
+<h2 id="repetir-un-estudio">Repetir un estudio</h2>
+<p>El <strong>Paquete del estudio</strong> que guarda la ventana trae <code>repetir.py</code>. Descomprímalo y corra <code>python repetir.py</code>: vuelve a hacer cada cálculo y dice si sale igual.</p>
+<h2 id="con-un-asistente-de-ia">Con un asistente de IA</h2>
+<p><code>yakusheds-cli mcp</code> es un servicio MCP: deja que un asistente, como Claude, use el motor. Así los números los da YakuSheds y no los inventa el asistente.</p>
+<p>En el archivo de configuración de servidores MCP de su asistente ponga:</p>
+<pre><code class="language-json">{&quot;mcpServers&quot;: {&quot;yakusheds&quot;: {
+  &quot;command&quot;: &quot;C:\\Users\\SU_USUARIO\\AppData\\Local\\Programs\\YakuSheds\\yakusheds-cli.exe&quot;,
+  &quot;args&quot;: [&quot;mcp&quot;]}}}
+</code></pre>
+<p>Después puede pedirle, por ejemplo: «con YakuSheds, calcula el tiempo de concentración de una cuenca de 120 km²».</p>
+<p>El asistente puede buscar métodos, leer sus fichas, calcular, variar los datos, delimitar una cuenca y leer un proyecto <code>.yks</code>. No puede cambiar ni borrar archivos. Cada resultado le llega con sus avisos y sus fuentes: pídale que se los muestre.</p>
+<h2 id="sin-python-la-linea-de-ordenes">Sin Python: la línea de órdenes</h2>
+<pre><code>yakusheds-cli lista
+yakusheds-cli ficha hid.tc
+yakusheds-cli ejemplo hid.tc &gt; datos.json
+yakusheds-cli calcula hid.tc datos.json
+</code></pre>
+<p>Con <code>--json</code> escribe la respuesta completa, para usarla desde R, Excel u otro programa.</p>
+<div class="sigue"><a href="validacion.html">Antes: Validación</a><a href="manual-de-mantenimiento.html">Sigue: Mantenimiento</a></div>
+</main>
+</div>
+<script>
+const enlaces = new Map([...document.querySelectorAll("nav.lado li a")].map(a => [a.hash.slice(1), a]));
+const mira = new IntersectionObserver(v => v.forEach(e => { if (e.isIntersecting) { enlaces.forEach(a => a.classList.remove("aqui")); enlaces.get(e.target.id)?.classList.add("aqui"); } }), {rootMargin: "-70px 0px -75% 0px"});
+enlaces.forEach((a, k) => { const h = document.getElementById(k); if (h) mira.observe(h); });
+</script>
+</body>
+</html>

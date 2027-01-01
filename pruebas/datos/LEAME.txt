@@ -1,0 +1,15 @@
+
+obrajillo.tif     Cuenca alta del río Chillón, Lima, Perú. Estación Obrajillo.
+rio_blanco.tif    Cuenca del río Blanco, alto Rímac, Lima, Perú.
+
+Son recortes del modelo digital de superficie Copernicus DEM GLO-30, de 1 segundo de arco.
+
+© DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, provisto bajo COPERNICUS
+por la Unión Europea y la ESA. Todos los derechos reservados.
+
+antioquia.csv            Lluvia, evapotranspiración y caudal de la cuenca del Lurín en Antioquía (PE_47A00F5E, 806.4 km²), de
+                         2018 a 2025, y el caudal simulado por PISCO-ARNOVIC. El caudal se pasó de mm a m³/s.
+antapucro-camels.csv     Caudal simulado por PISCO-ARNOVIC en Antapucro (PE_212700), de 2013 a 2025. Solo sirve para comparar.
+
+Los dos salen de CAMELS-PE, versión 2.0 (Llauca y otros, 2026), con licencia CC BY 4.0.
+https://doi.org/10.5281/zenodo.23890227

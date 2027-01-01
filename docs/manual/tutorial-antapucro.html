@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tutorial: río Lurín · YakuSheds</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="../estilo/manual.css">
+</head>
+<body>
+<a class="salta" href="#texto">Ir al texto</a>
+<div class="barra"><a class="marca" href="../index.html"><img src="logo.svg" alt="" width="30" height="30">YakuSheds</a><div class="der"><a href="../index.html#descargar">Descargar</a><a href="https://github.com/blocks37/yakusheds">Código</a></div></div>
+<div class="c">
+<nav class="lado" aria-label="Manuales"><b>Aprender</b><a href="tutorial-antapucro.html" aria-current=page>Tutorial: río Lurín</a><ul><li><a href="#antes-de-empezar">Antes de empezar</a></li><li><a href="#paso-1-abrir-los-archivos">Paso 1. Abrir los archivos</a></li><li><a href="#paso-2-delimitar-la-cuenca">Paso 2. Delimitar la cuenca</a></li><li><a href="#paso-3-revisar-las-series">Paso 3. Revisar las series</a></li><li><a href="#paso-4-calcular-las-crecidas">Paso 4. Calcular las crecidas</a></li><li><a href="#paso-5-calibrar-un-modelo">Paso 5. Calibrar un modelo</a></li><li><a href="#paso-6-las-laminas">Paso 6. Las láminas</a></li><li><a href="#paso-7-el-informe">Paso 7. El informe</a></li><li><a href="#si-quiere-seguir-practicando">Si quiere seguir practicando</a></li><li><a href="#errores-comunes">Errores comunes</a></li><li><a href="#cuanto-creer-en-estos-resultados">Cuánto creer en estos resultados</a></li><li><a href="#de-donde-salen-los-datos">De dónde salen los datos</a></li></ul><a href="manual-de-usuario.html">Manual de la interfaz</a><a href="instalacion.html">Instalación</a><b>Fundamento</b><a href="guia-cientifica.html">Guía científica</a><a href="calibracion-lurin.html">Calibración con aforos</a><a href="validacion.html">Validación</a><b>Para programar</b><a href="python.html">Python</a><a href="manual-de-mantenimiento.html">Mantenimiento</a><a href="compilacion.html">Compilación</a></nav>
+<main id="texto">
+<h1 id="tutorial-la-cuenca-del-rio-lurin-en-antapucro">Tutorial: la cuenca del río Lurín en Antapucro</h1>
+<p>En este tutorial hará un estudio hidrológico completo, desde archivos sueltos hasta el informe. Usa datos reales del río Lurín, en Lima. Cada paso dice qué pulsar, qué debe salir y qué significa.</p>
+<p><strong>Tiempo:</strong> unos 30 minutos si lee todo; 10 si solo sigue los pasos.</p>
+<p><strong>Al terminar sabrá:</strong></p>
+<ul>
+<li>delimitar una cuenca y leer su morfología;</li>
+<li>revisar una serie de lluvia y una de caudal;</li>
+<li>calcular las crecidas de 2 a 500 años y saber cuánto creerles;</li>
+<li>calibrar un modelo con caudales medidos y comprobarlo;</li>
+<li>sacar las láminas y el informe.</li>
+</ul>
+<h2 id="antes-de-empezar">Antes de empezar</h2>
+<ol>
+<li>Instale el programa. Vea <a href="instalacion.html">Instalación</a>.</li>
+<li>Baje los datos del tutorial desde la <a href="https://blocks37.github.io/yakusheds/#descargar">página del programa</a> y descomprímalos en su computadora.</li>
+</ol>
+<p>Dentro hay cinco carpetas. En este tutorial se usa la primera; las demás sirven para seguir practicando.</p>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Carpeta</th>
+<th>Qué trae</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 Para empezar</strong></td>
+<td>Los tres archivos del tutorial</td>
+</tr>
+<tr>
+<td><strong>2 Mas datos</strong></td>
+<td>Puntos, estaciones, otra estación de aforo</td>
+</tr>
+<tr>
+<td><strong>3 Los 157 metodos</strong></td>
+<td>Un libro con los datos y el resultado de cada método</td>
+</tr>
+<tr>
+<td><strong>4 Proyecto listo</strong></td>
+<td>El estudio ya hecho, para comparar</td>
+</tr>
+<tr>
+<td><strong>5 Resultados esperados</strong></td>
+<td>Las láminas y el informe en PDF</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="el-caso">El caso</h3>
+<p>El río Lurín nace a más de 5000 metros, en la sierra de Huarochirí, y llega al mar al sur de Lima. En <strong>Antapucro</strong>, a unos 1000 metros de altitud, el SENAMHI mide su caudal. Por encima de ese punto está casi toda el agua del río: abajo prácticamente no llueve.</p>
+<p>Queremos saber tres cosas:</p>
+<ol>
+<li>Cómo es la cuenca que llega a Antapucro.</li>
+<li>Qué caudal trae una crecida de 100 años.</li>
+<li>Si un modelo puede reproducir el caudal de cada día desde la lluvia.</li>
+</ol>
+<h3 id="los-tres-archivos">Los tres archivos</h3>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Qué es</th>
+<th>Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Terreno SRTM del rio Lurin.tif</strong></td>
+<td>Las alturas del terreno</td>
+<td>Una celda cada 30 m. 2877 × 1969 celdas</td>
+</tr>
+<tr>
+<td><strong>Antapucro - datos diarios.xlsx</strong></td>
+<td>Una fila por día, de 1981 a 2025</td>
+<td>Lluvia, temperatura máxima y mínima, evapotranspiración y caudal</td>
+</tr>
+<tr>
+<td><strong>Lluvia maxima anual - parte alta.csv</strong></td>
+<td>El día más lluvioso de cada año</td>
+<td>45 años, de 1981 a 2025</td>
+</tr>
+</tbody>
+</table></div>
+<p>Por qué hay dos lluvias: la diaria es el <strong>promedio de toda la cuenca</strong> y sirve para los caudales. La máxima anual es la de <strong>un solo lugar de la parte alta</strong>, donde llueve más, y sirve para las crecidas. Usar la primera para crecidas da valores muy bajos.</p>
+<p>En este caso las dos salen de PISCOp, una malla de lluvia de todo el Perú, porque no hay un pluviómetro con tantos años. En un proyecto suyo, use los máximos de una estación.</p>
+<h2 id="paso-1-abrir-los-archivos">Paso 1. Abrir los archivos</h2>
+<figure><a href="../imagenes/inicio.webp" title="Ver más grande"><img src="../imagenes/inicio.webp" alt="Inicio, con el botón Elegir archivos" width="1920" height="1168" loading="lazy"></a><figcaption>Inicio, con el botón Elegir archivos</figcaption></figure>
+<ol>
+<li>Abra YakuSheds. En <strong>Inicio</strong>, pulse <strong>Elegir archivos…</strong> (1).</li>
+<li>Entre a la carpeta <strong>1 Para empezar</strong> y elija los tres archivos a la vez, con la tecla Ctrl. También puede arrastrarlos juntos a la ventana.</li>
+</ol>
+<p><strong>Debe salir</strong> el mapa del terreno y, a la izquierda, seis series (1):</p>
+<figure><a href="../imagenes/abiertos.webp" title="Ver más grande"><img src="../imagenes/abiertos.webp" alt="El terreno y las seis series" width="1920" height="1168" loading="lazy"></a><figcaption>El terreno y las seis series</figcaption></figure>
+<ul>
+<li>Lluvia, mm</li>
+<li>Temperatura máxima y mínima, °C</li>
+<li>Evapotranspiración, mm</li>
+<li>Caudal, m³/s</li>
+<li>Lluvia máxima anual - parte alta, mm</li>
+</ul>
+<p>El programa leyó los títulos de las columnas y reconoció cada una. En el mapa, el verde es lo más bajo y el blanco lo más alto. La esquina gris azulada es el mar.</p>
+<h2 id="paso-2-delimitar-la-cuenca">Paso 2. Delimitar la cuenca</h2>
+<p>La cuenca es todo el terreno cuya agua pasa por un punto. Ese punto es la <strong>salida</strong>: aquí, la estación Antapucro.</p>
+<ol>
+<li>En la hoja <strong>Cuenca</strong>, pulse <strong>Por coordenadas…</strong> (2 en la figura de arriba).</li>
+<li>Escriba Este <strong>322905</strong> y Norte <strong>8669475</strong>. Pulse <strong>Aceptar</strong>.</li>
+</ol>
+<figure><a href="../imagenes/coordenadas.webp" title="Ver más grande"><img src="../imagenes/coordenadas.webp" alt="Las coordenadas de Antapucro" width="444" height="256" loading="lazy"></a><figcaption>Las coordenadas de Antapucro</figcaption></figure>
+<p>En un trabajo suyo puede hacer clic en el río con <strong>Punto de salida</strong>. Junto al cursor verá cuántos km² llegan a cada punto: así sabe que está sobre el cauce y no al lado.</p>
+<p><strong>Debe salir:</strong></p>
+<figure><a href="../imagenes/cuenca.webp" title="Ver más grande"><img src="../imagenes/cuenca.webp" alt="La cuenca delimitada" width="1920" height="1168" loading="lazy"></a><figcaption>La cuenca delimitada</figcaption></figure>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Medida</th>
+<th style="text-align: right;">Valor</th>
+<th>Qué dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Área</td>
+<td style="text-align: right;">951.53 km²</td>
+<td>CAMELS-PE publica 950.4 para la misma estación. Coinciden</td>
+</tr>
+<tr>
+<td>Altitud media</td>
+<td style="text-align: right;">3497 m</td>
+<td>Cuenca de sierra: la mitad está por encima de 3592 m</td>
+</tr>
+<tr>
+<td>Altitud mínima y máxima</td>
+<td style="text-align: right;">1003 y 5260 m</td>
+<td>Más de 4200 m de desnivel</td>
+</tr>
+<tr>
+<td>Pendiente media</td>
+<td style="text-align: right;">44.39 %</td>
+<td>Laderas muy fuertes: el agua baja rápido y arrastra suelo</td>
+</tr>
+<tr>
+<td>Índice de compacidad</td>
+<td style="text-align: right;">1.468</td>
+<td>Alargada. La crecida llega más repartida que en una redonda</td>
+</tr>
+<tr>
+<td>Tiempo de concentración</td>
+<td style="text-align: right;">14.78 h</td>
+<td>Lo que tarda el agua del punto más lejano</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Si el área le sale muy distinta</strong>, el punto cayó fuera del río. Pulse la × junto a la cuenca y repita.</p>
+</blockquote>
+<p>Guarde ahora el proyecto con <strong>Ctrl+S</strong>. Le servirá para volver a cualquier paso.</p>
+<h3 id="mirar-la-cuenca-por-todos-lados">Mirar la cuenca por todos lados</h3>
+<p>Pulse <strong>En 3D</strong>. Arrastre para girar. Se ve el valle angosto por donde baja el río y cómo se abre hacia la parte alta.</p>
+<figure><a href="../imagenes/tres-d.webp" title="Ver más grande"><img src="../imagenes/tres-d.webp" alt="La cuenca en 3D" width="1920" height="1168" loading="lazy"></a><figcaption>La cuenca en 3D</figcaption></figure>
+<p>Pulse <strong>Morfología</strong> para ver todas las medidas y sus figuras.</p>
+<figure><a href="../imagenes/morfologia.webp" title="Ver más grande"><img src="../imagenes/morfologia.webp" alt="La morfología" width="1920" height="1168" loading="lazy"></a><figcaption>La morfología</figcaption></figure>
+<ul>
+<li><strong>Curva hipsométrica.</strong> Dice qué parte de la cuenca está por encima de cada altura. Aquí, el 37 % está por encima de los 4000 m.</li>
+<li><strong>Área por altitud.</strong> La barra más alta está cerca de los 4600 m. Ahí llueve más que abajo.</li>
+<li><strong>Tiempo de concentración.</strong> En las tablas están las fórmulas, una por una. Van de 5 a 18 horas, y un asterisco marca las que se dedujeron en cuencas de otro tamaño. El programa usa la mediana de las demás; usted puede usar otra si conoce el río.</li>
+</ul>
+<h2 id="paso-3-revisar-las-series">Paso 3. Revisar las series</h2>
+<p>Un cálculo no es mejor que sus datos. Antes de calcular, mírelos.</p>
+<h3 id="la-lluvia">La lluvia</h3>
+<p>En la hoja <strong>Series</strong>, haga clic en <strong>Lluvia, mm</strong>.</p>
+<figure><a href="../imagenes/series.webp" title="Ver más grande"><img src="../imagenes/series.webp" alt="La serie de lluvia" width="1920" height="1168" loading="lazy"></a><figcaption>La serie de lluvia</figcaption></figure>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Cifra</th>
+<th style="text-align: right;">Valor</th>
+<th>Qué dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Días</td>
+<td style="text-align: right;">16 436</td>
+<td>45 años completos</td>
+</tr>
+<tr>
+<td>Sin dato</td>
+<td style="text-align: right;">0 %</td>
+<td>No hay huecos</td>
+</tr>
+<tr>
+<td>Media de cada año</td>
+<td style="text-align: right;">353.1 mm</td>
+<td>Cuenca seca</td>
+</tr>
+<tr>
+<td>Máximo</td>
+<td style="text-align: right;">20.93 mm</td>
+<td>Bajo para un día de tormenta</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La franja amarilla es importante.</strong> Dice que esta lluvia parece el promedio de un área: llueve casi todos los días y poco. Es verdad: viene de PISCO, una malla de todo el Perú. Sirve para los caudales. Para las crecidas usaremos la otra serie.</p>
+<p>Baje para ver el régimen de cada mes. El 86 % de la lluvia cae entre diciembre y marzo.</p>
+<h3 id="el-caudal">El caudal</h3>
+<p>Haga clic en <strong>Caudal, m³/s</strong>.</p>
+<figure><a href="../imagenes/serie-caudal.webp" title="Ver más grande"><img src="../imagenes/serie-caudal.webp" alt="La serie de caudal" width="1920" height="1168" loading="lazy"></a><figcaption>La serie de caudal</figcaption></figure>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Cifra</th>
+<th style="text-align: right;">Valor</th>
+<th>Qué dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin dato</td>
+<td style="text-align: right;">79.2 %</td>
+<td>Hay caudal medido solo desde setiembre de 2014</td>
+</tr>
+<tr>
+<td>Media</td>
+<td style="text-align: right;">4.962 m³/s</td>
+<td>De los 3418 días medidos</td>
+</tr>
+<tr>
+<td>Máximo</td>
+<td style="text-align: right;">80.07 m³/s</td>
+<td>Marzo de 2017, El Niño costero</td>
+</tr>
+<tr>
+<td>Mínimo</td>
+<td style="text-align: right;">0 m³/s</td>
+<td>Hay días sin agua en el río</td>
+</tr>
+</tbody>
+</table></div>
+<p>El programa avisa que hay menos de ocho años completos y por eso no busca tendencias. Hace bien: con tan pocos años, una tendencia no dice nada.</p>
+<h2 id="paso-4-calcular-las-crecidas">Paso 4. Calcular las crecidas</h2>
+<p>Ahora la segunda pregunta: qué caudal trae una crecida de 100 años.</p>
+<h3 id="llenar-los-datos">Llenar los datos</h3>
+<p>Vaya a la hoja <strong>Crecidas</strong>.</p>
+<figure><a href="../imagenes/crecidas-datos.webp" title="Ver más grande"><img src="../imagenes/crecidas-datos.webp" alt="Los datos de la crecida" width="1920" height="1168" loading="lazy"></a><figcaption>Los datos de la crecida</figcaption></figure>
+<ol>
+<li><strong>Serie:</strong> ya está elegida la lluvia máxima anual. No use la diaria.</li>
+<li><strong>Cómo se leyó:</strong> elija <strong>A hora fija (× 1.13)</strong>. Los pluviómetros con que se hizo esa lluvia se leen una vez al día, así que una tormenta que pasa por la hora de lectura queda partida en dos. El 1.13 lo corrige.</li>
+<li><strong>Número de curva:</strong> déjelo vacío. Como hay caudales medidos, el programa lo halla.</li>
+<li>Pulse <strong>Calcular todo</strong>.</li>
+</ol>
+<figure><a href="../imagenes/como-se-leyo.webp" title="Ver más grande"><img src="../imagenes/como-se-leyo.webp" alt="Las opciones de lectura" width="475" height="465" loading="lazy"></a><figcaption>Las opciones de lectura</figcaption></figure>
+<p>Lo demás viene puesto: el área y el tiempo de concentración son los de la cuenca; la tormenta dura 24 horas.</p>
+<h3 id="leer-el-resultado">Leer el resultado</h3>
+<figure><a href="../imagenes/crecidas.webp" title="Ver más grande"><img src="../imagenes/crecidas.webp" alt="El resultado de las crecidas" width="1920" height="1168" loading="lazy"></a><figcaption>El resultado de las crecidas</figcaption></figure>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Periodo de retorno</th>
+<th style="text-align: right;">Caudal, m³/s</th>
+<th style="text-align: right;">Probabilidad en un año</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2 años</td>
+<td style="text-align: right;">21.75</td>
+<td style="text-align: right;">50 %</td>
+</tr>
+<tr>
+<td style="text-align: right;">5 años</td>
+<td style="text-align: right;">59.99</td>
+<td style="text-align: right;">20 %</td>
+</tr>
+<tr>
+<td style="text-align: right;">10 años</td>
+<td style="text-align: right;">95.1</td>
+<td style="text-align: right;">10 %</td>
+</tr>
+<tr>
+<td style="text-align: right;">25 años</td>
+<td style="text-align: right;">152.2</td>
+<td style="text-align: right;">4 %</td>
+</tr>
+<tr>
+<td style="text-align: right;">50 años</td>
+<td style="text-align: right;">206.1</td>
+<td style="text-align: right;">2 %</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>100 años</strong></td>
+<td style="text-align: right;"><strong>270.4</strong></td>
+<td style="text-align: right;"><strong>1 %</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">200 años</td>
+<td style="text-align: right;">346.5</td>
+<td style="text-align: right;">0.5 %</td>
+</tr>
+<tr>
+<td style="text-align: right;">500 años</td>
+<td style="text-align: right;">467.1</td>
+<td style="text-align: right;">0.2 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lea lo que dicen los renglones de abajo, porque ahí está cómo se llegó:</p>
+<ol>
+<li>Con 100 años de periodo de retorno llueven 46.53 mm y escurren 15.82 mm. El suelo se queda con dos tercios.</li>
+<li>La lluvia se multiplicó por 1.13. Los caudales medidos, que son medias de un día, se multiplicaron por 1.34 para estimar el pico.</li>
+<li><strong>El aviso:</strong> solo hay 10 años de caudal medido. Hasta 10 años de periodo de retorno, el cálculo se apoya en mediciones. De ahí en adelante es extrapolación.</li>
+<li>Con un número de curva de <strong>83.9</strong>, la tormenta de 10 años da el caudal medido de 10 años. Pulse <strong>Usar 83.9</strong> para guardarlo en el proyecto.</li>
+</ol>
+<h3 id="las-figuras">Las figuras</h3>
+<figure><a href="../imagenes/hidrogramas.webp" title="Ver más grande"><img src="../imagenes/hidrogramas.webp" alt="Los hidrogramas" width="1920" height="1168" loading="lazy"></a><figcaption>Los hidrogramas</figcaption></figure>
+<ul>
+<li><strong>Hidrogramas por periodo de retorno.</strong> El caudal sube en unas 10 horas y baja más despacio. El pico llega a las 22 horas del inicio de la tormenta.</li>
+<li><strong>Crecida de 500 años.</strong> Arriba, la lluvia de cada hora: en azul la que cae, en naranja la que escurre. Al principio todo se infiltra.</li>
+<li><strong>Caudal máximo por método.</strong> Compara tres caminos. Para 100 años, el hidrograma da 270 m³/s; los caudales medidos, extrapolados, 212; y la fórmula racional, 661. La racional supone que llueve igual en toda la cuenca a la vez: en 951 km² eso no pasa, y por eso exagera.</li>
+<li><strong>Logística generalizada.</strong> Es la distribución que mejor se ajustó a los 45 máximos. La banda celeste se abre mucho a la derecha: esa es la incertidumbre de hablar de 500 años con 45 de datos.</li>
+</ul>
+<blockquote>
+<p><strong>Para un proyecto real.</strong> El caudal de 100 años de este ejercicio depende de una lluvia de malla y de solo 10 años de aforo. Compare con estaciones cercanas y con huellas de crecidas antes de diseñar.</p>
+</blockquote>
+<h3 id="ver-las-ecuaciones">Ver las ecuaciones</h3>
+<p>Pulse la pestaña <strong>Paso a paso</strong>, a la derecha. Elija arriba qué cálculo quiere ver. Cada ecuación sale con sus números.</p>
+<figure><a href="../imagenes/paso-a-paso.webp" title="Ver más grande"><img src="../imagenes/paso-a-paso.webp" alt="Paso a paso" width="1920" height="1168" loading="lazy"></a><figcaption>Paso a paso</figcaption></figure>
+<h2 id="paso-5-calibrar-un-modelo">Paso 5. Calibrar un modelo</h2>
+<p>La tercera pregunta: ¿puede un modelo dar el caudal de cada día desde la lluvia?</p>
+<p><strong>Calibrar</strong> es buscar los parámetros con que el modelo se parece más a lo medido. <strong>Comprobar</strong> es ver si acierta en años que no usó. Lo segundo es lo que vale.</p>
+<h3 id="llenar-los-datos_1">Llenar los datos</h3>
+<p>Vaya a la hoja <strong>Caudales</strong>.</p>
+<figure><a href="../imagenes/caudales-datos.webp" title="Ver más grande"><img src="../imagenes/caudales-datos.webp" alt="Los datos de los modelos" width="1920" height="1168" loading="lazy"></a><figcaption>Los datos de los modelos</figcaption></figure>
+<ol>
+<li>Las tres series vienen puestas.</li>
+<li>Deje marcados <strong>GR4J</strong>, <strong>GR6J</strong> y <strong>HBV</strong>.</li>
+</ol>
+<p>Baje hasta <strong>Ajuste</strong>:</p>
+<figure><a href="../imagenes/caudales-periodo.webp" title="Ver más grande"><img src="../imagenes/caudales-periodo.webp" alt="El periodo de calibración" width="1920" height="1168" loading="lazy"></a><figcaption>El periodo de calibración</figcaption></figure>
+<ol>
+<li>En <strong>Que se parezca en</strong>, elija <strong>Un punto medio (KGE de raíces)</strong>. Así pesan igual las crecidas y el estiaje.</li>
+<li>En <strong>Calibrar desde</strong> escriba <strong>01/09/2018</strong> y en <strong>Calibrar hasta</strong>, <strong>31/08/2022</strong>. Son los cuatro años que mejor sirven para acertar en los demás. El año hidrológico empieza en setiembre.</li>
+<li>Pulse <strong>Calibrar y calcular</strong>. Tarda unos segundos.</li>
+</ol>
+<figure><a href="../imagenes/objetivo.webp" title="Ver más grande"><img src="../imagenes/objetivo.webp" alt="Las opciones del ajuste" width="475" height="842" loading="lazy"></a><figcaption>Las opciones del ajuste</figcaption></figure>
+<h3 id="leer-el-resultado_1">Leer el resultado</h3>
+<figure><a href="../imagenes/caudales.webp" title="Ver más grande"><img src="../imagenes/caudales.webp" alt="El resultado de la calibración" width="1920" height="1168" loading="lazy"></a><figcaption>El resultado de la calibración</figcaption></figure>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th style="text-align: right;">KGE en la comprobación</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GR4J</td>
+<td style="text-align: right;">0.259</td>
+<td>No adoptar</td>
+</tr>
+<tr>
+<td>GR6J</td>
+<td style="text-align: right;">0.396</td>
+<td>No adoptar</td>
+</tr>
+<tr>
+<td><strong>HBV</strong></td>
+<td style="text-align: right;"><strong>0.696</strong></td>
+<td>Es el que sirve</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><strong>El KGE</strong> va de menos infinito a 1. Un 1 es perfecto. Por debajo de 0.5 el programa no recomienda usar el modelo.</li>
+<li><strong>Usar este caudal en el proyecto</strong> pasa el caudal de HBV a las series, marcado como simulado. Así tiene 45 años de caudal en vez de los 3418 días medidos.</li>
+<li><strong>Caudal observado y simulado.</strong> Lo que está entre las dos líneas de puntos es la calibración. Lo de afuera, la comprobación.</li>
+</ol>
+<p>Que dos modelos fallen está bien: por eso se prueban varios.</p>
+<figure><a href="../imagenes/duracion.webp" title="Ver más grande"><img src="../imagenes/duracion.webp" alt="Dispersión y curvas de duración" width="1920" height="1168" loading="lazy"></a><figcaption>Dispersión y curvas de duración</figcaption></figure>
+<ul>
+<li><strong>HBV contra lo observado.</strong> Cada punto es un día. Si está sobre la diagonal, acertó. Aquí hay mucha dispersión en los caudales altos: el modelo acierta mejor el conjunto que un día cualquiera.</li>
+<li><strong>Curvas de duración.</strong> La línea negra es lo medido. HBV la sigue casi todo el tiempo. GR4J y GR6J dan demasiada agua en el estiaje.</li>
+</ul>
+<blockquote>
+<p><strong>Mire el verano de 2023.</strong> Todos los modelos dan el doble o más de lo que midió el río. La estación de Antioquía, aguas arriba, dice lo mismo que Antapucro: la sospecha cae sobre la lluvia de ese verano. Cuando un modelo falla, el error puede estar en el dato.</p>
+</blockquote>
+<h2 id="paso-6-las-laminas">Paso 6. Las láminas</h2>
+<p>Vaya a la hoja <strong>Láminas</strong>.</p>
+<figure><a href="../imagenes/laminas.webp" title="Ver más grande"><img src="../imagenes/laminas.webp" alt="Las láminas" width="1920" height="1168" loading="lazy"></a><figcaption>Las láminas</figcaption></figure>
+<ol>
+<li>A la derecha, marque las que quiere: ubicación y red, altitudes, pendientes, subcuencas, isócronas.</li>
+<li>Pulse <strong>Empresa y logo</strong> y llene el cajetín.</li>
+<li>Pulse <strong>Guardar en un PDF…</strong>.</li>
+</ol>
+<figure><a href="../imagenes/cajetin.webp" title="Ver más grande"><img src="../imagenes/cajetin.webp" alt="El cajetín" width="1920" height="1168" loading="lazy"></a><figcaption>El cajetín</figcaption></figure>
+<p>Al imprimir, elija <strong>tamaño real</strong> o 100 %. Con «ajustar a la página» la escala deja de ser la que dice la lámina.</p>
+<h2 id="paso-7-el-informe">Paso 7. El informe</h2>
+<p>Vaya a la hoja <strong>Informe</strong>.</p>
+<figure><a href="../imagenes/informe.webp" title="Ver más grande"><img src="../imagenes/informe.webp" alt="El informe" width="1920" height="1168" loading="lazy"></a><figcaption>El informe</figcaption></figure>
+<p>Lo que ve es lo que se guarda. Pulse <strong>PDF</strong> para entregarlo o <strong>Word</strong> para seguir editándolo. Trae la cuenca, las crecidas, los caudales, las ecuaciones con sus números y las referencias.</p>
+<p>Compare con los archivos de la carpeta <strong>5 Resultados esperados</strong>.</p>
+<p><strong>Ya terminó el estudio.</strong> Para repetirlo con su propia cuenca necesita lo mismo: un terreno, una serie diaria y los máximos de un pluviómetro.</p>
+<h2 id="si-quiere-seguir-practicando">Si quiere seguir practicando</h2>
+<p>Están en la carpeta <strong>2 Mas datos</strong>.</p>
+<h3 id="varios-puntos-a-la-vez">Varios puntos a la vez</h3>
+<p>En <strong>Cuenca, Varios puntos…</strong>, pulse <strong>Traer de un CSV…</strong> y abra <strong>Puntos de salida</strong>. Pulse <strong>Delimitar todos</strong>.</p>
+<figure><a href="../imagenes/puntos.webp" title="Ver más grande"><img src="../imagenes/puntos.webp" alt="Tres puntos del río Lurín" width="1920" height="707" loading="lazy"></a><figcaption>Tres puntos del río Lurín</figcaption></figure>
+<p><strong>Debe salir:</strong> 1582.3 km² hasta el mar, 950.9 en Antapucro y 805.2 en Antioquía.</p>
+<h3 id="interpolar-la-lluvia-con-la-altitud">Interpolar la lluvia con la altitud</h3>
+<p>En <strong>Series, Estaciones…</strong>, pulse <strong>Importar CSV…</strong> y abra <strong>Lluvia media anual - 20 celdas PISCO</strong>. En <strong>Para interpolar</strong>, elija <strong>Gradiente con la altitud y residuos</strong>. Pulse <strong>Interpolar</strong>.</p>
+<figure><a href="../imagenes/estaciones.webp" title="Ver más grande"><img src="../imagenes/estaciones.webp" alt="La lluvia aumenta con la altitud" width="1920" height="1168" loading="lazy"></a><figcaption>La lluvia aumenta con la altitud</figcaption></figure>
+<p><strong>Debe salir:</strong> 372 mm de media en la cuenca y 19.3 mm más por cada 100 m de altitud (R² de 0.87).</p>
+<h3 id="una-presa-en-la-salida">Una presa en la salida</h3>
+<p>En <strong>Balance, Embalse en el terreno</strong>, escriba <strong>60</strong> en la altura y pulse <strong>Calcular otra vez</strong>.</p>
+<figure><a href="../imagenes/embalse.webp" title="Ver más grande"><img src="../imagenes/embalse.webp" alt="Una presa de 60 metros" width="1920" height="1168" loading="lazy"></a><figcaption>Una presa de 60 metros</figcaption></figure>
+<p><strong>Debe salir:</strong> 77.04 ha de espejo de agua y 17.78 hm³ de volumen. Es un ejercicio con el terreno de 30 m, no el estudio de una presa.</p>
+<h3 id="sin-estacion-de-aforo">Sin estación de aforo</h3>
+<p>En <strong>Caudales</strong>, cambie <strong>Caudal medido</strong> a <strong>No hay: generarlo</strong>. En <strong>Conozco</strong> elija <strong>La media del año</strong> y escriba <strong>4.9</strong>. Pulse <strong>Generar el caudal</strong>.</p>
+<figure><a href="../imagenes/generado.webp" title="Ver más grande"><img src="../imagenes/generado.webp" alt="Caudal generado desde la lluvia" width="1920" height="1168" loading="lazy"></a><figcaption>Caudal generado desde la lluvia</figcaption></figure>
+<p>Salen 4.96 m³/s de media. El programa avisa que tuvo que multiplicar la lluvia por 2.19 para llegar a ese volumen. Es otra señal de que la lluvia de la malla está subestimada en la parte alta.</p>
+<h3 id="los-157-metodos">Los 157 métodos</h3>
+<p>El libro <strong>Entradas y resultados de los 157 metodos</strong>, en la carpeta <strong>3 Los 157 metodos</strong>, trae los datos de cada método y lo que debe salir. Escriba en la columna amarilla lo que le salió: la de al lado dice si coincide. Son ejercicios, no mediciones.</p>
+<h3 id="la-prueba-automatica">La prueba automática</h3>
+<p>Haga doble clic en <strong>Probar YakuSheds.bat</strong>. El programa se abre solo, pasa por todas sus páginas unos minutos y se cierra. No toque la ventana mientras trabaja. El resultado queda en la carpeta <strong>Resultado en mi PC</strong> y debe decir «Recorrido correcto».</p>
+<h2 id="errores-comunes">Errores comunes</h2>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Qué pasó</th>
+<th>Por qué</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El área salió de pocos km² o de cero</td>
+<td>El punto cayó en una ladera</td>
+<td>Borre la cuenca y mire el área junto al cursor antes de hacer clic</td>
+</tr>
+<tr>
+<td>Las crecidas salieron muy bajas</td>
+<td>Usó la lluvia diaria promedio</td>
+<td>Elija la lluvia máxima anual en <strong>Serie</strong></td>
+</tr>
+<tr>
+<td>Solo salió la lluvia, sin caudal</td>
+<td>Falta <strong>Cómo se leyó</strong></td>
+<td>Elija una opción y calcule otra vez</td>
+</tr>
+<tr>
+<td>El número de curva no salió solo</td>
+<td>Hay menos de ocho años de caudal</td>
+<td>Escríbalo o pulse <strong>Estimarlo por uso del suelo…</strong></td>
+</tr>
+<tr>
+<td>Su KGE no es igual al de aquí</td>
+<td>Cambió las fechas, el objetivo o los modelos</td>
+<td>Repita con los datos del paso 5</td>
+</tr>
+<tr>
+<td>La fecha no se acepta</td>
+<td>Va en día/mes/año</td>
+<td>01/09/2018</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cuanto-creer-en-estos-resultados">Cuánto creer en estos resultados</h2>
+<ul>
+<li><strong>La cuenca</strong> es lo más seguro: el área coincide con la publicada dentro del 0.2 %.</li>
+<li><strong>Las crecidas hasta 10 años</strong> se apoyan en mediciones. Más allá son extrapolación.</li>
+<li><strong>HBV</strong> reproduce bien el conjunto de los años y mal algunos veranos. El detalle está en <a href="calibracion-lurin.html">Calibración con aforos</a>.</li>
+<li><strong>Un solo río no prueba un programa.</strong> Antes de usarlo en un estudio, compruebe los modelos en su cuenca.</li>
+</ul>
+<h2 id="de-donde-salen-los-datos">De dónde salen los datos</h2>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Fuente</th>
+<th>Licencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terreno</td>
+<td>NASA JPL (2013), SRTMGL1, desde OpenTopography</td>
+<td>Sin restricciones</td>
+</tr>
+<tr>
+<td>Lluvia, clima y caudal diarios</td>
+<td>Llauca y otros (2026), CAMELS-PE 2.0, <a href="https://doi.org/10.5281/zenodo.23890227">doi:10.5281/zenodo.23890227</a>. El caudal lo midió el SENAMHI</td>
+<td>CC BY 4.0</td>
+</tr>
+<tr>
+<td>Lluvia máxima anual y lluvia por celda</td>
+<td>Calculadas de PISCOp 3.0 (Gutiérrez y Lavado-Casimiro, 2026)</td>
+<td>GPL 3.0 o posterior</td>
+</tr>
+<tr>
+<td>Ejercicios de los 157 métodos</td>
+<td>Del propio programa</td>
+<td>Apache 2.0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Un aviso sobre PISCOp.</strong> En la desembocadura del Lurín hay una celda con 213 mm al año. No es creíble para la costa de Lima. No está en la cuenca de Antapucro ni en el archivo de las 20 celdas.</p>
+<div class="sigue"><span></span><a href="manual-de-usuario.html">Sigue: Manual de la interfaz</a></div>
+</main>
+</div>
+<script>
+const enlaces = new Map([...document.querySelectorAll("nav.lado li a")].map(a => [a.hash.slice(1), a]));
+const mira = new IntersectionObserver(v => v.forEach(e => { if (e.isIntersecting) { enlaces.forEach(a => a.classList.remove("aqui")); enlaces.get(e.target.id)?.classList.add("aqui"); } }), {rootMargin: "-70px 0px -75% 0px"});
+enlaces.forEach((a, k) => { const h = document.getElementById(k); if (h) mira.observe(h); });
+</script>
+</body>
+</html>

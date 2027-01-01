@@ -1,0 +1,20 @@
+YakuSheds usa estas bibliotecas. Gracias a quienes las mantienen.
+
+Qt 6.8 (Core, Gui, Widgets, Svg)   LGPL v3        https://www.qt.io, código: https://github.com/qt/qtbase y qtsvg, etiqueta v6.8.3
+  Trae FreeType, libpng, zlib, libjpeg-turbo, HarfBuzz y PCRE2.
+GDAL 3.10                          MIT            https://gdal.org
+PROJ 9.5                           MIT            https://proj.org
+SQLite 3.45                        dominio público https://sqlite.org
+HDF5 1.14                          BSD           https://github.com/HDFGroup/hdf5
+netCDF-C 4.9                       BSD           https://github.com/Unidata/netcdf-c
+Expat 2.6                          MIT           https://github.com/libexpat/libexpat
+STIX General (letra de las fórmulas)  OFL 1.1     https://www.stixfonts.org
+zlib 1.3                           zlib          https://zlib.net
+Boost.Math                         BSL 1.0        https://boost.org
+JSON for Modern C++                MIT            https://github.com/nlohmann/json, © 2013-2022 Niels Lohmann
+Bibliotecas de ejecución de GCC    GPL v3 con la excepción de ejecución de GCC
+winpthreads (MinGW-w64)            MIT y BSD
+doctest (solo en las pruebas)      MIT            https://github.com/doctest/doctest
+
+Qt se entrega como archivos DLL separados y sin cambios. La LGPL le permite reemplazarlos por
+otra versión compatible: basta con cambiar los archivos Qt6*.dll de la carpeta del programa.

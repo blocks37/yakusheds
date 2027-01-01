@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compilación · YakuSheds</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="../estilo/manual.css">
+</head>
+<body>
+<a class="salta" href="#texto">Ir al texto</a>
+<div class="barra"><a class="marca" href="../index.html"><img src="logo.svg" alt="" width="30" height="30">YakuSheds</a><div class="der"><a href="../index.html#descargar">Descargar</a><a href="https://github.com/blocks37/yakusheds">Código</a></div></div>
+<div class="c">
+<nav class="lado" aria-label="Manuales"><b>Aprender</b><a href="tutorial-antapucro.html">Tutorial: río Lurín</a><a href="manual-de-usuario.html">Manual de la interfaz</a><a href="instalacion.html">Instalación</a><b>Fundamento</b><a href="guia-cientifica.html">Guía científica</a><a href="calibracion-lurin.html">Calibración con aforos</a><a href="validacion.html">Validación</a><b>Para programar</b><a href="python.html">Python</a><a href="manual-de-mantenimiento.html">Mantenimiento</a><a href="compilacion.html" aria-current=page>Compilación</a><ul><li><a href="#camino-1-en-windows-con-msys2">Camino 1: en Windows, con MSYS2</a></li><li><a href="#camino-2-instalador-para-windows-desde-ubuntu-2404">Camino 2: instalador para Windows desde Ubuntu 24.04</a></li><li><a href="#compilar-en-linux-para-probar">Compilar en Linux para probar</a></li><li><a href="#opciones">Opciones</a></li></ul></nav>
+<main id="texto">
+<h1 id="compilar-yakusheds">Compilar YakuSheds</h1>
+<p>Hay dos caminos. El primero es cómodo para programar cada día. El segundo es el que se usó para construir el instalador 0.7.0.</p>
+<h2 id="camino-1-en-windows-con-msys2">Camino 1: en Windows, con MSYS2</h2>
+<blockquote>
+<p>Los paquetes se comprobaron en el catálogo de MSYS2. La receta completa todavía no se ha corrido en un Windows real: si algún paso falla, anótelo aquí.</p>
+</blockquote>
+<ol>
+<li>Instale MSYS2 desde <a href="https://www.msys2.org">https://www.msys2.org</a> y abra la terminal <strong>UCRT64</strong>.</li>
+<li>Instale las herramientas:</li>
+</ol>
+<pre><code>pacman -Syu
+pacman -S --needed git mingw-w64-ucrt-x86_64-{gcc,cmake,ninja,qt6-base,qt6-svg,gdal,boost,nlohmann-json,doctest,nsis,python,python-pytest,python-numpy}
+</code></pre>
+<ol start="3">
+<li>Compile y pruebe:</li>
+</ol>
+<pre><code>cd /c/ruta/yakusheds
+cmake -S . -B build -G Ninja
+cmake --build build
+ctest --test-dir build --output-on-failure
+build/src/ui/YakuSheds.exe
+</code></pre>
+<p>Ejecute el programa desde esa terminal: ahí están las DLL. Para hacer un instalador pequeño use el camino 2, porque el GDAL de MSYS2 trae muchas bibliotecas que YakuSheds no usa.</p>
+<p>Puede editar con Visual Studio Code (extensiones C/C++ y CMake Tools) o con Qt Creator.</p>
+<h2 id="camino-2-instalador-para-windows-desde-ubuntu-2404">Camino 2: instalador para Windows desde Ubuntu 24.04</h2>
+<p>Sirve en un equipo con Ubuntu o dentro de Windows con WSL (<code>wsl --install -d Ubuntu-24.04</code>).</p>
+<pre><code>sudo apt install build-essential cmake ninja-build git curl tcl sqlite3 nsis wine g++-mingw-w64-x86-64-posix mingw-w64-tools nlohmann-json3-dev doctest-dev libboost-math-dev python3-markdown python3-pil
+instalador/cruzada/construye.sh
+</code></pre>
+<p>La primera vez compila Qt, SQLite, PROJ, HDF5, netCDF y GDAL. Tarda más de dos horas con dos núcleos. Después solo compila lo que cambió. El instalador queda en <code>~/yakusheds-cruzada</code>.</p>
+<blockquote>
+<p>Los pasos de HDF5, netCDF y Expat se corrieron sueltos y después se pasaron al guion. El guion completo no se ha vuelto a correr desde cero: si alguno falla, anótelo aquí.</p>
+</blockquote>
+<h2 id="compilar-en-linux-para-probar">Compilar en Linux para probar</h2>
+<p>Es lo más rápido para correr las pruebas:</p>
+<pre><code>sudo apt install build-essential cmake ninja-build qt6-base-dev libqt6svg6-dev libgdal-dev nlohmann-json3-dev doctest-dev libboost-math-dev python3-pytest
+cmake -S . -B build -G Ninja
+cmake --build build
+ctest --test-dir build
+</code></pre>
+<h2 id="opciones">Opciones</h2>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Por omisión</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-DYS_VENTANA=OFF</code></td>
+<td>ON</td>
+<td>Solo el motor, la biblioteca y la línea de órdenes. No pide Qt</td>
+</tr>
+<tr>
+<td><code>-DYS_SIG=OFF</code></td>
+<td>ON</td>
+<td>Sin módulo de terreno. No pide GDAL</td>
+</tr>
+<tr>
+<td><code>-DYS_PRUEBAS=OFF</code></td>
+<td>ON</td>
+<td>Sin pruebas</td>
+</tr>
+</tbody>
+</table></div>
+<div class="sigue"><a href="manual-de-mantenimiento.html">Antes: Mantenimiento</a></div>
+</main>
+</div>
+<script>
+const enlaces = new Map([...document.querySelectorAll("nav.lado li a")].map(a => [a.hash.slice(1), a]));
+const mira = new IntersectionObserver(v => v.forEach(e => { if (e.isIntersecting) { enlaces.forEach(a => a.classList.remove("aqui")); enlaces.get(e.target.id)?.classList.add("aqui"); } }), {rootMargin: "-70px 0px -75% 0px"});
+enlaces.forEach((a, k) => { const h = document.getElementById(k); if (h) mira.observe(h); });
+</script>
+</body>
+</html>

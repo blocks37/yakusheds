@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YakuSheds: software de análisis y modelación hidrológica de cuencas</title>
+<meta name="description" content="Software gratuito y de código abierto para Windows: delimita cuencas, analiza series, calcula crecidas, calibra modelos lluvia-escorrentía y genera láminas e informes.">
+<link rel="canonical" href="https://blocks37.github.io/yakusheds/">
+<meta name="author" content="Juan Pablo Sebastián Chavarría Castillo">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:site_name" content="YakuSheds">
+<meta property="og:title" content="YakuSheds: comprender una cuenca, modelar su comportamiento">
+<meta property="og:description" content="Análisis hidrológico, procesamiento geoespacial y modelación lluvia-escorrentía en un solo programa. Gratuito y de código abierto.">
+<meta property="og:url" content="https://blocks37.github.io/yakusheds/">
+<meta property="og:image" content="https://blocks37.github.io/yakusheds/imagenes/portada.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_PE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="manual/logo.svg" type="image/svg+xml">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="preload" href="estilo/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo/tipos.css">
+<link rel="stylesheet" href="estilo/portada.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"YakuSheds","softwareVersion":"0.7.0","applicationCategory":"ScientificApplication","operatingSystem":"Windows 10, Windows 11 (64 bits)","fileSize":"43 MB","inLanguage":"es","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","url":"https://blocks37.github.io/yakusheds/","downloadUrl":"https://github.com/blocks37/yakusheds/releases/download/v0.7.0/YakuSheds-0.7.0-instalador.exe","softwareHelp":"https://blocks37.github.io/yakusheds/manual/manual-de-usuario.html","screenshot":"https://blocks37.github.io/yakusheds/imagenes/portada/ventana.webp","image":"https://blocks37.github.io/yakusheds/imagenes/portada.png","description":"Software gratuito y de código abierto para el análisis, procesamiento y modelación hidrológica de cuencas hidrográficas.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Juan Pablo Sebastián Chavarría Castillo"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué necesita mi computadora?","acceptedAnswer":{"@type":"Answer","text":"Windows 10 (versión 1809 o más nueva) o Windows 11, de 64 bits; 4 GB de memoria y 150 MB libres en disco. Con terrenos de más de 20 millones de celdas conviene tener 8 GB."}},{"@type":"Question","name":"¿Cómo se instala?","acceptedAnswer":{"@type":"Answer","text":"Descarga el instalador, ábrelo y sigue los pasos. No pide permisos de administrador. Windows puede mostrar «Windows protegió su PC», porque el instalador no lleva firma digital: pulsa Más información y Ejecutar de todas formas. Está explicado en Instalación."}},{"@type":"Question","name":"¿Funciona sin internet?","acceptedAnswer":{"@type":"Answer","text":"Sí. Los cálculos se hacen en tu computadora y tus datos no salen de ella. La conexión solo hace falta para el mapa base y para abrir los enlaces de tus fuentes de datos."}},{"@type":"Question","name":"¿Qué formatos de entrada acepta?","acceptedAnswer":{"@type":"Answer","text":"Terreno en GeoTIFF o ASCII Grid. Series en CSV o Excel, y rejillas de clima en NetCDF. Capas en Shapefile, GeoPackage, GeoJSON, KML y KMZ."}},{"@type":"Question","name":"¿Sirve para cuencas distintas del río Lurín?","acceptedAnswer":{"@type":"Answer","text":"Sí. El Lurín es el ejemplo que acompaña al programa. Para trabajar en otra cuenca se abre su terreno y se cargan sus series. Los límites políticos que salen en las láminas son del Perú; en otro país se pueden agregar capas propias."}},{"@type":"Question","name":"¿Y si no tengo caudales medidos?","acceptedAnswer":{"@type":"Answer","text":"Las crecidas salen con el número de curva por uso del suelo. También se puede generar un caudal diario simulado, pero en la prueba con el Lurín no acertó el día a día: orienta sobre el volumen y no reemplaza a una estación de aforo."}},{"@type":"Question","name":"¿Qué métodos hidrológicos incluye?","acceptedAnswer":{"@type":"Answer","text":"La versión 0.7.0 tiene 157, entre estadística, hidrología, meteorología, agua subterránea y modelación. Puedes buscarlos en el explorador de métodos o leerlos completos en la guía científica. SWAT+ y MODFLOW no están incluidos."}},{"@type":"Question","name":"¿Cómo calibra los modelos?","acceptedAnswer":{"@type":"Answer","text":"Eliges los años de calibración y el programa busca los parámetros con evolución diferencial u otro buscador, para acercarse al KGE, al NSE o a un punto medio entre crecidas y estiaje. El resto de los años sirve para comprobar. Si un modelo no alcanza un KGE de 0.5 en la comprobación, sale marcado «No adoptar»."}},{"@type":"Question","name":"¿Qué puedo exportar?","acceptedAnswer":{"@type":"Answer","text":"Láminas en PDF o PNG, el informe en Word, PDF o página web, las tablas en Excel o CSV, los mapas en GeoTIFF y las cuencas en formatos de SIG. Un paquete aparte reúne datos, resultados y un programa de Python que repite los cálculos."}},{"@type":"Question","name":"¿Puedo usarlo en trabajos pagados?","acceptedAnswer":{"@type":"Answer","text":"Sí. YakuSheds es gratuito y su licencia Apache 2.0 permite usarlo, modificarlo y repartirlo, también con fines comerciales, si se conservan los avisos de autoría. Se entrega sin garantía: quien firma el estudio responde por él. El texto completo está en la licencia."}},{"@type":"Question","name":"¿Qué limitaciones tiene hoy?","acceptedAnswer":{"@type":"Answer","text":"Los modelos se contrastaron con aforos en una sola cuenca. Varias ecuaciones esperan el cotejo con su publicación original. El mapa base todavía no se ha probado con los servidores de internet. La lista completa está en Validación y en lo que esta versión no hace."}},{"@type":"Question","name":"¿Hay versión para Linux o Mac?","acceptedAnswer":{"@type":"Answer","text":"No hay instalador. En Linux se compila desde el código y pasa sus pruebas: los pasos están en Compilación. En Mac no se ha probado."}}]}]}</script>
+</head>
+<body>
+<a class="salta" href="#contenido">Ir al contenido</a>
+
+<header class="barra" id="barra">
+  <a class="marca" href="#inicio" aria-label="YakuSheds, inicio"><img src="imagenes/portada/logotipo.svg" alt="YakuSheds" width="1000" height="260"></a>
+  <nav class="enlaces" aria-label="Principal">
+    <a href="#software">El software</a>
+    <a href="#capacidades">Capacidades</a>
+    <a href="#metodos">Métodos</a>
+    <a href="#flujo">Cómo funciona</a>
+    <a href="#galeria">Interfaz</a>
+    <a href="#validacion">Validación</a>
+    <a href="#documentacion">Documentación</a>
+  </nav>
+  <a class="boton chico" href="#descargar">Descargar</a>
+  <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu" hidden><span class="rayas" aria-hidden="true"></span>Menú</button>
+  <span class="avance" aria-hidden="true"></span>
+</header>
+
+<nav class="menu" id="menu" aria-label="Todas las secciones" hidden>
+  <ol>
+    <li><a href="#inicio"><b>01</b>Inicio</a></li>
+    <li><a href="#software"><b>02</b>El software</a></li>
+    <li><a href="#capacidades"><b>03</b>Capacidades</a></li>
+    <li><a href="#metodos"><b>04</b>Métodos científicos</a></li>
+    <li><a href="#flujo"><b>05</b>Cómo funciona</a></li>
+    <li><a href="#galeria"><b>06</b>Interfaz</a></li>
+    <li><a href="#validacion"><b>07</b>Validación</a></li>
+    <li><a href="#caso"><b>08</b>Caso de estudio</a></li>
+    <li><a href="#resultados"><b>09</b>Resultados</a></li>
+    <li><a href="#documentacion"><b>10</b>Documentación</a></li>
+    <li><a href="#descargar"><b>11</b>Descarga</a></li>
+    <li><a href="#preguntas"><b>12</b>Preguntas</a></li>
+  </ol>
+</nav>
+
+<!-- El cauce: avance de la página y acceso a cada sección. Lo dibuja estilo/portada.js -->
+<nav class="cauce" id="cauce" aria-label="Avance por la página"></nav>
+
+<main id="contenido">
+
+<section class="portada" id="inicio" aria-labelledby="inicio-t">
+  <h1 id="inicio-t"><span><i>Comprender una cuenca.</i></span> <span><i>Modelar su comportamiento.</i></span> <span><i>Analizar sus respuestas.</i></span></h1>
+  <div class="presenta">
+    <p class="entrada">YakuSheds integra herramientas de análisis hidrológico, procesamiento geoespacial y modelación lluvia–escorrentía en un entorno de trabajo diseñado para estudios técnicos y científicos.</p>
+    <p class="botones"><a class="boton" href="#descargar">Descargar YakuSheds</a><a class="boton claro" href="#capacidades">Explorar funcionalidades</a></p>
+    <p class="version"><b>YakuSheds 0.7.0</b> Windows 10 y 11, 64 bits. Gratuito y de código abierto.</p>
+  </div>
+  <figure class="escena" id="escena">
+    <div class="lamina">
+      <img src="imagenes/portada/ventana.webp" srcset="imagenes/portada/ventana-760.webp 760w, imagenes/portada/ventana-1200.webp 1200w, imagenes/portada/ventana.webp 1920w" sizes="(min-width:1180px) 62vw, 96vw" width="1920" height="1168" alt="Ventana de YakuSheds con una cuenca delimitada sobre el relieve, su red de drenaje, las gráficas del perfil y la hipsometría, y la tabla de propiedades" class="base" fetchpriority=high>
+      <img class="relieve" src="imagenes/portada/capa-relieve.webp" alt="" width="1080" height="773">
+      <div class="capa c1"><img src="imagenes/portada/capa-terreno.webp" alt="" width="611" height="544"><span>Modelo digital de elevación</span></div>
+      <div class="capa c2"><img src="imagenes/portada/capa-rios.webp" alt="" width="611" height="544"><span>Red de drenaje</span></div>
+      <div class="capa c3"><img src="imagenes/portada/capa-limite.webp" alt="" width="611" height="544"><span>Límite de la cuenca</span></div>
+    </div>
+    <img src="imagenes/portada/hidrograma.webp" width="796" height="732" alt="Hidrogramas de diseño de 10 a 500 años calculados por el programa" class="hidro" loading=lazy decoding=async>
+    <figcaption>Captura de la versión 0.7.0. Las capas son las del mapa, tomadas una por una. <button type="button" id="separa" aria-pressed="false" hidden>Separar las capas</button></figcaption>
+  </figure>
+  <a class="baja" href="#software"><span aria-hidden="true"></span>Sigue bajando</a>
+</section>
+
+<section class="software" id="software" aria-labelledby="software-t">
+  <header class="cabeza">
+    <p class="estacion"><b>02</b> El software</p>
+    <h2 id="software-t" class="sube">¿Qué es YakuSheds?</h2>
+  </header>
+  <p class="declara">YakuSheds es un software gratuito y de código abierto para el análisis, procesamiento y modelación hidrológica de cuencas hidrográficas. Integra herramientas de procesamiento geoespacial, análisis de series hidrometeorológicas, estimación de caudales, modelación hidrológica y evaluación de resultados.</p>
+  <figure class="ventana-entera">
+    <a href="imagenes/morfologia.webp" data-ver="Morfología de la cuenca. El proyecto, sus resultados y las propiedades en una sola ventana."><img src="imagenes/portada/f-morfologia.webp" srcset="imagenes/portada/f-morfologia-800.webp 800w, imagenes/portada/f-morfologia-1400.webp 1400w, imagenes/portada/f-morfologia.webp 1920w" sizes="(min-width:900px) 88vw, 100vw" width="1920" height="1168" alt="Ventana de YakuSheds con el árbol del proyecto, los resultados de la morfología, la curva hipsométrica, el área por altitud y las propiedades de la cuenca" loading=lazy decoding=async></a>
+    <figcaption>El proyecto a la izquierda, los resultados al centro y las propiedades de la cuenca a la derecha.</figcaption>
+  </figure>
+  <dl class="razones">
+    <div><dt>Qué problema resuelve</dt><dd>Un estudio hidrológico suele repartirse entre un SIG, hojas de cálculo, un programa por modelo y un procesador de texto. YakuSheds reúne esos pasos en un proyecto: lo que sale de uno entra en el siguiente, y cada número conserva su origen.</dd></div>
+    <div><dt>Para quién es</dt><dd>Ingenieros, consultores, investigadores, docentes y estudiantes que trabajan con cuencas, en el campo profesional o en la universidad.</dd></div>
+  </dl>
+  <ul class="rasgos">
+    <li><b>De escritorio</b>Windows 10 y Windows 11, de 64 bits.</li>
+    <li><b>Sin conexión</b>Trabaja sin internet. Tus datos se quedan en tu equipo.</li>
+    <li><b>Geoespacial</b>Procesa terrenos, redes, capas y mapas temáticos.</li>
+    <li><b>Hidrológico</b>Series, frecuencia, crecidas, balance y sedimentos.</li>
+    <li><b>Modelación</b>Calibra modelos y los comprueba en otros años.</li>
+    <li><b>Informes</b>Escribe el documento, las láminas y las tablas.</li>
+    <li><b>Código abierto</b>Licencia Apache 2.0, con las pruebas incluidas.</li>
+    <li><b>En español</b>Programa, manuales y guía de métodos.</li>
+  </ul>
+</section>
+
+<section class="capacidades" id="capacidades" aria-labelledby="capacidades-t">
+  <header class="cabeza">
+    <p class="estacion"><b>03</b> Capacidades</p>
+    <h2 id="capacidades-t" class="sube">Un entorno integral de modelación hidrológica</h2>
+    <p class="entrada">Siete módulos sobre los mismos datos. La cuenca que delimitas en el mapa alimenta las crecidas, los modelos y el informe.</p>
+  </header>
+  <div class="modulos">
+    <article class="modulo on">
+      <h3><button type="button" id="mod-geo" aria-expanded="true" aria-controls="pan-geo"><b>01</b><span>Análisis geoespacial de cuencas</span></button></h3>
+      <div class="panel" id="pan-geo" role="region" aria-labelledby="mod-geo">
+        <figure><img src="imagenes/portada/m-geo.webp" srcset="imagenes/portada/m-geo-760.webp 760w, imagenes/portada/m-geo.webp 1400w" sizes="(min-width:900px) 52vw, 92vw" width="1400" height="876" alt="Mapa de isócronas de una cuenca en YakuSheds" loading=lazy decoding=async><figcaption>Isócronas: horas que tarda el agua en llegar a la salida.</figcaption></figure>
+        <p>Abre un modelo digital de elevación, marca la salida y la cuenca queda delimitada, con su red, su relieve y sus mapas.</p>
+        <ul class="puntos">
+          <li>Delimitación automática de cuencas</li>
+          <li><a href="manual/guia-cientifica.html#hid-red" data-metodo="hid-red">Redes de drenaje</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-forma" data-metodo="hid-forma">Análisis morfométrico</a></li>
+          <li>Pendientes</li>
+          <li>Subcuencas</li>
+          <li>Isócronas</li>
+          <li><a href="manual/guia-cientifica.html#hid-hipsometria" data-metodo="hid-hipsometria">Curvas hipsométricas</a></li>
+          <li>Modelos digitales de elevación</li>
+          <li>Visualización en 3D</li>
+          <li>24 mapas temáticos</li>
+        </ul>
+      </div>
+    </article>
+    <article class="modulo">
+      <h3><button type="button" id="mod-series" aria-expanded="false" aria-controls="pan-series"><b>02</b><span>Análisis hidrometeorológico</span></button></h3>
+      <div class="panel" id="pan-series" role="region" aria-labelledby="mod-series">
+        <figure><img src="imagenes/portada/m-series.webp" srcset="imagenes/portada/m-series-760.webp 760w, imagenes/portada/m-series.webp 1400w" sizes="(min-width:900px) 52vw, 92vw" width="1400" height="1098" alt="Serie de lluvia diaria con sus estadísticos en YakuSheds" loading=lazy decoding=async><figcaption>45 años de lluvia diaria, con sus estadísticos y un aviso sobre su origen.</figcaption></figure>
+        <p>Las series entran en CSV, Excel o NetCDF. El programa las revisa, las completa y extrae de ellas la lluvia de diseño.</p>
+        <ul class="puntos">
+          <li>Procesamiento de precipitación</li>
+          <li>Series temporales</li>
+          <li><a href="manual/guia-cientifica.html#est-descriptiva" data-metodo="est-descriptiva">Estadística descriptiva</a></li>
+          <li><a href="manual/guia-cientifica.html#met-maximos" data-metodo="met-maximos">Análisis de máximos</a></li>
+          <li><a href="manual/guia-cientifica.html#est-frecuencia" data-metodo="est-frecuencia">Distribuciones de probabilidad</a></li>
+          <li><a href="manual/guia-cientifica.html#met-idf" data-metodo="met-idf">Curvas IDF</a></li>
+          <li><a href="manual/guia-cientifica.html#met-tormenta" data-metodo="met-tormenta">Tormentas de diseño</a></li>
+          <li><a href="manual/guia-cientifica.html#met-relleno" data-metodo="met-relleno">Relleno de datos faltantes</a></li>
+          <li><a href="manual/guia-cientifica.html#met-homogeneidad" data-metodo="met-homogeneidad">Homogeneidad</a></li>
+          <li><a href="manual/guia-cientifica.html#est-tendencia" data-metodo="est-tendencia">Tendencias</a></li>
+          <li><a href="manual/guia-cientifica.html#met-lluvia-media" data-metodo="met-lluvia-media">Precipitación media areal</a></li>
+        </ul>
+      </div>
+    </article>
+    <article class="modulo">
+      <h3><button type="button" id="mod-modelos" aria-expanded="false" aria-controls="pan-modelos"><b>03</b><span>Modelación lluvia–escorrentía</span></button></h3>
+      <div class="panel" id="pan-modelos" role="region" aria-labelledby="mod-modelos">
+        <figure><img src="imagenes/portada/m-modelos.webp" srcset="imagenes/portada/m-modelos-760.webp 760w, imagenes/portada/m-modelos.webp 1400w" sizes="(min-width:900px) 52vw, 92vw" width="1400" height="1040" alt="Comparación de modelos lluvia-escorrentía en YakuSheds" loading=lazy decoding=async><figcaption>Tres modelos calibrados con los mismos años, y su KGE en los años de comprobación.</figcaption></figure>
+        <p>Siete modelos diarios y tres mensuales. Se calibran con unos años y se ponen a prueba en los demás.</p>
+        <ul class="puntos">
+          <li><a href="manual/guia-cientifica.html#mod-gr4j" data-metodo="mod-gr4j">GR4J</a></li>
+          <li><a href="manual/guia-cientifica.html#mod-gr5j" data-metodo="mod-gr5j">GR5J</a></li>
+          <li><a href="manual/guia-cientifica.html#mod-gr6j" data-metodo="mod-gr6j">GR6J</a></li>
+          <li><a href="manual/guia-cientifica.html#mod-hbv" data-metodo="mod-hbv">HBV</a></li>
+          <li><a href="manual/guia-cientifica.html#mod-sacramento" data-metodo="mod-sacramento">Sacramento</a></li>
+          <li><a href="manual/guia-cientifica.html#mod-topmodel" data-metodo="mod-topmodel">TOPMODEL</a></li>
+          <li><a href="manual/guia-cientifica.html#mod-tanque" data-metodo="mod-tanque">Modelo de tanques</a></li>
+          <li><a href="manual/guia-cientifica.html#mod-gr2m" data-metodo="mod-gr2m">GR2M, mensual</a></li>
+          <li><a href="manual/guia-cientifica.html#mod-temez" data-metodo="mod-temez">Témez, mensual</a></li>
+          <li><a href="manual/guia-cientifica.html#mod-lutz-scholz" data-metodo="mod-lutz-scholz">Lutz Scholz, mensual</a></li>
+          <li><a href="manual/guia-cientifica.html#mod-hbv-calibrar" data-metodo="mod-hbv-calibrar">Calibración y comprobación</a></li>
+          <li><a href="manual/guia-cientifica.html#mod-comparar" data-metodo="mod-comparar">Comparación entre modelos</a></li>
+        </ul>
+      </div>
+    </article>
+    <article class="modulo">
+      <h3><button type="button" id="mod-crecidas" aria-expanded="false" aria-controls="pan-crecidas"><b>04</b><span>Crecidas y caudales</span></button></h3>
+      <div class="panel" id="pan-crecidas" role="region" aria-labelledby="mod-crecidas">
+        <figure><img src="imagenes/portada/m-crecidas.webp" srcset="imagenes/portada/m-crecidas-760.webp 760w, imagenes/portada/m-crecidas.webp 1400w" sizes="(min-width:900px) 52vw, 92vw" width="1400" height="875" alt="Hidrogramas de diseño por periodo de retorno en YakuSheds" loading=lazy decoding=async><figcaption>Hidrogramas de 10 a 500 años y detalle de la crecida mayor.</figcaption></figure>
+        <p>De la lluvia máxima al hidrograma de diseño, con varios métodos a la vista para comparar.</p>
+        <ul class="puntos">
+          <li><a href="manual/guia-cientifica.html#hid-racional" data-metodo="hid-racional">Método racional</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-numero-curva" data-metodo="hid-numero-curva">Número de curva SCS</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-hu-scs" data-metodo="hid-hu-scs">Hidrogramas unitarios</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-crecida" data-metodo="hid-crecida">Hidrogramas de diseño</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-tc" data-metodo="hid-tc">Tiempo de concentración</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-onda" data-metodo="hid-onda">Tránsito de avenidas</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-muskingum" data-metodo="hid-muskingum">Muskingum</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-duracion" data-metodo="hid-duracion">Curvas de duración</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-curva-gasto" data-metodo="hid-curva-gasto">Curvas de gasto</a></li>
+          <li><a href="manual/guia-cientifica.html#est-ajuste" data-metodo="est-ajuste">Análisis de frecuencia</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-temez" data-metodo="hid-temez">Caudales máximos</a></li>
+        </ul>
+      </div>
+    </article>
+    <article class="modulo">
+      <h3><button type="button" id="mod-balance" aria-expanded="false" aria-controls="pan-balance"><b>05</b><span>Balance y recursos hídricos</span></button></h3>
+      <div class="panel" id="pan-balance" role="region" aria-labelledby="mod-balance">
+        <figure><img src="imagenes/portada/m-balance.webp" srcset="imagenes/portada/m-balance-760.webp 760w, imagenes/portada/m-balance.webp 1400w" sizes="(min-width:900px) 52vw, 92vw" width="1400" height="1050" alt="Balance de oferta y demanda con escenarios en YakuSheds" loading=lazy decoding=async><figcaption>Oferta, demanda y caudal ecológico mes a mes, con tres escenarios.</figcaption></figure>
+        <p>Cuánta agua hay, quién la pide y qué pasa si cambian la lluvia, la demanda o el reservorio.</p>
+        <ul class="puntos">
+          <li><a href="manual/guia-cientifica.html#hid-balance-cuenca" data-metodo="hid-balance-cuenca">Balance hídrico de cuencas</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-oferta-demanda" data-metodo="hid-oferta-demanda">Oferta y demanda de agua</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-reservorio" data-metodo="hid-reservorio">Operación de reservorios</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-reservorio" data-metodo="hid-reservorio">Balance de embalses</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-caudal-ecologico" data-metodo="hid-caudal-ecologico">Caudal ecológico</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-oferta-demanda" data-metodo="hid-oferta-demanda">Evaluación de escenarios</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-qocha" data-metodo="hid-qocha">Siembra y cosecha de agua</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-bofedal" data-metodo="hid-bofedal">Bofedales y humedales, experimental</a></li>
+        </ul>
+      </div>
+    </article>
+    <article class="modulo">
+      <h3><button type="button" id="mod-pozos" aria-expanded="false" aria-controls="pan-pozos"><b>06</b><span>Agua subterránea</span></button></h3>
+      <div class="panel" id="pan-pozos" role="region" aria-labelledby="mod-pozos">
+        <figure><img src="imagenes/portada/m-pozos.webp" srcset="imagenes/portada/m-pozos-760.webp 760w, imagenes/portada/m-pozos.webp 1400w" sizes="(min-width:900px) 52vw, 92vw" width="1400" height="957" alt="Ensayo de bombeo ajustado en YakuSheds" loading=lazy decoding=async><figcaption>Ensayo de bombeo: transmisividad y almacenamiento desde las lecturas.</figcaption></figure>
+        <p>Flujo hacia pozos, parámetros del acuífero desde un ensayo de bombeo, recarga e intercambio con el río.</p>
+        <ul class="puntos">
+          <li><a href="manual/guia-cientifica.html#sub-darcy" data-metodo="sub-darcy">Ley de Darcy</a></li>
+          <li><a href="manual/guia-cientifica.html#sub-theis" data-metodo="sub-theis">Theis</a></li>
+          <li><a href="manual/guia-cientifica.html#sub-bombeo" data-metodo="sub-bombeo">Cooper-Jacob</a></li>
+          <li><a href="manual/guia-cientifica.html#sub-thiem" data-metodo="sub-thiem">Thiem</a></li>
+          <li><a href="manual/guia-cientifica.html#sub-thiem" data-metodo="sub-thiem">Dupuit</a></li>
+          <li><a href="manual/guia-cientifica.html#sub-recarga" data-metodo="sub-recarga">Recarga</a></li>
+          <li><a href="manual/guia-cientifica.html#sub-rio" data-metodo="sub-rio">Interacción río-acuífero</a></li>
+        </ul>
+      </div>
+    </article>
+    <article class="modulo">
+      <h3><button type="button" id="mod-sedimentos" aria-expanded="false" aria-controls="pan-sedimentos"><b>07</b><span>Erosión y sedimentos</span></button></h3>
+      <div class="panel" id="pan-sedimentos" role="region" aria-labelledby="mod-sedimentos">
+        <figure><img src="imagenes/portada/m-sedimentos.webp" srcset="imagenes/portada/m-sedimentos-760.webp 760w, imagenes/portada/m-sedimentos.webp 1350w" sizes="(min-width:900px) 52vw, 92vw" width="1350" height="844" alt="Mapa del factor topográfico LS en YakuSheds" loading=lazy decoding=async><figcaption>Factor LS de RUSLE calculado en cada celda del terreno.</figcaption></figure>
+        <p>De la pérdida de suelo en la ladera al volumen que un reservorio pierde con los años.</p>
+        <ul class="puntos">
+          <li><a href="manual/guia-cientifica.html#hid-rusle" data-metodo="hid-rusle">RUSLE</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-musle" data-metodo="hid-musle">MUSLE</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-gasto-solido" data-metodo="hid-gasto-solido">Transporte de sedimentos</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-arrastre" data-metodo="hid-arrastre">Arrastre de fondo</a></li>
+          <li><a href="manual/guia-cientifica.html#hid-colmatacion" data-metodo="hid-colmatacion">Colmatación de reservorios</a></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+  <p class="nota">Lo que está subrayado abre su método: ecuación, supuestos, límites y fuente.</p>
+</section>
+
+<section class="metodos" id="metodos" aria-labelledby="metodos-t">
+  <header class="cabeza">
+    <p class="estacion"><b>04</b> Métodos científicos</p>
+    <h2 id="metodos-t" class="sube">Más que resultados: métodos, ecuaciones y fundamentos científicos.</h2>
+  </header>
+  <div class="suma">
+    <p class="total"><span data-cuenta="157">157</span> <small>métodos en la versión 0.7.0</small></p>
+    <div class="regla" id="regla" role="group" aria-label="Métodos por categoría. Elige una para filtrar el explorador">
+      <button type="button" data-g="Hidrología"><span>Hidrología</span><b>66</b></button>
+      <button type="button" data-g="Meteorología"><span>Meteorología</span><b>35</b></button>
+      <button type="button" data-g="Modelación"><span>Modelación</span><b>29</b></button>
+      <button type="button" data-g="Estadística"><span>Estadística</span><b>19</b></button>
+      <button type="button" data-g="Agua subterránea"><span>Agua subterránea</span><b>8</b></button>
+    </div>
+  </div>
+  <div class="explorador" id="explorador">
+    <div class="busca">
+      <label for="q">Buscar un método</label>
+      <input type="search" id="q" placeholder="Muskingum, sequía, pozo…" autocomplete="off">
+      <p id="cuantos" aria-live="polite"></p>
+      <ul id="lista" aria-label="Métodos encontrados"></ul>
+    </div>
+    <article class="ficha" id="ficha" tabindex="-1" aria-live="polite">
+      <p>Busca por nombre o elige una categoría. Cada método tiene su ficha en la <a href="manual/guia-cientifica.html">guía científica</a>.</p>
+    </article>
+  </div>
+  <div class="trazable">
+    <figure><img src="imagenes/portada/g-paso.webp" width="688" height="1268" alt="Panel Paso a paso de YakuSheds con la tendencia de Mann-Kendall: cada ecuación y su resultado" loading=lazy decoding=async></figure>
+    <div>
+      <h3>Cada resultado muestra de dónde sale</h3>
+      <p>El panel <em>Paso a paso</em> escribe la ecuación utilizada, los valores empleados y el resultado intermedio. <em>Fuentes</em> da la publicación del método. Todo pasa al informe, para que otra persona pueda revisarlo.</p>
+      <p><a class="enlace" href="manual/guia-cientifica.html">Abrir la guía científica completa</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="flujo" id="flujo" aria-labelledby="flujo-t">
+  <header class="cabeza">
+    <p class="estacion"><b>05</b> Cómo funciona</p>
+    <h2 id="flujo-t" class="sube">De la cuenca al informe, en seis etapas</h2>
+  </header>
+  <div class="etapas" id="etapas">
+    <ol class="linea" role="tablist" aria-label="Etapas del trabajo">
+      <li role="presentation"><button type="button" role="tab" id="eta-0" aria-controls="epa-0" aria-selected="true"><b>01</b><span>Cuenca</span></button></li>
+      <li role="presentation"><button type="button" role="tab" id="eta-1" aria-controls="epa-1" aria-selected="false" tabindex=-1><b>02</b><span>Series</span></button></li>
+      <li role="presentation"><button type="button" role="tab" id="eta-2" aria-controls="epa-2" aria-selected="false" tabindex=-1><b>03</b><span>Crecidas</span></button></li>
+      <li role="presentation"><button type="button" role="tab" id="eta-3" aria-controls="epa-3" aria-selected="false" tabindex=-1><b>04</b><span>Caudales</span></button></li>
+      <li role="presentation"><button type="button" role="tab" id="eta-4" aria-controls="epa-4" aria-selected="false" tabindex=-1><b>05</b><span>Modelación</span></button></li>
+      <li role="presentation"><button type="button" role="tab" id="eta-5" aria-controls="epa-5" aria-selected="false" tabindex=-1><b>06</b><span>Resultados</span></button></li>
+    </ol>
+    <div class="vistas">
+      <div class="vista on" role="tabpanel" id="epa-0" aria-labelledby="eta-0">
+        <div class="dice">
+          <p class="cifra" aria-hidden="true">01</p>
+          <h3>Cuenca</h3>
+          <p>Preparación del terreno, delimitación y caracterización morfométrica.</p>
+          <dl><div><dt>Entra</dt><dd>Un terreno en GeoTIFF y un punto sobre el río</dd></div><div><dt>Sale</dt><dd>Límite, red de drenaje, relieve y tiempo de concentración</dd></div></dl>
+          <p><a class="enlace" href="manual/manual-de-usuario.html#cuenca">Ver en el manual</a></p>
+        </div>
+        <a class="pantalla" href="imagenes/web-cuenca.webp" data-ver="Cuenca. Preparación del terreno, delimitación y caracterización morfométrica."><img src="imagenes/portada/f-cuenca.webp" width="1480" height="900" alt="Pantalla de YakuSheds en la etapa Cuenca" loading=lazy decoding=async></a>
+      </div>
+      <div class="vista" role="tabpanel" id="epa-1" aria-labelledby="eta-1">
+        <div class="dice">
+          <p class="cifra" aria-hidden="true">02</p>
+          <h3>Series</h3>
+          <p>Incorporación y procesamiento de información hidrometeorológica.</p>
+          <dl><div><dt>Entra</dt><dd>Lluvia, temperatura y caudal, tal como los tengas</dd></div><div><dt>Sale</dt><dd>Series revisadas, con sus huecos, tendencias y máximos</dd></div></dl>
+          <p><a class="enlace" href="manual/manual-de-usuario.html#series">Ver en el manual</a></p>
+        </div>
+        <a class="pantalla" href="imagenes/series.webp" data-ver="Series. Incorporación y procesamiento de información hidrometeorológica."><img src="imagenes/portada/f-series.webp" width="1480" height="900" alt="Pantalla de YakuSheds en la etapa Series" loading=lazy decoding=async></a>
+      </div>
+      <div class="vista" role="tabpanel" id="epa-2" aria-labelledby="eta-2">
+        <div class="dice">
+          <p class="cifra" aria-hidden="true">03</p>
+          <h3>Crecidas</h3>
+          <p>Estimación de precipitaciones de diseño, caudales y eventos extremos.</p>
+          <dl><div><dt>Entra</dt><dd>La lluvia máxima de cada año</dd></div><div><dt>Sale</dt><dd>Curvas IDF, tormenta e hidrogramas de 2 a 500 años</dd></div></dl>
+          <p><a class="enlace" href="manual/manual-de-usuario.html#crecidas">Ver en el manual</a></p>
+        </div>
+        <a class="pantalla" href="imagenes/crecidas.webp" data-ver="Crecidas. Estimación de precipitaciones de diseño, caudales y eventos extremos."><img src="imagenes/portada/f-crecidas.webp" width="1480" height="900" alt="Pantalla de YakuSheds en la etapa Crecidas" loading=lazy decoding=async></a>
+      </div>
+      <div class="vista" role="tabpanel" id="epa-3" aria-labelledby="eta-3">
+        <div class="dice">
+          <p class="cifra" aria-hidden="true">04</p>
+          <h3>Caudales</h3>
+          <p>Análisis de escorrentía, simulación y evaluación de caudales.</p>
+          <dl><div><dt>Entra</dt><dd>Lluvia y evapotranspiración</dd></div><div><dt>Sale</dt><dd>Escorrentía por celda, caudal diario y curva de duración</dd></div></dl>
+          <p><a class="enlace" href="manual/manual-de-usuario.html#caudales">Ver en el manual</a></p>
+        </div>
+        <a class="pantalla" href="imagenes/escorrentia.webp" data-ver="Caudales. Análisis de escorrentía, simulación y evaluación de caudales."><img src="imagenes/portada/f-caudales.webp" width="1480" height="900" alt="Pantalla de YakuSheds en la etapa Caudales" loading=lazy decoding=async></a>
+      </div>
+      <div class="vista" role="tabpanel" id="epa-4" aria-labelledby="eta-4">
+        <div class="dice">
+          <p class="cifra" aria-hidden="true">05</p>
+          <h3>Modelación</h3>
+          <p>Configuración, calibración, comparación y evaluación de modelos hidrológicos.</p>
+          <dl><div><dt>Entra</dt><dd>Un tramo de años con caudal medido</dd></div><div><dt>Sale</dt><dd>Parámetros, KGE y NSE en los años que el modelo no vio</dd></div></dl>
+          <p><a class="enlace" href="manual/manual-de-usuario.html#caudales">Ver en el manual</a></p>
+        </div>
+        <a class="pantalla" href="imagenes/caudales.webp" data-ver="Modelación. Configuración, calibración, comparación y evaluación de modelos hidrológicos."><img src="imagenes/portada/f-modelacion.webp" width="1480" height="900" alt="Pantalla de YakuSheds en la etapa Modelación" loading=lazy decoding=async></a>
+      </div>
+      <div class="vista" role="tabpanel" id="epa-5" aria-labelledby="eta-5">
+        <div class="dice">
+          <p class="cifra" aria-hidden="true">06</p>
+          <h3>Resultados</h3>
+          <p>Generación de mapas, tablas, gráficos, informes y documentación técnica.</p>
+          <dl><div><dt>Entra</dt><dd>El proyecto calculado</dd></div><div><dt>Sale</dt><dd>Láminas en PDF, informe en Word o PDF y tablas en Excel</dd></div></dl>
+          <p><a class="enlace" href="manual/manual-de-usuario.html#laminas">Ver en el manual</a></p>
+        </div>
+        <a class="pantalla" href="imagenes/laminas.webp" data-ver="Resultados. Generación de mapas, tablas, gráficos, informes y documentación técnica."><img src="imagenes/portada/f-resultados.webp" width="1480" height="900" alt="Pantalla de YakuSheds en la etapa Resultados" loading=lazy decoding=async></a>
+      </div>
+    </div>
+    <p class="paso-nav" hidden><button type="button" data-paso="-1">Anterior</button><button type="button" data-paso="1">Siguiente</button></p>
+  </div>
+</section>
+
+<section class="galeria" id="galeria" aria-labelledby="galeria-t">
+  <header class="cabeza">
+    <p class="estacion"><b>06</b> Interfaz del software</p>
+    <h2 id="galeria-t" class="sube">El programa, pantalla por pantalla</h2>
+    <p class="entrada">Capturas de la versión 0.7.0 en uso. Toca una para verla entera y acercarla.</p>
+  </header>
+  <div class="muro" id="muro">
+    <figure class="g8"><a href="imagenes/portada/ventana.webp" data-ver="Ventana principal. Capas, mapa, gráficas del relieve y propiedades de la cuenca en un solo lugar."><img src="imagenes/portada/ventana.webp" srcset="imagenes/portada/ventana-760.webp 760w, imagenes/portada/ventana-1200.webp 1200w, imagenes/portada/ventana.webp 1920w" sizes="(min-width:900px) 62vw, 92vw" width="1920" height="1168" alt="Ventana principal de YakuSheds" loading=lazy decoding=async></a><figcaption><b>Ventana principal</b> Capas, mapa, gráficas del relieve y propiedades de la cuenca en un solo lugar.</figcaption></figure>
+    <figure class="g4 baja"><a href="imagenes/portada/v-subcuencas.webp" data-ver="Delimitación y subcuencas. La cuenca se parte por cada tramo de río."><img src="imagenes/portada/g-subcuencas.webp" width="892" height="836" alt="Delimitación y subcuencas de YakuSheds" loading=lazy decoding=async></a><figcaption><b>Delimitación y subcuencas</b> La cuenca se parte por cada tramo de río.</figcaption></figure>
+    <figure class="g5"><a href="imagenes/tres-d.webp" data-ver="Terreno en 3D. El modelo de elevación, con las alturas exageradas a gusto."><img src="imagenes/portada/g-tres-d.webp" srcset="imagenes/portada/g-tres-d-760.webp 760w, imagenes/portada/g-tres-d.webp 1400w" sizes="(min-width:900px) 40vw, 92vw" width="1400" height="1069" alt="Terreno en 3D de YakuSheds" loading=lazy decoding=async></a><figcaption><b>Terreno en 3D</b> El modelo de elevación, con las alturas exageradas a gusto.</figcaption></figure>
+    <figure class="g3"><a href="imagenes/paso-a-paso.webp" data-ver="Paso a paso. Cada ecuación, con los números que usó."><img src="imagenes/portada/g-paso.webp" width="688" height="1268" alt="Paso a paso de YakuSheds" loading=lazy decoding=async></a><figcaption><b>Paso a paso</b> Cada ecuación, con los números que usó.</figcaption></figure>
+    <figure class="g4 baja"><a href="imagenes/portada/v-red.webp" data-ver="Red hidrográfica. Cauce principal y afluentes, sacados del terreno."><img src="imagenes/portada/g-red.webp" width="900" height="818" alt="Red hidrográfica de YakuSheds" loading=lazy decoding=async></a><figcaption><b>Red hidrográfica</b> Cauce principal y afluentes, sacados del terreno.</figcaption></figure>
+    <figure class="g7"><a href="imagenes/morfologia.webp" data-ver="Análisis morfométrico. Curva hipsométrica y área por franja de altitud."><img src="imagenes/portada/g-morfologia.webp" srcset="imagenes/portada/g-morfologia-760.webp 760w, imagenes/portada/g-morfologia.webp 1400w" sizes="(min-width:900px) 55vw, 92vw" width="1400" height="482" alt="Análisis morfométrico de YakuSheds" loading=lazy decoding=async></a><figcaption><b>Análisis morfométrico</b> Curva hipsométrica y área por franja de altitud.</figcaption></figure>
+    <figure class="g5 baja"><a href="imagenes/serie-caudal.webp" data-ver="Procesamiento de series. Caudal diario medido, con los años sin dato a la vista."><img src="imagenes/portada/g-serie.webp" srcset="imagenes/portada/g-serie-760.webp 760w, imagenes/portada/g-serie.webp 1400w" sizes="(min-width:900px) 40vw, 92vw" width="1400" height="648" alt="Procesamiento de series de YakuSheds" loading=lazy decoding=async></a><figcaption><b>Procesamiento de series</b> Caudal diario medido, con los años sin dato a la vista.</figcaption></figure>
+    <figure class="g5"><a href="imagenes/portada/v-frecuencia.webp" data-ver="Análisis estadístico. Doce distribuciones, ordenadas por su ajuste."><img src="imagenes/portada/g-frecuencia.webp" srcset="imagenes/portada/g-frecuencia-760.webp 760w, imagenes/portada/g-frecuencia.webp 1400w" sizes="(min-width:900px) 40vw, 92vw" width="1400" height="1045" alt="Análisis estadístico de YakuSheds" loading=lazy decoding=async></a><figcaption><b>Análisis estadístico</b> Doce distribuciones, ordenadas por su ajuste.</figcaption></figure>
+    <figure class="g7 baja"><a href="imagenes/crecidas.webp" data-ver="Hidrogramas de diseño. Caudal para cada periodo de retorno, con sus avisos."><img src="imagenes/portada/g-crecidas.webp" srcset="imagenes/portada/g-crecidas-760.webp 760w, imagenes/portada/g-crecidas.webp 1400w" sizes="(min-width:900px) 55vw, 92vw" width="1400" height="1101" alt="Hidrogramas de diseño de YakuSheds" loading=lazy decoding=async></a><figcaption><b>Hidrogramas de diseño</b> Caudal para cada periodo de retorno, con sus avisos.</figcaption></figure>
+    <figure class="g7"><a href="imagenes/modelo.webp" data-ver="Modelos hidrológicos. También puedes escribir tus propias ecuaciones y calibrarlas."><img src="imagenes/portada/g-modelo.webp" srcset="imagenes/portada/g-modelo-760.webp 760w, imagenes/portada/g-modelo.webp 1400w" sizes="(min-width:900px) 55vw, 92vw" width="1400" height="1055" alt="Modelos hidrológicos de YakuSheds" loading=lazy decoding=async></a><figcaption><b>Modelos hidrológicos</b> También puedes escribir tus propias ecuaciones y calibrarlas.</figcaption></figure>
+    <figure class="g5 baja"><a href="imagenes/duracion.webp" data-ver="Calibración. Simulado contra observado, y curvas de duración."><img src="imagenes/portada/g-ajuste.webp" srcset="imagenes/portada/g-ajuste-760.webp 760w, imagenes/portada/g-ajuste.webp 1400w" sizes="(min-width:900px) 40vw, 92vw" width="1400" height="544" alt="Calibración de YakuSheds" loading=lazy decoding=async></a><figcaption><b>Calibración</b> Simulado contra observado, y curvas de duración.</figcaption></figure>
+    <figure class="g6"><a href="imagenes/portada/v-pfaf.webp" data-ver="Resultados cartográficos. Unidades de Pfafstetter, uno de los 24 mapas temáticos."><img src="imagenes/portada/g-pfaf.webp" srcset="imagenes/portada/g-pfaf-760.webp 760w, imagenes/portada/g-pfaf.webp 1400w" sizes="(min-width:900px) 47vw, 92vw" width="1400" height="843" alt="Resultados cartográficos de YakuSheds" loading=lazy decoding=async></a><figcaption><b>Resultados cartográficos</b> Unidades de Pfafstetter, uno de los 24 mapas temáticos.</figcaption></figure>
+    <figure class="g6 baja"><a href="imagenes/laminas.webp" data-ver="Láminas e informes. La hoja se arma a la vista, con escala y cajetín."><img src="imagenes/portada/f-resultados.webp" width="1480" height="900" alt="Láminas e informes de YakuSheds" loading=lazy decoding=async></a><figcaption><b>Láminas e informes</b> La hoja se arma a la vista, con escala y cajetín.</figcaption></figure>
+  </div>
+</section>
+
+<section class="validacion" id="validacion" aria-labelledby="validacion-t">
+  <header class="cabeza">
+    <p class="estacion"><b>07</b> Validación y confiabilidad</p>
+    <h2 id="validacion-t" class="sube">Los resultados deben poder comprobarse.</h2>
+    <p class="entrada">Un cálculo hidrológico sostiene decisiones sobre puentes, presas y reparto de agua. Por eso cada método se compara con otra implementación, y los modelos, con caudales medidos.</p>
+  </header>
+  <div class="pruebas">
+    <article>
+      <div><p class="dato"><span data-cuenta="951.5" data-dec="1">951.5</span> <small>km²</small></p><h3>Área de la cuenca</h3><p>En Antapucro, CAMELS-PE publica 950.4 km². La diferencia es de 0.1 %.</p></div>
+      <div class="grafica" id="g-area"></div>
+    </article>
+    <article>
+      <div><p class="dato"><span data-cuenta="0.70" data-dec="2">0.70</span> <small>KGE</small></p><h3>Caudal diario con HBV</h3><p>En años que no se usaron para calibrarlo. Un KGE de 1 es un ajuste perfecto; con −0.41, el modelo no mejora al caudal medio.</p></div>
+      <div class="grafica" id="g-kge"></div>
+    </article>
+    <article>
+      <div><p class="dato"><span data-cuenta="141">141</span> <small>de 157 métodos</small></p><h3>Segunda implementación</h3><p>Se compararon 3464 valores con otra programación de cada método. Cada punto es un método, en el lugar de su peor diferencia.</p></div>
+      <div class="grafica" id="g-dif"></div>
+    </article>
+  </div>
+  <div class="transparencia">
+    <h3>Lo que todavía hay que tener en cuenta</h3>
+    <ul>
+      <li><b>Una sola cuenca.</b> Los modelos se evaluaron primero en el río Lurín. En otra cuenca pueden ir mejor o peor.</li>
+      <li><b>Hay periodos que no coinciden.</b> En el verano de 2023 los modelos dan más del doble del caudal medido.</li>
+      <li><b>Los aforos hacen falta.</b> Sin una estación no se puede saber si el caudal de cada día es bueno.</li>
+      <li><b>El cotejo continúa.</b> Varias ecuaciones aún deben contrastarse con su publicación original. Las dos implementaciones las escribió el mismo asistente de inteligencia artificial, así que podrían compartir un error.</li>
+    </ul>
+    <p><a class="boton claro" href="manual/validacion.html">Consultar validación científica</a></p>
+  </div>
+</section>
+
+<section class="caso" id="caso" aria-labelledby="caso-t">
+  <header class="cabeza">
+    <p class="estacion"><b>08</b> Caso de estudio</p>
+    <h2 id="caso-t" class="sube">Una aplicación real: modelación hidrológica en la cuenca del río Lurín.</h2>
+    <p class="entrada">La cuenca del río Lurín, al sur de Lima, sirvió para probar el programa y mostrar lo que hace. El punto de control es Antapucro, donde hay una estación de aforo.</p>
+  </header>
+  <div class="caso-mapas">
+    <figure><a href="imagenes/lamina-pdf.webp" data-ver="Lámina A3 exportada por YakuSheds. Ubicación, relieve, red de drenaje y punto de control Antapucro."><img src="imagenes/portada/d-lamina.webp" width="1600" height="1131" alt="Lámina de la cuenca del río Lurín en Antapucro: ubicación, elevación, red hidrográfica y punto de control" loading=lazy decoding=async></a><figcaption>Ubicación, elevación, red hidrográfica y delimitación, en la lámina que exporta el programa.</figcaption></figure>
+    <figure class="rio"><svg id="rio" viewBox="-14 -14 1028 655" role="img" aria-label="Red de drenaje del río Lurín. La parte encendida es la cuenca que llega a Antapucro"></svg>
+      <figcaption><strong id="rio-area">951.5 km²</strong> <span id="rio-lugar">llegan a Antapucro</span>. Toca otro tramo del río.</figcaption></figure>
+  </div>
+  <figure class="serie"><div class="grafica" id="g-caudal"></div><figcaption>Caudal en Antapucro, media de cada semana. Medido por el SENAMHI (CAMELS-PE) y simulado con HBV, que se calibró solo con los años de la franja.</figcaption></figure>
+  <div class="otras-cuencas">
+    <p>YakuSheds no está limitado a esta cuenca. Con el terreno y las series de otro lugar, las mismas herramientas de análisis y modelación trabajan igual.</p>
+    <p><a class="enlace" href="manual/tutorial-antapucro.html">Repetir este caso con el tutorial</a></p>
+  </div>
+</section>
+
+<section class="resultados" id="resultados" aria-labelledby="resultados-t">
+  <header class="cabeza">
+    <p class="estacion"><b>09</b> Resultados y exportación</p>
+    <h2 id="resultados-t" class="sube">Del análisis hidrológico a la documentación técnica.</h2>
+  </header>
+  <div class="entregas">
+    <ul class="productos" id="productos">
+      <li data-doc="lamina"><b>Cartografía en PDF</b>Láminas a escala, de A4 a A1, con rejilla, leyenda y cajetín.</li>
+      <li data-doc="informe"><b>Informes en Word o PDF</b>Cuenca, estudios, avisos y referencias, listos para editar.</li>
+      <li data-doc="tabla"><b>Tablas en Excel</b>Una hoja por resultado, con sus unidades.</li>
+      <li data-doc="grafica"><b>Gráficos hidrológicos</b>Hidrogramas, curvas y series, en PNG o dentro del informe.</li>
+      <li data-doc="informe"><b>Resultados de modelación</b>Parámetros, KGE, NSE y caudales simulados.</li>
+      <li data-doc="paquete"><b>Paquetes reproducibles</b>Datos, resultados y un programa de Python que repite los cálculos.</li>
+    </ul>
+    <div class="mesa" id="mesa">
+      <a data-doc="lamina" href="imagenes/lamina-pdf.webp" data-ver="Lámina A3 en PDF. Ubicación y red de drenaje."><img src="imagenes/portada/d-lamina-2.webp" width="900" height="636" alt="Lámina de subcuencas exportada en PDF" loading=lazy decoding=async></a>
+      <a data-doc="informe" href="imagenes/portada/d-informe.webp" data-ver="Informe. Primera página del PDF."><img src="imagenes/portada/d-informe.webp" width="900" height="1273" alt="Primera página del informe en PDF" loading=lazy decoding=async></a>
+      <a data-doc="informe" href="imagenes/portada/d-informe-3.webp" data-ver="Informe. Página de caudales diarios."><img src="imagenes/portada/d-informe-3.webp" width="900" height="1273" alt="Página del informe con los caudales diarios" loading=lazy decoding=async></a>
+      <a data-doc="grafica" href="imagenes/portada/d-informe-2.webp" data-ver="Informe. Página de hidrogramas de diseño."><img src="imagenes/portada/d-informe-2.webp" width="900" height="1273" alt="Página del informe con los hidrogramas de diseño" loading=lazy decoding=async></a>
+      <a data-doc="tabla" href="imagenes/portada/d-tabla.webp" data-ver="Tabla en Excel. Crecida por periodo de retorno."><img src="imagenes/portada/d-tabla.webp" width="1300" height="254" alt="Tabla exportada a Excel con la crecida de cada periodo de retorno" loading=lazy decoding=async></a>
+      <div class="paquete" data-doc="paquete" role="img" aria-label="Contenido de un paquete: proyecto, informe, tablas, datos, figuras, calculos.json, repetir.py, referencias y léame">
+        <p>Paquete.zip</p>
+        <ul aria-hidden="true"><li>proyecto/proyecto.yks</li><li>informe/informe.docx</li><li>informe/informe.pdf</li><li>tablas/resultados.xlsx</li><li>datos/ <i>6 series</i></li><li>figuras/ <i>14 gráficas</i></li><li>calculos.json</li><li><b>repetir.py</b></li><li>referencias.txt</li><li>LEAME.txt</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="documentacion" id="documentacion" aria-labelledby="documentacion-t">
+  <header class="cabeza">
+    <p class="estacion"><b>10</b> Documentación y aprendizaje</p>
+    <h2 id="documentacion-t" class="sube">Aprende a usarlo y entiende cómo calcula</h2>
+  </header>
+  <ul class="indice">
+    <li><a href="manual/tutorial-antapucro.html"><b>Tutorial del río Lurín</b><span>Un estudio completo, paso a paso y con datos incluidos. Empieza por aquí.</span></a></li>
+    <li><a href="manual/manual-de-usuario.html"><b>Manual de usuario</b><span>La interfaz hoja por hoja: qué hace cada botón y qué significa cada dato.</span></a></li>
+    <li><a href="manual/guia-cientifica.html"><b>Guía científica de métodos</b><span>Ecuación, supuestos, límites y fuentes de los 157 métodos.</span></a></li>
+    <li><a href="manual/validacion.html"><b>Validación de modelos</b><span>Las comparaciones, método por método, y lo que falta comprobar.</span></a></li>
+    <li><a href="manual/python.html"><b>Manual de Python</b><span>Los mismos cálculos desde un script o un cuaderno.</span></a></li>
+    <li><a href="manual/manual-de-mantenimiento.html"><b>Manual de mantenimiento</b><span>Cómo está hecho el programa y cómo agregarle un método.</span></a></li>
+    <li><a href="manual/compilacion.html"><b>Compilación</b><span>Cómo construir YakuSheds desde su código, en Windows y en Linux.</span></a></li>
+  </ul>
+  <p class="nota">También están la <a href="manual/instalacion.html">instalación</a>, la <a href="manual/calibracion-lurin.html">calibración con aforos</a> y una <a href="presentacion.pdf">presentación en diapositivas</a> para clases y reuniones.</p>
+</section>
+
+<section class="descargar" id="descargar" aria-labelledby="descargar-t">
+  <svg class="red" id="red" aria-hidden="true"></svg>
+  <header class="cabeza">
+    <p class="estacion"><b>11</b> Descarga</p>
+    <h2 id="descargar-t" class="sube">Empieza a modelar tus cuencas con YakuSheds.</h2>
+  </header>
+  <div class="toma">
+    <div>
+      <p class="producto">YakuSheds 0.7.0</p>
+      <p>Windows 10 / Windows 11, 64 bits.<br>Instalador de <span data-peso="instalador">43 MB</span>. No pide permisos de administrador.</p>
+      <p><a class="boton grande" href="https://github.com/blocks37/yakusheds/releases/download/v0.7.0/YakuSheds-0.7.0-instalador.exe">Descargar YakuSheds</a></p>
+      <p class="libre">Gratuito y de código abierto, con licencia Apache 2.0. También para trabajos comerciales.</p>
+    </div>
+    <ul class="extras">
+      <li><a href="https://github.com/blocks37/yakusheds/releases/download/v0.7.0/YakuSheds-datos-rio-Lurin.zip">Datos del tutorial del río Lurín</a><span><span data-peso="datos">30 MB</span>. Terreno, lluvia, caudal y el estudio hecho.</span></li>
+      <li><a href="https://github.com/blocks37/yakusheds">Código fuente en GitHub</a><span>C++20 y Python, con sus pruebas.</span></li>
+      <li><a href="https://github.com/blocks37/yakusheds/releases">Versiones anteriores</a><span>Todas las publicadas, con su instalador.</span></li>
+      <li><a href="https://github.com/blocks37/yakusheds/blob/main/CAMBIOS.md">Registro de cambios</a><span>Qué trae y qué corrige cada versión.</span></li>
+    </ul>
+  </div>
+  <details class="aviso">
+    <summary>Windows dice «Windows protegió su PC»</summary>
+    <p>Sale porque el instalador no lleva una firma digital, que se paga cada año. Pulsa <b>Más información</b> y <b>Ejecutar de todas formas</b>. Para confirmar que el archivo es el original, compara su huella SHA-256:</p>
+    <p><code data-huella></code></p>
+    <p>En Windows se obtiene con <code>certutil -hashfile YakuSheds-0.7.0-instalador.exe SHA256</code>.</p>
+  </details>
+  <aside id="donar" hidden>
+    <h3>Apoyar el proyecto</h3>
+    <p>YakuSheds es gratis. Si te ahorró trabajo, puedes ayudar a que siga.</p>
+    <a class="boton claro" id="paypal" hidden>Donar con PayPal</a>
+    <figure id="yape" hidden><img alt="Código QR para donar con Yape o Plin" width="220" height="220"><figcaption>Yape o Plin, desde el celular</figcaption></figure>
+  </aside>
+</section>
+
+<section class="preguntas" id="preguntas" aria-labelledby="preguntas-t">
+  <header class="cabeza">
+    <p class="estacion"><b>12</b> Preguntas frecuentes</p>
+    <h2 id="preguntas-t" class="sube">Antes de instalarlo</h2>
+    <p class="entrada">¿Falta la tuya? Escríbela en <a href="https://github.com/blocks37/yakusheds/issues">GitHub</a>.</p>
+  </header>
+  <div class="respuestas">
+    <details><summary>¿Qué necesita mi computadora?</summary><p>Windows 10 (versión 1809 o más nueva) o Windows 11, de 64 bits; 4 GB de memoria y 150 MB libres en disco. Con terrenos de más de 20 millones de celdas conviene tener 8 GB.</p></details>
+    <details><summary>¿Cómo se instala?</summary><p>Descarga el instalador, ábrelo y sigue los pasos. No pide permisos de administrador. Windows puede mostrar «Windows protegió su PC», porque el instalador no lleva firma digital: pulsa <b>Más información</b> y <b>Ejecutar de todas formas</b>. Está explicado en <a href="manual/instalacion.html">Instalación</a>.</p></details>
+    <details><summary>¿Funciona sin internet?</summary><p>Sí. Los cálculos se hacen en tu computadora y tus datos no salen de ella. La conexión solo hace falta para el mapa base y para abrir los enlaces de tus fuentes de datos.</p></details>
+    <details><summary>¿Qué formatos de entrada acepta?</summary><p>Terreno en GeoTIFF o ASCII Grid. Series en CSV o Excel, y rejillas de clima en NetCDF. Capas en Shapefile, GeoPackage, GeoJSON, KML y KMZ.</p></details>
+    <details><summary>¿Sirve para cuencas distintas del río Lurín?</summary><p>Sí. El Lurín es el ejemplo que acompaña al programa. Para trabajar en otra cuenca se abre su terreno y se cargan sus series. Los límites políticos que salen en las láminas son del Perú; en otro país se pueden agregar capas propias.</p></details>
+    <details><summary>¿Y si no tengo caudales medidos?</summary><p>Las crecidas salen con el número de curva por uso del suelo. También se puede generar un caudal diario simulado, pero en la prueba con el Lurín no acertó el día a día: orienta sobre el volumen y no reemplaza a una estación de aforo.</p></details>
+    <details><summary>¿Qué métodos hidrológicos incluye?</summary><p>La versión 0.7.0 tiene 157, entre estadística, hidrología, meteorología, agua subterránea y modelación. Puedes buscarlos en el <a href="#metodos">explorador de métodos</a> o leerlos completos en la <a href="manual/guia-cientifica.html">guía científica</a>. SWAT+ y MODFLOW no están incluidos.</p></details>
+    <details><summary>¿Cómo calibra los modelos?</summary><p>Eliges los años de calibración y el programa busca los parámetros con evolución diferencial u otro buscador, para acercarse al KGE, al NSE o a un punto medio entre crecidas y estiaje. El resto de los años sirve para comprobar. Si un modelo no alcanza un KGE de 0.5 en la comprobación, sale marcado «No adoptar».</p></details>
+    <details><summary>¿Qué puedo exportar?</summary><p>Láminas en PDF o PNG, el informe en Word, PDF o página web, las tablas en Excel o CSV, los mapas en GeoTIFF y las cuencas en formatos de SIG. Un paquete aparte reúne datos, resultados y un programa de Python que repite los cálculos.</p></details>
+    <details><summary>¿Puedo usarlo en trabajos pagados?</summary><p>Sí. YakuSheds es gratuito y su licencia Apache 2.0 permite usarlo, modificarlo y repartirlo, también con fines comerciales, si se conservan los avisos de autoría. Se entrega sin garantía: quien firma el estudio responde por él. El texto completo está en <a href="https://github.com/blocks37/yakusheds/blob/main/LICENSE">la licencia</a>.</p></details>
+    <details><summary>¿Qué limitaciones tiene hoy?</summary><p>Los modelos se contrastaron con aforos en una sola cuenca. Varias ecuaciones esperan el cotejo con su publicación original. El mapa base todavía no se ha probado con los servidores de internet. La lista completa está en <a href="manual/validacion.html">Validación</a> y en <a href="manual/manual-de-usuario.html#lo-que-esta-version-no-hace">lo que esta versión no hace</a>.</p></details>
+    <details><summary>¿Hay versión para Linux o Mac?</summary><p>No hay instalador. En Linux se compila desde el código y pasa sus pruebas: los pasos están en <a href="manual/compilacion.html">Compilación</a>. En Mac no se ha probado.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="pie-marca"><img src="imagenes/portada/logotipo-oscuro.svg" alt="YakuSheds" width="1000" height="260" loading="lazy"><p>Software de análisis y modelación hidrológica de cuencas. <i>Yaku</i> es «agua» en quechua.</p></div>
+  <nav aria-label="Documentación"><p>Documentación</p>
+    <a href="manual/tutorial-antapucro.html">Tutorial del río Lurín</a>
+    <a href="manual/manual-de-usuario.html">Manual de usuario</a>
+    <a href="manual/guia-cientifica.html">Guía científica de métodos</a>
+    <a href="manual/validacion.html">Validación de modelos</a>
+    <a href="manual/python.html">Manual de Python</a>
+    <a href="manual/manual-de-mantenimiento.html">Manual de mantenimiento</a>
+    <a href="manual/compilacion.html">Compilación</a>
+  </nav>
+  <nav aria-label="Programa"><p>Programa</p>
+    <a href="#descargar">Descargar</a>
+    <a href="https://github.com/blocks37/yakusheds">GitHub</a>
+    <a href="https://github.com/blocks37/yakusheds/blob/main/CAMBIOS.md">Registro de cambios</a>
+    <a href="https://github.com/blocks37/yakusheds/issues">Avisar de un error</a>
+    <a href="https://github.com/blocks37/yakusheds/blob/main/LICENSE">Licencia Apache 2.0</a>
+  </nav>
+  <p class="legal">© 2027 Juan Pablo Sebastián Chavarría Castillo. Código con licencia Apache 2.0, sin garantía de ningún tipo. Datos del ejemplo: terreno SRTM (NASA), CAMELS-PE 2.0 (CC BY 4.0), caudales del SENAMHI y PISCOp 3.0 (GPL 3.0). <a href="https://github.com/blocks37/yakusheds/blob/main/datos/LEAME.txt">Citas completas</a>.</p>
+</footer>
+
+<dialog class="visor" id="visor" aria-label="Captura ampliada">
+  <div class="visor-barra"><p id="visor-n"></p><button type="button" id="visor-zoom">Acercar</button><button type="button" id="visor-cierra">Cerrar</button></div>
+  <div class="visor-lienzo" id="visor-lienzo" tabindex="0"><img id="visor-img" alt=""></div>
+  <div class="visor-pie"><button type="button" id="visor-antes">Anterior</button><p id="visor-pie"></p><button type="button" id="visor-sigue">Siguiente</button></div>
+</dialog>
+
+<script src="estilo/metodos.js" defer></script>
+<script src="estilo/portada.js" defer></script>
+<script src="estilo/secciones.js" defer></script>
+<script src="estilo/explorador.js" defer></script>
+<script src="estilo/graficas.js" defer></script>
+</body>
+</html>

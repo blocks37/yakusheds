@@ -1,0 +1,15 @@
+name: Ecuación cotejada
+description: Una ficha de la guía científica comparada con su publicación
+labels: [ecuación]
+body:
+  - type: input
+    attributes: {label: Método, placeholder: "hid.tc"}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Publicación y página}
+    validations: {required: true}
+  - type: dropdown
+    attributes: {label: "¿Coincide?", options: ["Sí", "No", "En parte"]}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Detalle, description: "Qué difiere: coeficiente, unidad, intervalo"}

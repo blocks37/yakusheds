@@ -1,0 +1,23 @@
+#include <winver.h>
+IDI_ICON1 ICON "yakusheds.ico"
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 0,7,0,0
+PRODUCTVERSION 0,7,0,0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "0C0A04B0"
+    BEGIN
+      VALUE "CompanyName", "Juan Pablo Sebasti\xE1n Chavarr\xEDa Castillo"
+      VALUE "FileDescription", "YakuSheds"
+      VALUE "FileVersion", "0.7.0"
+      VALUE "LegalCopyright", "\xA9 2026 Juan Pablo Sebasti\xE1n Chavarr\xEDa Castillo"
+      VALUE "ProductName", "YakuSheds"
+      VALUE "ProductVersion", "0.7.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0C0A, 1200
+  END
+END

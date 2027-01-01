@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual de la interfaz · YakuSheds</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="../estilo/manual.css">
+</head>
+<body>
+<a class="salta" href="#texto">Ir al texto</a>
+<div class="barra"><a class="marca" href="../index.html"><img src="logo.svg" alt="" width="30" height="30">YakuSheds</a><div class="der"><a href="../index.html#descargar">Descargar</a><a href="https://github.com/blocks37/yakusheds">Código</a></div></div>
+<div class="c">
+<nav class="lado" aria-label="Manuales"><b>Aprender</b><a href="tutorial-antapucro.html">Tutorial: río Lurín</a><a href="manual-de-usuario.html" aria-current=page>Manual de la interfaz</a><ul><li><a href="#la-ventana">La ventana</a></li><li><a href="#inicio">Inicio</a></li><li><a href="#cuenca">Cuenca</a></li><li><a href="#series">Series</a></li><li><a href="#crecidas">Crecidas</a></li><li><a href="#caudales">Caudales</a></li><li><a href="#balance">Balance</a></li><li><a href="#metodos">Métodos</a></li><li><a href="#laminas">Láminas</a></li><li><a href="#informe">Informe</a></li><li><a href="#ver">Ver</a></li><li><a href="#atajos">Atajos</a></li><li><a href="#lo-que-esta-version-no-hace">Lo que esta versión no hace</a></li><li><a href="#si-algo-falla">Si algo falla</a></li></ul><a href="instalacion.html">Instalación</a><b>Fundamento</b><a href="guia-cientifica.html">Guía científica</a><a href="calibracion-lurin.html">Calibración con aforos</a><a href="validacion.html">Validación</a><b>Para programar</b><a href="python.html">Python</a><a href="manual-de-mantenimiento.html">Mantenimiento</a><a href="compilacion.html">Compilación</a></nav>
+<main id="texto">
+<h1 id="manual-de-la-interfaz">Manual de la interfaz</h1>
+<p>Este manual explica cada parte de la ventana: qué hace cada botón, qué significa cada dato y cómo leer lo que sale. Está en el mismo orden que las hojas del programa.</p>
+<p>Si es su primera vez, empiece por el <a href="tutorial-antapucro.html">Tutorial del río Lurín</a>. Ahí se hace un estudio completo, paso a paso, con datos reales. Vuelva aquí cuando quiera saber qué es un botón o un parámetro.</p>
+<p>Versión 0.7.0. Autor: Juan Pablo Sebastián Chavarría Castillo.</p>
+<h2 id="la-ventana">La ventana</h2>
+<figure><a href="../imagenes/ventana.webp" title="Ver más grande"><img src="../imagenes/ventana.webp" alt="La ventana con sus partes numeradas" width="1920" height="1168" loading="lazy"></a><figcaption>La ventana con sus partes numeradas</figcaption></figure>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th></th>
+<th>Parte</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Accesos rápidos</td>
+<td>Nuevo, abrir, guardar, deshacer y rehacer. Al centro, el nombre del proyecto y si está guardado</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Buscador</td>
+<td>Escriba lo que quiere hacer. Encuentra cualquier orden o método (Ctrl+K)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Hojas</td>
+<td>Inicio, Cuenca, Series, Crecidas, Caudales, Balance, Métodos, Láminas, Informe y Ver. Siguen el orden del trabajo</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Cinta</td>
+<td>Los botones de la hoja elegida, en grupos. Ctrl+F1 los esconde</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Panel izquierdo</td>
+<td>Explorador, Guía y Capas</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Centro</td>
+<td>El mapa, o las figuras y tablas del estudio</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Gráficos del mapa</td>
+<td>Perfil del cauce, curva hipsométrica y área por altitud de la cuenca elegida</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Panel derecho</td>
+<td>Los datos que usted llena y lo que sale de ellos</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Pestañas del panel derecho</td>
+<td>Datos, Resultados, Paso a paso, Fuentes y Avisos</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Barra de estado</td>
+<td>Mensajes, coordenadas, altitud, escala, sistema de coordenadas y botones para esconder paneles</td>
+</tr>
+</tbody>
+</table></div>
+<p>El orden de trabajo es casi siempre el mismo: <strong>terreno → cuenca → series → crecidas o caudales → láminas e informe</strong>. No hace falta hacerlo todo. Para unas crecidas basta la cuenca y los máximos de lluvia.</p>
+<h3 id="el-buscador">El buscador</h3>
+<p>Pulse <strong>Ctrl+K</strong> y escriba una palabra. No hace falta saber en qué hoja está cada cosa.</p>
+<figure><a href="../imagenes/buscador.webp" title="Ver más grande"><img src="../imagenes/buscador.webp" alt="El buscador con la palabra infil" width="700" height="375" loading="lazy"></a><figcaption>El buscador con la palabra infil</figcaption></figure>
+<h3 id="el-panel-izquierdo">El panel izquierdo</h3>
+<figure><a href="../imagenes/paneles-izquierda.webp" title="Ver más grande"><img src="../imagenes/paneles-izquierda.webp" alt="Explorador, Guía y Capas" width="1744" height="1472" loading="lazy"></a><figcaption>Explorador, Guía y Capas</figcaption></figure>
+<ul>
+<li><strong>Explorador.</strong> Todo lo que tiene el proyecto: cuencas, series, estudios, datos que comparten los métodos y resultados guardados. Un clic lo abre.</li>
+<li><strong>Guía.</strong> Qué está hecho y qué falta, en orden. El círculo verde es listo; el triángulo, que falta algo; el signo de pregunta, que todavía no empieza.</li>
+<li><strong>Capas.</strong> Solo aparece con el mapa. Arriba, qué se ve; abajo, los mapas temáticos con sus datos y las capas que usted agregue.</li>
+</ul>
+<h3 id="el-panel-derecho">El panel derecho</h3>
+<figure><a href="../imagenes/paneles-derecha.webp" title="Ver más grande"><img src="../imagenes/paneles-derecha.webp" alt="Las cinco pestañas del panel derecho" width="2400" height="976" loading="lazy"></a><figcaption>Las cinco pestañas del panel derecho</figcaption></figure>
+<ul>
+<li><strong>Datos.</strong> Lo que usted llena antes de calcular. En el mapa se llama <strong>Propiedades</strong> y muestra las medidas de la cuenca.</li>
+<li><strong>Resultados.</strong> Todos los valores, aunque no estén en las figuras. <strong>Copiar para Excel</strong> los lleva al portapapeles.</li>
+<li><strong>Paso a paso.</strong> Cada ecuación, la misma con sus números y el resultado.</li>
+<li><strong>Fuentes.</strong> Qué supone el método, sus límites y la publicación de donde sale.</li>
+<li><strong>Avisos.</strong> Lo que debe revisar antes de usar el resultado. El número rojo dice cuántos hay.</li>
+</ul>
+<h3 id="las-figuras">Las figuras</h3>
+<p>Cada figura lleva tres botones arriba a la derecha:</p>
+<ul>
+<li><strong>▶</strong> la anima: la crecida avanza, los años pasan.</li>
+<li><strong>Copiar</strong> lleva la imagen o los datos a Word o Excel.</li>
+<li><strong>Ampliar</strong> la abre a toda la ventana.</li>
+</ul>
+<p>Pase el ratón para leer los valores. Haga clic en un nombre de la leyenda para apagar esa serie. Con el botón derecho puede guardar la figura en un archivo.</p>
+<h3 id="abrir-y-guardar">Abrir y guardar</h3>
+<figure><a href="../imagenes/archivo.webp" title="Ver más grande"><img src="../imagenes/archivo.webp" alt="El menú Archivo" width="500" height="645" loading="lazy"></a><figcaption>El menú Archivo</figcaption></figure>
+<p>Todo el trabajo va en un archivo <code>.yks</code>. El terreno no va dentro, porque pesa mucho: el proyecto recuerda dónde está. Si lo mueve, el programa avisa que falta: ábralo desde su lugar nuevo.</p>
+<ul>
+<li><strong>Abrir el ejemplo del río Lurín</strong> carga un estudio completo para mirar.</li>
+<li><strong>Historial del proyecto</strong> dice qué se hizo y cuándo.</li>
+<li><strong>Ctrl+Z</strong> deshace, también al borrar una cuenca o una serie.</li>
+</ul>
+<h2 id="inicio">Inicio</h2>
+<figure><a href="../imagenes/cinta-inicio.webp" title="Ver más grande"><img src="../imagenes/cinta-inicio.webp" alt="Los botones de la hoja Inicio" width="1560" height="278" loading="lazy"></a><figcaption>Los botones de la hoja Inicio</figcaption></figure>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Botón</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nuevo, Abrir, Guardar</strong></td>
+<td>El proyecto</td>
+</tr>
+<tr>
+<td><strong>Abrir terreno</strong></td>
+<td>Un GeoTIFF con las alturas (Ctrl+T)</td>
+</tr>
+<tr>
+<td><strong>Importar series</strong></td>
+<td>Lluvia, temperatura, evapotranspiración, caudal (Ctrl+I)</td>
+</tr>
+<tr>
+<td><strong>Ver el ejemplo</strong></td>
+<td>El estudio del río Lurín ya hecho</td>
+</tr>
+<tr>
+<td><strong>Cómo deben venir los datos</strong></td>
+<td>Ejemplos de archivos, con plantillas para guardar</td>
+</tr>
+<tr>
+<td><strong>Manual de la interfaz</strong></td>
+<td>Este manual (F1). El tutorial está en el menú <strong>Archivo</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>En el centro hay un recuadro para <strong>arrastrar todos sus archivos juntos</strong>: el terreno, las series, un límite en SHP o KML, o un proyecto. El programa reconoce qué es cada uno.</p>
+<p>Debajo, <strong>Qué tiene y qué falta</strong> hace la cuenta por usted.</p>
+<figure><a href="../imagenes/que-tiene.webp" title="Ver más grande"><img src="../imagenes/que-tiene.webp" alt="Inicio con los datos del río Lurín" width="1920" height="1168" loading="lazy"></a><figcaption>Inicio con los datos del río Lurín</figcaption></figure>
+<ul>
+<li><strong>Listo</strong>: ya está.</li>
+<li><strong>Opcional</strong>: se puede trabajar sin eso. Si falta, el programa lo calcula o lo avisa.</li>
+<li><strong>Falta</strong>: sin eso no se puede seguir. Solo la lluvia no puede faltar.</li>
+</ul>
+<p><strong>Calcular todo con lo que hay</strong> corre las crecidas y los caudales de una vez, con los datos que tenga.</p>
+<h2 id="cuenca">Cuenca</h2>
+<figure><a href="../imagenes/cinta-cuenca.webp" title="Ver más grande"><img src="../imagenes/cinta-cuenca.webp" alt="Los botones de la hoja Cuenca" width="2400" height="240" loading="lazy"></a><figcaption>Los botones de la hoja Cuenca</figcaption></figure>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Botón</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terreno</td>
+<td><strong>Abrir terreno</strong></td>
+<td>Abre el GeoTIFF</td>
+</tr>
+<tr>
+<td>Delimitar</td>
+<td><strong>Punto de salida</strong></td>
+<td>Haga clic en el río donde termina la cuenca (Ctrl+D)</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Por coordenadas…</strong></td>
+<td>Escribe la salida en vez de hacer clic</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Varios puntos…</strong></td>
+<td>Muchas salidas de una vez</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Detalle de los ríos…</strong></td>
+<td>Desde qué área se dibuja un río</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Subcuencas</strong></td>
+<td>Divide la cuenca en sus tributarios</td>
+</tr>
+<tr>
+<td>Analizar</td>
+<td><strong>Morfología</strong></td>
+<td>Todas las medidas y figuras de la cuenca</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Perfil trazado</strong></td>
+<td>Perfil del terreno por donde usted trace</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Medir</strong></td>
+<td>Distancias y áreas</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Promedio de un ráster…</strong></td>
+<td>Media de otro mapa dentro de la cuenca</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Mapas temáticos</strong></td>
+<td>Los 24 mapas de la cuenca</td>
+</tr>
+<tr>
+<td>Fondo</td>
+<td><strong>Altitud, Relieve, Curvas de nivel</strong></td>
+<td>Qué se ve debajo</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Mapa base</strong></td>
+<td>Calles, relieve o satélite</td>
+</tr>
+<tr>
+<td>Vista</td>
+<td><strong>En 3D</strong></td>
+<td>El relieve en tres dimensiones</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Ver la cuenca, Ver todo</strong></td>
+<td>Encuadran el mapa</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Agua en movimiento</strong></td>
+<td>Anima los ríos</td>
+</tr>
+<tr>
+<td>Seguir</td>
+<td><strong>Exportar la cuenca…</strong></td>
+<td>A GeoPackage, SHP, GeoJSON, KML o KMZ</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="que-terreno-sirve">Qué terreno sirve</h3>
+<p>Un GeoTIFF, un ASCII Grid (<code>.asc</code>), un <code>.hgt</code> o un <code>.img</code> que diga en qué sistema de coordenadas está. Si está en grados, pasa a la zona UTM de su centro. Copernicus GLO-30 y SRTM funcionan bien.</p>
+<p>El terreno debe cubrir la cuenca con margen. Si la cuenca toca el borde, el resultado lo avisa.</p>
+<h3 id="delimitar-una-cuenca">Delimitar una cuenca</h3>
+<p>Con <strong>Punto de salida</strong>, pase el ratón por el mapa. Junto al cursor se ve cuánta área llega a cada punto. Haga clic en el río, donde termina la cuenca.</p>
+<p>Con <strong>Por coordenadas…</strong> escriba el este y el norte, o la longitud y la latitud en grados decimales. En el Perú las dos van con signo menos.</p>
+<figure><a href="../imagenes/coordenadas.webp" title="Ver más grande"><img src="../imagenes/coordenadas.webp" alt="Escribir la salida" width="444" height="256" loading="lazy"></a><figcaption>Escribir la salida</figcaption></figure>
+<p>El punto se lleva al río más cercano. El límite, los ríos, la morfología, los tiempos de concentración y el distrito salen solos.</p>
+<p>Cada salida nueva agrega una cuenca. Para borrar una, pulse la <strong>×</strong> junto a su nombre o la tecla <strong>Supr</strong>. Con doble clic en el nombre, lo cambia.</p>
+<h3 id="las-herramientas-del-mapa">Las herramientas del mapa</h3>
+<p>Están en la barra de la izquierda del mapa: mover, marcar la salida, medir, perfil, acercar, alejar y encuadrar la cuenca. La rueda del ratón acerca y aleja. <strong>Esc</strong> suelta la herramienta.</p>
+<h3 id="que-significa-cada-medida">Qué significa cada medida</h3>
+<p><strong>Morfología</strong> reúne las medidas y sus figuras.</p>
+<figure><a href="../imagenes/morfologia.webp" title="Ver más grande"><img src="../imagenes/morfologia.webp" alt="La página de morfología" width="1920" height="1168" loading="lazy"></a><figcaption>La página de morfología</figcaption></figure>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Qué dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Área</strong></td>
+<td>Superficie que junta agua hasta la salida</td>
+</tr>
+<tr>
+<td><strong>Perímetro, contorno suavizado</strong></td>
+<td>El que se compara con otros estudios. El borde de las celdas es más largo porque va en escalera</td>
+</tr>
+<tr>
+<td><strong>Índice de compacidad</strong> (Gravelius)</td>
+<td>1 es un círculo. Cuanto más alto, más alargada, y la crecida llega más repartida</td>
+</tr>
+<tr>
+<td><strong>Factor de forma</strong></td>
+<td>Ancho medio entre longitud. Bajo, cuenca alargada</td>
+</tr>
+<tr>
+<td><strong>Circularidad, elongación</strong></td>
+<td>Otras dos formas de medir lo mismo</td>
+</tr>
+<tr>
+<td><strong>Altitud media y mediana</strong></td>
+<td>La mitad de la cuenca está por encima de la mediana</td>
+</tr>
+<tr>
+<td><strong>Integral hipsométrica</strong></td>
+<td>Cerca de 0.5, cuenca madura. Más alta, joven y con mucho por erosionar. Más baja, vieja</td>
+</tr>
+<tr>
+<td><strong>Pendiente media</strong></td>
+<td>Manda en la velocidad del agua y en la erosión</td>
+</tr>
+<tr>
+<td><strong>Orden de Strahler</strong></td>
+<td>Cuántas veces se juntan ríos del mismo orden. Depende del detalle de los ríos</td>
+</tr>
+<tr>
+<td><strong>Densidad de drenaje</strong></td>
+<td>Kilómetros de río por km². También depende del detalle</td>
+</tr>
+<tr>
+<td><strong>Tiempo de concentración</strong></td>
+<td>Horas que tarda en llegar el agua del punto más lejano. Es la mediana de las fórmulas: mire la tabla, porque entre ellas hay mucha diferencia</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="detalle-de-los-rios">Detalle de los ríos</h3>
+<p>Un río empieza donde el terreno junta cierta área. El programa la elige según el tamaño de la cuenca. Con un número menor salen más quebradas.</p>
+<figure><a href="../imagenes/detalle-rios.webp" title="Ver más grande"><img src="../imagenes/detalle-rios.webp" alt="Área desde la que se dibuja un río" width="492" height="203" loading="lazy"></a><figcaption>Área desde la que se dibuja un río</figcaption></figure>
+<p>El orden de Strahler y la densidad de drenaje cambian con ese número. Indíquelo en sus informes.</p>
+<h3 id="varios-puntos-de-una-vez">Varios puntos de una vez</h3>
+<p>Sirve para los cruces de una carretera, tomas o estaciones. Escriba, pegue o traiga de un CSV un punto por renglón: nombre, este, norte.</p>
+<figure><a href="../imagenes/puntos-lista.webp" title="Ver más grande"><img src="../imagenes/puntos-lista.webp" alt="Lista de puntos" width="719" height="641" loading="lazy"></a><figcaption>Lista de puntos</figcaption></figure>
+<p><strong>Buscar el río hasta</strong> es la distancia máxima a la que cada punto se mueve para caer en un cauce. De cada uno salen el área, el cauce, el tiempo de concentración y las pendientes.</p>
+<figure><a href="../imagenes/puntos.webp" title="Ver más grande"><img src="../imagenes/puntos.webp" alt="Resultado de los puntos" width="1920" height="707" loading="lazy"></a><figcaption>Resultado de los puntos</figcaption></figure>
+<p>Mire la columna <strong>Se movió al río</strong>. Si se movió mucho, puede haber caído en otro cauce. Si ya calculó las crecidas, sale también el caudal de cada punto, con la misma lluvia y el mismo número de curva.</p>
+<h3 id="mapas-tematicos">Mapas temáticos</h3>
+<figure><a href="../imagenes/tematicos.webp" title="Ver más grande"><img src="../imagenes/tematicos.webp" alt="Seis de los 24 mapas" width="2400" height="972" loading="lazy"></a><figcaption>Seis de los 24 mapas</figcaption></figure>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Mapas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relieve</td>
+<td>Altitud, bandas de altitud, pendiente, clases de pendiente, orientación, curvatura en el perfil y en planta</td>
+</tr>
+<tr>
+<td>Red</td>
+<td>Subcuencas, unidades de Pfafstetter, distancia a la salida, isócronas, altura sobre el río</td>
+</tr>
+<tr>
+<td>Flujo</td>
+<td>Área que drena por D8, D-infinito y flujo múltiple, índice de humedad, potencia del flujo</td>
+</tr>
+<tr>
+<td>Erosión</td>
+<td>Factor LS y pérdida de suelo por RUSLE</td>
+</tr>
+<tr>
+<td>Balance del agua</td>
+<td>Lluvia, evapotranspiración real y escorrentía anuales</td>
+</tr>
+<tr>
+<td>Embalse</td>
+<td>Embalse en la salida</td>
+</tr>
+<tr>
+<td>Otros</td>
+<td>Un mapa suyo: SSEBop, MOD16, GLEAM, PISCO, suelos</td>
+</tr>
+</tbody>
+</table></div>
+<p>Al elegir uno, sus datos y su tabla aparecen en <strong>Capas</strong>. Ahí se cambia la opacidad, se calcula otra vez con otros datos y se guarda en GeoTIFF. Cada mapa se ve en planta y en 3D, y puede ir en una lámina.</p>
+<p><strong>Las isócronas</strong> reparten el tiempo de concentración según el recorrido del agua en cada celda. Muestran qué parte de la cuenca aporta a cada hora.</p>
+<p><strong>La altura sobre el río</strong> ayuda a ver zonas bajas. No es un mapa de inundación.</p>
+<p><strong>La escorrentía anual</strong> resta a la lluvia la evapotranspiración real. Cada dato puede ser un número con su altitud y su gradiente, o un ráster. Si no da la evapotranspiración, se calcula con Turc.</p>
+<figure><a href="../imagenes/escorrentia.webp" title="Ver más grande"><img src="../imagenes/escorrentia.webp" alt="Escorrentía anual" width="1920" height="1168" loading="lazy"></a><figcaption>Escorrentía anual</figcaption></figure>
+<h3 id="en-3d">En 3D</h3>
+<figure><a href="../imagenes/tres-d.webp" title="Ver más grande"><img src="../imagenes/tres-d.webp" alt="La cuenca en tres dimensiones" width="1920" height="1168" loading="lazy"></a><figcaption>La cuenca en tres dimensiones</figcaption></figure>
+<p>Arrastre para girar y use la rueda para acercar. Arriba están: qué colores se ven, <strong>Alturas</strong> para exagerar el relieve, <strong>Alrededores</strong>, <strong>Girar</strong> para que dé vueltas sola y <strong>Agua</strong> para ver correr los ríos.</p>
+<h3 id="mapa-base">Mapa base</h3>
+<p>Pone debajo calles, relieve o imagen de satélite. Necesita internet la primera vez; lo que ya vio queda guardado. <strong>Otra dirección de teselas…</strong> acepta un servicio propio.</p>
+<h3 id="capas-propias-y-limites">Capas propias y límites</h3>
+<p>En <strong>Capas, Agregar…</strong> abra SHP, GeoPackage, GeoJSON, KML o KMZ. Si tiene puntos, dice cuántos caen dentro de la cuenca.</p>
+<p><strong>Límites políticos (INEI)</strong> dibuja provincias y distritos. Son de referencia: no sirven para demarcar.</p>
+<h3 id="sistema-de-coordenadas">Sistema de coordenadas</h3>
+<p>Haga clic en el nombre del sistema, en la barra de estado.</p>
+<figure><a href="../imagenes/sistema.webp" title="Ver más grande"><img src="../imagenes/sistema.webp" alt="Cambiar el sistema de coordenadas" width="558" height="231" loading="lazy"></a><figcaption>Cambiar el sistema de coordenadas</figcaption></figure>
+<p>Puede elegir WGS 84, Peru96 o PSAD56 en las zonas 17, 18 y 19, o cualquier código EPSG en metros. Las cuencas se trazan otra vez en el mismo lugar. Esto no se deshace con Ctrl+Z, pero puede volver a elegir el anterior.</p>
+<h2 id="series">Series</h2>
+<figure><a href="../imagenes/cinta-series.webp" title="Ver más grande"><img src="../imagenes/cinta-series.webp" alt="Los botones de la hoja Series" width="2400" height="233" loading="lazy"></a><figcaption>Los botones de la hoja Series</figcaption></figure>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Botón</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Datos</td>
+<td><strong>Importar series</strong></td>
+<td>Uno o varios CSV o Excel (Ctrl+I)</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Ejemplo de archivo</strong></td>
+<td>Cómo deben venir sus datos</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Pegar máximos anuales</strong></td>
+<td>Año y valor, copiados desde Excel</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Estaciones…</strong></td>
+<td>Tabla de estaciones para ver o interpolar</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Mis fuentes</strong></td>
+<td>Las páginas de donde usted baja sus datos</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Serie de un NetCDF…</strong></td>
+<td>Media de la cuenca en cada fecha</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Corregir un dato…</strong></td>
+<td>Cambia un valor y guarda el motivo</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Aforos</strong></td>
+<td>Correntómetro, flotador, trazador y curva de gasto</td>
+</tr>
+<tr>
+<td>Revisar</td>
+<td><strong>Completar</strong></td>
+<td>Rellena días sin dato</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Consistencia</strong></td>
+<td>Saltos, doble masa, control de calidad</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Tendencia</strong></td>
+<td>Cambios a lo largo de los años</td>
+</tr>
+<tr>
+<td>Lluvia y frecuencia</td>
+<td><strong>Lluvia de la cuenca</strong></td>
+<td>Media, Thiessen, gradiente, satélite, clima futuro</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Frecuencia</strong></td>
+<td>Distribuciones y periodos de retorno</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>IDF y tormenta</strong></td>
+<td>Intensidades y hietogramas</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Caudales</strong></td>
+<td>Duración, recesión, caudal base y pronóstico</td>
+</tr>
+</tbody>
+</table></div>
+<p>Con la ventana angosta, los últimos botones de la cinta se ven solo con su icono. Deje el ratón encima para leer el nombre.</p>
+<h3 id="como-debe-venir-el-archivo">Cómo debe venir el archivo</h3>
+<p>Un CSV, un texto o un libro de Excel (<code>.xlsx</code>). Los títulos de encima se saltan solos.</p>
+<figure><a href="../imagenes/ejemplo-archivo.webp" title="Ver más grande"><img src="../imagenes/ejemplo-archivo.webp" alt="Ejemplos de archivo" width="795" height="468" loading="lazy"></a><figcaption>Ejemplos de archivo</figcaption></figure>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Formato</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fecha y columnas</td>
+<td><code>01/09/2015, 0.0, 18.4, 3.2, 0.91</code></td>
+</tr>
+<tr>
+<td>Año, mes y día (SENAMHI)</td>
+<td><code>2015 9 1 0.0 18.4 3.2</code></td>
+</tr>
+<tr>
+<td>Máximos anuales de lluvia o de caudal</td>
+<td><code>2012, 35.0</code></td>
+</tr>
+<tr>
+<td>Libros de CAMELS-PE</td>
+<td>Tal como se descargan</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Cuentan como hueco: celda vacía, <code>NA</code>, <code>S/D</code>, -99, -99.9, -999, -999.9 y -9999.</li>
+<li>Una fecha repetida detiene la importación.</li>
+<li>En los máximos anuales, el título o el nombre del archivo dice si es lluvia o caudal. Si es la media de un día, escríbalo: «Caudal máximo, media del día».</li>
+</ul>
+<h3 id="como-reconoce-cada-columna">Cómo reconoce cada columna</h3>
+<p>Mira el título de la columna, después el nombre del archivo y, si no basta, los valores. Cuando no está seguro, pregunta.</p>
+<figure><a href="../imagenes/columnas.webp" title="Ver más grande"><img src="../imagenes/columnas.webp" alt="El programa pregunta qué es cada columna" width="1671" height="925" loading="lazy"></a><figcaption>El programa pregunta qué es cada columna</figcaption></figure>
+<p>Para cambiar el nombre de una serie o decir qué es, pulse el lápiz junto a ella, en la lista de la derecha.</p>
+<p>En los archivos de CAMELS-PE el caudal viene en milímetros por día: el programa pide el área de la cuenca de esa estación y lo pasa a m³/s. El caudal simulado y las columnas de control no entran como si fueran mediciones.</p>
+<h3 id="la-pagina-de-una-serie">La página de una serie</h3>
+<figure><a href="../imagenes/series.webp" title="Ver más grande"><img src="../imagenes/series.webp" alt="La serie de lluvia" width="1920" height="1168" loading="lazy"></a><figcaption>La serie de lluvia</figcaption></figure>
+<p>Arriba, las cifras: días, parte sin dato, media de cada año, desviación, mínimo y máximo. Abajo, las figuras: la serie, el régimen de cada mes, el total de cada año, la tendencia y los índices de sequía. En un caudal sale además la curva de duración.</p>
+<p><strong>Si la franja amarilla dice que su lluvia parece el promedio de un área</strong>, tómelo en serio. Una lluvia de PISCO o de otra malla sirve para balances y caudales. Para crecidas de diseño da valores muy bajos: use los máximos de una estación.</p>
+<h3 id="la-evapotranspiracion-es-opcional">La evapotranspiración es opcional</h3>
+<p>Si no la trae, se calcula con la temperatura (Oudin). Si la trae y termina antes que la lluvia, los días que faltan se completan con la temperatura, corregida para seguir su serie.</p>
+<h3 id="corregir-un-dato">Corregir un dato</h3>
+<figure><a href="../imagenes/corregir.webp" title="Ver más grande"><img src="../imagenes/corregir.webp" alt="Corregir un dato" width="594" height="401" loading="lazy"></a><figcaption>Corregir un dato</figcaption></figure>
+<p>El valor de antes, el motivo, quién lo hizo y la fecha quedan en la serie, en el informe y en el paquete del estudio. Si deja vacío <strong>Debe decir</strong>, ese día queda sin dato. Después, vuelva a calcular lo que usaba esa serie.</p>
+<h3 id="mis-fuentes">Mis fuentes</h3>
+<p>Las páginas de datos cambian de dirección o dejan de funcionar. Por eso el programa no trae una lista fija: <strong>usted guarda las suyas, con su enlace</strong>.</p>
+<figure><a href="../imagenes/fuente-nueva.webp" title="Ver más grande"><img src="../imagenes/fuente-nueva.webp" alt="Agregar una fuente con su enlace" width="919" height="528" loading="lazy"></a><figcaption>Agregar una fuente con su enlace</figcaption></figure>
+<ol>
+<li>En <strong>Series, Mis fuentes</strong>, elija <strong>Agregar una fuente…</strong>.</li>
+<li>Escriba el nombre, pegue el enlace y, si quiere, para qué sirve.</li>
+<li>Desde entonces sale en el menú. Un clic la abre en su navegador.</li>
+</ol>
+<figure><a href="../imagenes/fuentes-menu.webp" title="Ver más grande"><img src="../imagenes/fuentes-menu.webp" alt="El menú con las fuentes guardadas" width="775" height="315" loading="lazy"></a><figcaption>El menú con las fuentes guardadas</figcaption></figure>
+<p>Quedan en su computadora y sirven para todos sus proyectos. <strong>Cambiar o quitar…</strong> abre la lista completa.</p>
+<figure><a href="../imagenes/mis-fuentes.webp" title="Ver más grande"><img src="../imagenes/mis-fuentes.webp" alt="La lista de fuentes" width="919" height="528" loading="lazy"></a><figcaption>La lista de fuentes</figcaption></figure>
+<p>El programa no descarga nada solo: baje el archivo y arrástrelo a la ventana.</p>
+<h3 id="estaciones">Estaciones</h3>
+<figure><a href="../imagenes/estaciones-tabla.webp" title="Ver más grande"><img src="../imagenes/estaciones-tabla.webp" alt="La tabla de estaciones" width="1791" height="1285" loading="lazy"></a><figcaption>La tabla de estaciones</figcaption></figure>
+<p>Pegue desde Excel, importe un CSV o escriba una fila por estación. <strong>En la cuenca</strong> dice cuáles caen dentro. <strong>Terreno</strong> es la altitud que da el terreno: si se aparta mucho de la suya, la coordenada puede estar mal.</p>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Para interpolar</th>
+<th>Cuándo conviene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Distancia inversa</strong></td>
+<td>Pocas estaciones, sin más información</td>
+</tr>
+<tr>
+<td><strong>Kriging ordinario</strong></td>
+<td>Diez estaciones o más, bien repartidas</td>
+</tr>
+<tr>
+<td><strong>Spline de lámina delgada</strong></td>
+<td>Variables suaves, como la temperatura</td>
+</tr>
+<tr>
+<td><strong>Gradiente con la altitud y residuos</strong></td>
+<td>Montaña: la lluvia o la temperatura cambian con la altura</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="../imagenes/estaciones.webp" title="Ver más grande"><img src="../imagenes/estaciones.webp" alt="Lluvia interpolada con la altitud" width="1920" height="1168" loading="lazy"></a><figcaption>Lluvia interpolada con la altitud</figcaption></figure>
+<p>Salen la media de la cuenca, el cambio cada 100 m, el R² y el error al quitar una estación cada vez. Ese último número es el que dice cuánto confiar.</p>
+<h3 id="series-de-un-netcdf">Series de un NetCDF</h3>
+<p><strong>Serie de un NetCDF…</strong> saca la media de la cuenca en cada fecha, de un archivo como los de PISCO. Si es diaria, entra como serie del proyecto.</p>
+<h2 id="crecidas">Crecidas</h2>
+<figure><a href="../imagenes/cinta-crecidas.webp" title="Ver más grande"><img src="../imagenes/cinta-crecidas.webp" alt="Los botones de la hoja Crecidas" width="2186" height="278" loading="lazy"></a><figcaption>Los botones de la hoja Crecidas</figcaption></figure>
+<p><strong>Crecidas de diseño</strong> hace el estudio completo: máximos anuales, distribución, lluvia de cada periodo de retorno, curvas IDF, tormenta, lluvia que escurre e hidrograma. Los botones de <strong>Por partes</strong> hacen un solo paso, con más opciones.</p>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Botón</th>
+<th>Métodos que reúne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tiempo de concentración</strong></td>
+<td>Diez fórmulas con sus límites, y por recorridos</td>
+</tr>
+<tr>
+<td><strong>Lluvia que escurre</strong></td>
+<td>Número de curva, Horton, Green y Ampt, Philip, Holtan, índices Φ y W</td>
+</tr>
+<tr>
+<td><strong>Hidrogramas</strong></td>
+<td>Unitarios de SCS, Snyder, Clark y Nash, ModClark, convolución, curva S</td>
+</tr>
+<tr>
+<td><strong>Caudal máximo</strong></td>
+<td>Racional, Témez, Mac Math, Creager y Fuller</td>
+</tr>
+<tr>
+<td><strong>Tránsito</strong></td>
+<td>Manning, Muskingum, Muskingum-Cunge, onda cinemática, embalse y vertedero</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="los-datos">Los datos</h3>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Qué es</th>
+<th>Qué poner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Serie</strong></td>
+<td>Los máximos anuales de lluvia, o una lluvia diaria de la que el programa los saca</td>
+<td>Los de una estación, no el promedio de un área</td>
+</tr>
+<tr>
+<td><strong>Distribución</strong></td>
+<td>La curva que se ajusta a los máximos</td>
+<td>«La que mejor se ajuste» compara doce y elige. Si su norma pide una, escójala</td>
+</tr>
+<tr>
+<td><strong>Cómo se leyó</strong></td>
+<td>Si el pluviómetro se lee una vez al día o registra de corrido</td>
+<td>Casi todas las estaciones convencionales son <strong>A hora fija</strong></td>
+</tr>
+<tr>
+<td><strong>Área, tiempo de concentración</strong></td>
+<td>De la cuenca delimitada</td>
+<td>Vienen puestos. Cámbielos si tiene mejores</td>
+</tr>
+<tr>
+<td><strong>Número de curva</strong></td>
+<td>Cuánto escurre el suelo. 30 casi nada, 100 todo</td>
+<td>Vacío si tiene caudales medidos. Si no, pulse <strong>Estimarlo por uso del suelo…</strong></td>
+</tr>
+<tr>
+<td><strong>Forma</strong></td>
+<td>Cómo se reparte la lluvia en la tormenta</td>
+<td><strong>Bloques alternos</strong> usa su propia IDF. Los tipos SCS son para otras zonas del mundo: el IA y el II son los más usados en proyectos</td>
+</tr>
+<tr>
+<td><strong>Duración</strong></td>
+<td>Horas de la tormenta</td>
+<td>24 es lo habitual. No menos que el tiempo de concentración</td>
+</tr>
+<tr>
+<td><strong>Intervalo</strong></td>
+<td>Cada cuántos minutos se reparte</td>
+<td>Vacío: el programa lo elige</td>
+</tr>
+<tr>
+<td><strong>Caudales medidos</strong></td>
+<td>Serie diaria o máximos de cada año</td>
+<td>Si no tiene, «No tengo»</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="../imagenes/como-se-leyo.webp" title="Ver más grande"><img src="../imagenes/como-se-leyo.webp" alt="Las opciones de Cómo se leyó" width="475" height="465" loading="lazy"></a><figcaption>Las opciones de Cómo se leyó</figcaption></figure>
+<p><strong>Cómo se leyó</strong> cambia mucho el resultado. El día más lluvioso rara vez empieza a las 7 de la mañana, así que una lectura diaria parte la tormenta en dos y da menos. Se corrige con 1.13 (Weiss, 1964). Sin esta respuesta el programa llega hasta la lluvia de diseño y no da un caudal.</p>
+<h3 id="el-numero-de-curva">El número de curva</h3>
+<p>Hay dos caminos:</p>
+<ul>
+<li><strong>Con caudales medidos</strong>, deje el campo vacío. El programa halla el número con que la tormenta da los caudales máximos medidos. Hacen falta ocho años o más. Si son medias de un día, los lleva al pico con Fuller.</li>
+<li><strong>Por uso del suelo</strong>, con la tabla TR-55.</li>
+</ul>
+<figure><a href="../imagenes/numero-curva.webp" title="Ver más grande"><img src="../imagenes/numero-curva.webp" alt="Número de curva por uso del suelo" width="969" height="753" loading="lazy"></a><figcaption>Número de curva por uso del suelo</figcaption></figure>
+<p>Escriba qué parte de la cuenca ocupa cada uso y elija su suelo:</p>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Suelo</th>
+<th>Infiltra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>Arena, grava</td>
+<td>Mucho</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>Franco arenoso</td>
+<td>Bastante</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>Franco arcilloso</td>
+<td>Poco</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>Arcilla, roca o suelo muy delgado</td>
+<td>Casi nada</td>
+</tr>
+</tbody>
+</table></div>
+<p>No hace falta que sume 100: el programa saca la media de lo que escriba y lo avisa. Los valores son para humedad media.</p>
+<h3 id="lo-que-sale">Lo que sale</h3>
+<figure><a href="../imagenes/hidrogramas.webp" title="Ver más grande"><img src="../imagenes/hidrogramas.webp" alt="Resultado de las crecidas" width="1920" height="1168" loading="lazy"></a><figcaption>Resultado de las crecidas</figcaption></figure>
+<ul>
+<li><strong>Las tarjetas</strong> dan el caudal de cada periodo de retorno, de 2 a 500 años.</li>
+<li><strong>Hidrogramas por periodo de retorno</strong>: cómo sube y baja el río en cada crecida.</li>
+<li><strong>Crecida de 500 años</strong>: la lluvia, la parte que escurre y el caudal.</li>
+<li><strong>Caudal máximo por método</strong>: compara el hidrograma con la fórmula racional de Témez y con los caudales medidos. Si se separan mucho, busque por qué antes de elegir.</li>
+<li><strong>La distribución ajustada</strong>, con su banda. La banda ancha de la derecha es la incertidumbre de extrapolar.</li>
+</ul>
+<p>Más abajo están la prueba de tendencia, la comparación de distribuciones, las curvas IDF y las tablas.</p>
+<blockquote>
+<p><strong>Periodo de retorno.</strong> Una crecida de 100 años no llega cada 100 años: tiene 1 % de probabilidad en cualquier año. En 50 años de vida de una obra, la probabilidad de verla es 39 %. <strong>Frecuencia, Riesgo de falla</strong> hace esa cuenta.</p>
+</blockquote>
+<h2 id="caudales">Caudales</h2>
+<figure><a href="../imagenes/cinta-caudales.webp" title="Ver más grande"><img src="../imagenes/cinta-caudales.webp" alt="Los botones de la hoja Caudales" width="2400" height="239" loading="lazy"></a><figcaption>Los botones de la hoja Caudales</figcaption></figure>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Botón</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Caudales diarios</strong></td>
+<td>El estudio: calibra, comprueba y compara modelos, o genera el caudal sin estación</td>
+</tr>
+<tr>
+<td><strong>Simular</strong></td>
+<td>Corre un modelo con parámetros que usted conoce</td>
+</tr>
+<tr>
+<td><strong>Calibrar uno</strong></td>
+<td>Un solo modelo, con todas sus opciones, o varios objetivos a la vez</td>
+</tr>
+<tr>
+<td><strong>Sin aforos y mensuales</strong></td>
+<td>Lutz Scholz, GR2M, Témez, cuencas vecinas, traslado de caudales</td>
+</tr>
+<tr>
+<td><strong>Incertidumbre</strong></td>
+<td>Banda de caudales con GLUE</td>
+</tr>
+<tr>
+<td><strong>Sensibilidad</strong></td>
+<td>Qué parámetro pesa más</td>
+</tr>
+<tr>
+<td><strong>Mi fórmula</strong></td>
+<td>Incertidumbre de una ecuación suya</td>
+</tr>
+<tr>
+<td><strong>Medido contra simulado</strong></td>
+<td>NSE, KGE, sesgo y otros</td>
+</tr>
+<tr>
+<td><strong>Curva de duración, Caudal base</strong></td>
+<td>Con cualquier serie de caudal</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="los-modelos">Los modelos</h3>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th style="text-align: right;">Parámetros</th>
+<th>Para qué es bueno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GR4J</strong></td>
+<td style="text-align: right;">4</td>
+<td>Punto de partida. Pocos datos</td>
+</tr>
+<tr>
+<td><strong>GR5J</strong></td>
+<td style="text-align: right;">5</td>
+<td>Mejora el estiaje de GR4J</td>
+</tr>
+<tr>
+<td><strong>GR6J</strong></td>
+<td style="text-align: right;">6</td>
+<td>El mejor de la familia en caudales bajos</td>
+</tr>
+<tr>
+<td><strong>HBV</strong></td>
+<td style="text-align: right;">9</td>
+<td>Montaña, suelo y nieve</td>
+</tr>
+<tr>
+<td><strong>Sacramento</strong></td>
+<td style="text-align: right;">17</td>
+<td>Muchos años de datos buenos</td>
+</tr>
+<tr>
+<td><strong>TOPMODEL</strong></td>
+<td style="text-align: right;">5</td>
+<td>Laderas húmedas: usa el relieve de la cuenca</td>
+</tr>
+<tr>
+<td><strong>Tanques</strong></td>
+<td style="text-align: right;">12</td>
+<td>Respuestas lentas y rápidas mezcladas</td>
+</tr>
+</tbody>
+</table></div>
+<p>Más parámetros no es mejor. Con pocos años, un modelo con muchos parámetros se aprende los errores del dato. Marque varios y deje que la comprobación decida.</p>
+<h3 id="los-datos-del-ajuste">Los datos del ajuste</h3>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Qué es</th>
+<th>Qué poner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lluvia, evapotranspiración, caudal medido</strong></td>
+<td>Las series del proyecto</td>
+<td>Vienen puestas. Sin evapotranspiración, se calcula</td>
+</tr>
+<tr>
+<td><strong>Área, latitud</strong></td>
+<td>De la cuenca delimitada</td>
+<td>Vienen puestas</td>
+</tr>
+<tr>
+<td><strong>Que se parezca en</strong></td>
+<td>Qué parte del caudal debe imitar mejor</td>
+<td>Ver la tabla de abajo</td>
+</tr>
+<tr>
+<td><strong>Búsqueda</strong></td>
+<td>Cómo se buscan los parámetros</td>
+<td>Evolución diferencial sirve casi siempre</td>
+</tr>
+<tr>
+<td><strong>Simulaciones</strong></td>
+<td>Cuántas combinaciones se prueban</td>
+<td>4000. Súbalo a 10 000 para Sacramento</td>
+</tr>
+<tr>
+<td><strong>Calibrar desde, hasta</strong></td>
+<td>El periodo para ajustar</td>
+<td>Los años mejor medidos. Lo que queda fuera comprueba</td>
+</tr>
+<tr>
+<td><strong>O los primeros, %</strong></td>
+<td>Si no da fechas, qué parte se usa</td>
+<td>70</td>
+</tr>
+<tr>
+<td><strong>Calentamiento</strong></td>
+<td>Días del inicio que no cuentan, mientras los almacenes se llenan</td>
+<td>365</td>
+</tr>
+<tr>
+<td><strong>Nieve</strong></td>
+<td>Contar la nieve y el deshielo</td>
+<td>«No» si no nieva. Si nieva, CemaNeige</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="../imagenes/objetivo.webp" title="Ver más grande"><img src="../imagenes/objetivo.webp" alt="Las opciones de Que se parezca en" width="475" height="842" loading="lazy"></a><figcaption>Las opciones de Que se parezca en</figcaption></figure>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Que se parezca en</th>
+<th>Da más peso a</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Todo el caudal (KGE)</strong></td>
+<td>El volumen, la variación y la forma. Mandan las crecidas</td>
+</tr>
+<tr>
+<td><strong>Las crecidas (NSE)</strong></td>
+<td>Los días de caudal alto</td>
+</tr>
+<tr>
+<td><strong>El estiaje (NSE de logaritmos)</strong></td>
+<td>Los días de caudal bajo</td>
+</tr>
+<tr>
+<td><strong>Un punto medio (KGE de raíces)</strong></td>
+<td>Crecidas y estiaje por igual. Buena elección para empezar</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="lo-que-sale_1">Lo que sale</h3>
+<figure><a href="../imagenes/duracion.webp" title="Ver más grande"><img src="../imagenes/duracion.webp" alt="Resultado de la calibración" width="1920" height="1168" loading="lazy"></a><figcaption>Resultado de la calibración</figcaption></figure>
+<ul>
+<li><strong>El KGE de cada modelo en la comprobación.</strong> Es el que importa: mide años que el modelo no vio. Cerca de 1 es muy bueno. Por debajo de 0.5 el programa lo marca <strong>No adoptar</strong>.</li>
+<li><strong>Caudal observado y simulado.</strong> Las líneas de puntos separan la calibración de la comprobación.</li>
+<li><strong>Modelo contra lo observado.</strong> Cada punto es un día. Sobre la diagonal, acierto.</li>
+<li><strong>Curvas de duración.</strong> Muestran si falla en caudales altos o bajos.</li>
+<li><strong>Usar este caudal en el proyecto</strong> lo pasa a las series, marcado como simulado, para la curva de duración, el caudal ecológico o un reservorio.</li>
+</ul>
+<h3 id="sin-estacion-de-aforo">Sin estación de aforo</h3>
+<p>Deje <strong>Caudal medido</strong> en «No hay: generarlo». El programa genera el caudal desde la lluvia y la evapotranspiración. Es un caudal <strong>simulado</strong>: da una serie completa y un orden de magnitud, no reemplaza a una estación.</p>
+<figure><a href="../imagenes/generado.webp" title="Ver más grande"><img src="../imagenes/generado.webp" alt="Caudal generado" width="1920" height="1168" loading="lazy"></a><figcaption>Caudal generado</figcaption></figure>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Conozco</th>
+<th>Qué hace el programa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nada</strong></td>
+<td>Prueba GR4J con los parámetros habituales de cientos de cuencas. En cuencas secas el volumen puede equivocarse varias veces</td>
+</tr>
+<tr>
+<td><strong>La media del año</strong></td>
+<td>Se queda con los juegos de parámetros que dan ese volumen</td>
+</tr>
+<tr>
+<td><strong>La media de cada mes</strong></td>
+<td>Además, respeta el reparto en el año</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ese dato puede venir de la ANA, de un estudio anterior, de aforos o de una estación del mismo río. Es lo que más mejora el resultado.</p>
+<p>Otros datos: <strong>Puede apartarse hasta</strong> es cuánto puede diferir el volumen del que usted dio. <strong>Agua de otra cuenca</strong> es cuánta agua subterránea puede entrar. <strong>Juegos de parámetros</strong> es cuántas combinaciones se prueban.</p>
+<p>En el resultado, mire:</p>
+<ul>
+<li><strong>La banda.</strong> Ocho de cada diez juegos de parámetros caen dentro. Si es muy ancha, hace falta un caudal de apoyo.</li>
+<li><strong>Lluvia multiplicada por.</strong> Aparece cuando la lluvia no alcanza para el caudal que usted dio. Un 2 o 3 suele decir que la lluvia está subestimada en la parte alta.</li>
+<li><strong>Los picos.</strong> No están comprobados. Para diseñar use <strong>Crecidas</strong>.</li>
+</ul>
+<p>En el río Lurín se probó contra lo medido en Antapucro: el volumen sale bien si se conoce la media del año, pero el día a día no. Está en <a href="calibracion-lurin.html">Calibración con aforos</a>.</p>
+<h2 id="balance">Balance</h2>
+<figure><a href="../imagenes/cinta-balance.webp" title="Ver más grande"><img src="../imagenes/cinta-balance.webp" alt="Los botones de la hoja Balance" width="2400" height="252" loading="lazy"></a><figcaption>Los botones de la hoja Balance</figcaption></figure>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Botón</th>
+<th>Métodos que reúne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Evapotranspiración</strong></td>
+<td>Penman-Monteith FAO-56, cinco métodos mensuales, Oudin, Blaney-Criddle, cultivos, espejo de agua</td>
+</tr>
+<tr>
+<td><strong>Balance hídrico</strong></td>
+<td>De la cuenca y del suelo (Thornthwaite y Mather)</td>
+</tr>
+<tr>
+<td><strong>Sequías</strong></td>
+<td>SPI, SPEI, RDI, SDI, SSI, Palmer, relación con el río y con El Niño</td>
+</tr>
+<tr>
+<td><strong>Nieve y altura</strong></td>
+<td>Nieve, glaciares, bofedales, qochas y zanjas</td>
+</tr>
+<tr>
+<td><strong>Oferta y demanda</strong></td>
+<td>Cuánta agua hay, cuánta se pide, caudal ecológico y riego</td>
+</tr>
+<tr>
+<td><strong>Reservorios</strong></td>
+<td>Operación, volumen necesario, curva de embalse y colmatación</td>
+</tr>
+<tr>
+<td><strong>Embalse en el terreno</strong></td>
+<td>Una presa en la salida de la cuenca</td>
+</tr>
+<tr>
+<td><strong>Sedimentos</strong></td>
+<td>RUSLE, MUSLE, gasto sólido, arrastre y colmatación</td>
+</tr>
+<tr>
+<td><strong>Agua subterránea</strong></td>
+<td>Darcy, Thiem, Theis, prueba de bombeo, recuperación y recarga</td>
+</tr>
+</tbody>
+</table></div>
+<p>Elija un método del menú o de la lista del centro. Cada uno se usa como se explica en <a href="#metodos">Métodos</a>.</p>
+<h3 id="embalse-en-el-terreno">Embalse en el terreno</h3>
+<figure><a href="../imagenes/embalse.webp" title="Ver más grande"><img src="../imagenes/embalse.webp" alt="Una presa de 60 m en la salida" width="1920" height="1168" loading="lazy"></a><figcaption>Una presa de 60 m en la salida</figcaption></figure>
+<p>Escriba la altura de la presa y pulse <strong>Calcular otra vez</strong>. Salen el espejo de agua, el volumen y la tabla por cota. Esa tabla se lleva al cálculo del vertedero.</p>
+<p>El volumen sale del terreno tal como está, sin excavar. Con alturas enteras o de radar, use presas de más de unos 10 metros.</p>
+<h2 id="metodos">Métodos</h2>
+<figure><a href="../imagenes/cinta-metodos.webp" title="Ver más grande"><img src="../imagenes/cinta-metodos.webp" alt="Los botones de la hoja Métodos" width="1672" height="278" loading="lazy"></a><figcaption>Los botones de la hoja Métodos</figcaption></figure>
+<figure><a href="../imagenes/metodos.webp" title="Ver más grande"><img src="../imagenes/metodos.webp" alt="La lista de los 157 métodos" width="1920" height="1168" loading="lazy"></a><figcaption>La lista de los 157 métodos</figcaption></figure>
+<p>Están los 157, con un buscador arriba. Las otras hojas de la cinta reúnen los que les tocan.</p>
+<h3 id="usar-un-metodo">Usar un método</h3>
+<figure><a href="../imagenes/metodo.webp" title="Ver más grande"><img src="../imagenes/metodo.webp" alt="El descenso de Theis" width="1920" height="1168" loading="lazy"></a><figcaption>El descenso de Theis</figcaption></figure>
+<ol>
+<li>Los datos que ya conoce el proyecto vienen puestos: la cuenca, las series y los parámetros ya calibrados.</li>
+<li><strong>Datos de ejemplo</strong> llena todo con un caso que funciona. El botón <strong>Ejemplo</strong> de cada lista o tabla enseña cómo debe venir.</li>
+<li><strong>Calcular</strong>, o F5.</li>
+<li><strong>Guardar copia</strong> lo deja en <strong>Resultados</strong> con su número, para compararlo con otro.</li>
+</ol>
+<p>Los datos que mandan en el resultado piden su <strong>origen</strong>, con una letra junto al campo:</p>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Letra</th>
+<th>Origen</th>
+<th>Qué pasa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>M</strong></td>
+<td>Medido en campo o laboratorio</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>Calculado en otro paso</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>De una tabla o una norma</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>S</strong></td>
+<td>Supuesto</td>
+<td>Deja un aviso en el resultado y en el informe</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="estados-del-resultado">Estados del resultado</h3>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Calculado</strong></td>
+<td>Puede usarlo</td>
+</tr>
+<tr>
+<td><strong>Con avisos</strong></td>
+<td>Lea los avisos antes de usarlo</td>
+</tr>
+<tr>
+<td><strong>No adoptar</strong></td>
+<td>Incumple una condición del método. Cambie los datos o el método</td>
+</tr>
+<tr>
+<td><strong>Desactualizado</strong></td>
+<td>Cambió un dato del proyecto que usaba. Calcule otra vez</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="paso-a-paso">Paso a paso</h3>
+<figure><a href="../imagenes/paso-a-paso.webp" title="Ver más grande"><img src="../imagenes/paso-a-paso.webp" alt="Las ecuaciones con sus números" width="1920" height="1168" loading="lazy"></a><figcaption>Las ecuaciones con sus números</figcaption></figure>
+<p>Muestra cada ecuación, la misma ecuación con sus números y el resultado. Arriba se elige qué cálculo ver. Va también en el informe, así quien revise puede seguirlo.</p>
+<h3 id="cuanto-puede-variar">¿Cuánto puede variar?</h3>
+<p>Repite el cálculo muchas veces moviendo los datos que usted no conoce bien. Da el intervalo del resultado y qué dato pesa más: ese es el que conviene medir mejor.</p>
+<h3 id="sus-propias-ecuaciones">Sus propias ecuaciones</h3>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ajustar mi ecuación</strong></td>
+<td>Halla los coeficientes de una ecuación que usted escribe, con su intervalo</td>
+</tr>
+<tr>
+<td><strong>Incertidumbre de mi fórmula</strong></td>
+<td>Cuánto varía una fórmula suya y qué dato pesa más</td>
+</tr>
+<tr>
+<td><strong>Escribir mi modelo</strong></td>
+<td>Un modelo de cuenca con sus ecuaciones, simulado día a día y calibrado</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="../imagenes/modelo.webp" title="Ver más grande"><img src="../imagenes/modelo.webp" alt="Un modelo propio" width="1920" height="1168" loading="lazy"></a><figcaption>Un modelo propio</figcaption></figure>
+<p>Se escriben como en Python: <code>+ - * / ^</code>, <code>raiz</code>, <code>exp</code>, <code>ln</code>, <code>log10</code>, <code>min</code>, <code>max</code> y <code>si(condición, a, b)</code>. En <strong>Escribir mi modelo</strong>, el programa comprueba que no se pierda agua.</p>
+<h2 id="laminas">Láminas</h2>
+<figure><a href="../imagenes/cinta-laminas.webp" title="Ver más grande"><img src="../imagenes/cinta-laminas.webp" alt="Los botones de la hoja Láminas" width="1560" height="278" loading="lazy"></a><figcaption>Los botones de la hoja Láminas</figcaption></figure>
+<figure><a href="../imagenes/laminas.webp" title="Ver más grande"><img src="../imagenes/laminas.webp" alt="Armar una lámina" width="1920" height="1168" loading="lazy"></a><figcaption>Armar una lámina</figcaption></figure>
+<ol>
+<li>A la derecha, marque los mapas que quiere. Haga clic en un nombre para verlo.</li>
+<li>Elija el papel: A4, A3, A2 o A1, y si lleva rejilla de coordenadas y curvas de nivel.</li>
+<li>Llene el <strong>cajetín</strong>.</li>
+<li>Guarde en <strong>Un solo PDF</strong> o en <strong>Imágenes PNG</strong> a 300 puntos por pulgada.</li>
+</ol>
+<p>Cada lámina lleva el mapa, tres mapas de ubicación (Perú, departamento, provincia y distritos), la leyenda, las medidas de la cuenca, la escala, el norte y el cajetín.</p>
+<figure><a href="../imagenes/cajetin.webp" title="Ver más grande"><img src="../imagenes/cajetin.webp" alt="Llenar el cajetín" width="1920" height="1168" loading="lazy"></a><figcaption>Llenar el cajetín</figcaption></figure>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Qué poner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Empresa, logo</strong></td>
+<td>Los suyos. El logo puede ser PNG, JPG o SVG</td>
+</tr>
+<tr>
+<td><strong>Proyecto, cliente</strong></td>
+<td>El nombre completo, como debe salir</td>
+</tr>
+<tr>
+<td><strong>Responsable, CIP</strong></td>
+<td>Quien firma y su colegiatura</td>
+</tr>
+<tr>
+<td><strong>Elaboró, revisó</strong></td>
+<td>Las iniciales o el nombre</td>
+</tr>
+<tr>
+<td><strong>Fuentes</strong></td>
+<td>De dónde salen el terreno y los límites</td>
+</tr>
+<tr>
+<td><strong>Código</strong></td>
+<td>Va delante del número de lámina</td>
+</tr>
+</tbody>
+</table></div>
+<p>El cajetín se escribe una vez: queda en el proyecto, sirve para el siguiente y va en la portada del informe.</p>
+<p>La escala se elige sola entre las normales y es la verdadera si imprime en el papel indicado, <strong>sin ajustar a la página</strong>.</p>
+<p><strong>Una hoja por subcuenca</strong> escribe un PDF con la cuenca dividida y una lámina de cada parte, con sus medidas. Las que reciben agua de otra se rotulan como intercuencas.</p>
+<h2 id="informe">Informe</h2>
+<figure><a href="../imagenes/cinta-informe.webp" title="Ver más grande"><img src="../imagenes/cinta-informe.webp" alt="Los botones de la hoja Informe" width="1560" height="278" loading="lazy"></a><figcaption>Los botones de la hoja Informe</figcaption></figure>
+<figure><a href="../imagenes/informe.webp" title="Ver más grande"><img src="../imagenes/informe.webp" alt="El informe antes de guardarlo" width="1920" height="1168" loading="lazy"></a><figcaption>El informe antes de guardarlo</figcaption></figure>
+<p>Lo que se ve es lo que se guarda: portada, cuenca, estudios, métodos con su paso a paso, datos con su origen y las referencias que de verdad se usaron.</p>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Botón</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PDF</strong></td>
+<td>Para entregar</td>
+</tr>
+<tr>
+<td><strong>Word</strong></td>
+<td>Para seguir editándolo</td>
+</tr>
+<tr>
+<td><strong>Página web</strong></td>
+<td>Un HTML para abrir en el navegador</td>
+</tr>
+<tr>
+<td><strong>Resultados que incluye</strong></td>
+<td>Qué métodos guardados van</td>
+</tr>
+<tr>
+<td><strong>Resultados guardados</strong></td>
+<td>La lista de todo lo calculado. Marque dos o más y pulse <strong>Comparar</strong></td>
+</tr>
+<tr>
+<td><strong>Todo a Excel</strong></td>
+<td>Un libro con una hoja por tabla</td>
+</tr>
+<tr>
+<td><strong>Paquete del estudio</strong></td>
+<td>Un zip con todo lo necesario para revisar o repetir el trabajo</td>
+</tr>
+</tbody>
+</table></div>
+<p>El <strong>paquete</strong> trae el proyecto, el informe, las tablas, cada serie con sus correcciones, las figuras, las referencias y un programa de Python, <code>repetir.py</code>, que vuelve a hacer los cálculos y dice si salen iguales. El terreno no va dentro: <code>LEAME.txt</code> dice cuál se usó.</p>
+<h2 id="ver">Ver</h2>
+<figure><a href="../imagenes/cinta-ver.webp" title="Ver más grande"><img src="../imagenes/cinta-ver.webp" alt="Los botones de la hoja Ver" width="1560" height="278" loading="lazy"></a><figcaption>Los botones de la hoja Ver</figcaption></figure>
+<ul>
+<li><strong>Claro u oscuro</strong> cambia el tema. También está arriba a la derecha.</li>
+<li><strong>Paneles</strong> esconde o muestra cada lado.</li>
+<li><strong>Distribución</strong> guarda qué paneles se ven y su ancho, para volver a ellos.</li>
+</ul>
+<h3 id="la-consola">La consola</h3>
+<p>Sirve para calcular escribiendo. Se abre con Ctrl+J. <code>ayuda</code> enseña las órdenes.</p>
+<figure><a href="../imagenes/consola.webp" title="Ver más grande"><img src="../imagenes/consola.webp" alt="La consola" width="1920" height="1168" loading="lazy"></a><figcaption>La consola</figcaption></figure>
+<pre><code>calcula sub.theis
+calcula est.riesgo {&quot;buscar&quot;: &quot;riesgo&quot;, &quot;vida&quot;: 50, &quot;T&quot;: 100}
+</code></pre>
+<p>La pestaña <strong>Registro</strong> guarda lo que pasó. Cópielo si va a informar un problema.</p>
+<h2 id="atajos">Atajos</h2>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Teclas</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl+K</td>
+<td>Buscar método u orden</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Calcular</td>
+</tr>
+<tr>
+<td>Ctrl+.</td>
+<td>Detener los cálculos</td>
+</tr>
+<tr>
+<td>Ctrl+1 a Ctrl+9</td>
+<td>Ir a cada hoja</td>
+</tr>
+<tr>
+<td>Ctrl+T</td>
+<td>Abrir terreno</td>
+</tr>
+<tr>
+<td>Ctrl+D</td>
+<td>Marcar la salida</td>
+</tr>
+<tr>
+<td>Ctrl+I</td>
+<td>Importar series</td>
+</tr>
+<tr>
+<td>Ctrl+N, Ctrl+O</td>
+<td>Proyecto nuevo, abrir</td>
+</tr>
+<tr>
+<td>Ctrl+S, Ctrl+Mayús+S</td>
+<td>Guardar, guardar como</td>
+</tr>
+<tr>
+<td>Ctrl+Z, Ctrl+Y</td>
+<td>Deshacer, rehacer</td>
+</tr>
+<tr>
+<td>Ctrl+Mayús+C</td>
+<td>Copiar los valores del resultado</td>
+</tr>
+<tr>
+<td>Ctrl+M, Ctrl+P</td>
+<td>Láminas, informe</td>
+</tr>
+<tr>
+<td>Ctrl+B, Ctrl+L, Ctrl+J</td>
+<td>Panel izquierdo; registro; consola</td>
+</tr>
+<tr>
+<td>Ctrl+F1</td>
+<td>Esconder los botones de la cinta</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>Este manual</td>
+</tr>
+<tr>
+<td>Supr</td>
+<td>Borrar la cuenca elegida en el mapa</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="lo-que-esta-version-no-hace">Lo que esta versión no hace</h2>
+<ul>
+<li>No corre SWAT+ ni MODFLOW 6.</li>
+<li>No calcula SEBAL ni METRIC. Use mapas ya hechos de SSEBop, MOD16 o GLEAM con <strong>Un mapa suyo</strong>.</li>
+<li>No abre proyectos de otros programas.</li>
+<li>No reemplaza el criterio de un profesional. Los resultados se entregan sin garantía.</li>
+</ul>
+<p>Lo que todavía no se ha comprobado está en <a href="validacion.html">Validación</a>: léalo antes de firmar un estudio.</p>
+<h2 id="si-algo-falla">Si algo falla</h2>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Qué pasa</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows dice que protegió su PC</td>
+<td>El instalador no está firmado. Vea <a href="instalacion.html">Instalación</a></td>
+</tr>
+<tr>
+<td>«El terreno no dice en qué sistema de coordenadas está»</td>
+<td>Asigne el sistema en QGIS y vuelva a exportarlo</td>
+</tr>
+<tr>
+<td>La cuenca sale muy pequeña</td>
+<td>El clic cayó fuera del río. Bórrela con Supr y mire el área junto al cursor antes de hacer clic</td>
+</tr>
+<tr>
+<td>«Falta el terreno» al abrir un proyecto</td>
+<td>Se movió el archivo. Ábralo desde su lugar nuevo</td>
+</tr>
+<tr>
+<td>Un campo sale en rojo</td>
+<td>El mensaje de abajo dice qué falta</td>
+</tr>
+<tr>
+<td>Las crecidas no dan caudal, solo lluvia</td>
+<td>Falta <strong>Cómo se leyó</strong> o el número de curva</td>
+</tr>
+<tr>
+<td>El caudal generado sale casi en cero</td>
+<td>La cuenca es seca o la lluvia está subestimada. Dé un caudal conocido</td>
+</tr>
+<tr>
+<td>Todos los modelos salen «No adoptar»</td>
+<td>Revise el caudal: años malos, unidad, área. Calibre con los mejores años</td>
+</tr>
+<tr>
+<td>Una serie entró como lo que no es</td>
+<td>Pulse el lápiz junto a ella y elija qué es</td>
+</tr>
+<tr>
+<td>No se ve el mapa base</td>
+<td>Revise la conexión. El resto del programa no la necesita</td>
+</tr>
+<tr>
+<td>«El programa encontró un fallo que no esperaba»</td>
+<td>Guarde el proyecto con otro nombre, vuelva a abrir el programa y copie el detalle para informarlo</td>
+</tr>
+</tbody>
+</table></div>
+<div class="sigue"><a href="tutorial-antapucro.html">Antes: Tutorial: río Lurín</a><a href="instalacion.html">Sigue: Instalación</a></div>
+</main>
+</div>
+<script>
+const enlaces = new Map([...document.querySelectorAll("nav.lado li a")].map(a => [a.hash.slice(1), a]));
+const mira = new IntersectionObserver(v => v.forEach(e => { if (e.isIntersecting) { enlaces.forEach(a => a.classList.remove("aqui")); enlaces.get(e.target.id)?.classList.add("aqui"); } }), {rootMargin: "-70px 0px -75% 0px"});
+enlaces.forEach((a, k) => { const h = document.getElementById(k); if (h) mira.observe(h); });
+</script>
+</body>
+</html>

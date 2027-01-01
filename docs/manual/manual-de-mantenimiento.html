@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mantenimiento · YakuSheds</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="../estilo/manual.css">
+</head>
+<body>
+<a class="salta" href="#texto">Ir al texto</a>
+<div class="barra"><a class="marca" href="../index.html"><img src="logo.svg" alt="" width="30" height="30">YakuSheds</a><div class="der"><a href="../index.html#descargar">Descargar</a><a href="https://github.com/blocks37/yakusheds">Código</a></div></div>
+<div class="c">
+<nav class="lado" aria-label="Manuales"><b>Aprender</b><a href="tutorial-antapucro.html">Tutorial: río Lurín</a><a href="manual-de-usuario.html">Manual de la interfaz</a><a href="instalacion.html">Instalación</a><b>Fundamento</b><a href="guia-cientifica.html">Guía científica</a><a href="calibracion-lurin.html">Calibración con aforos</a><a href="validacion.html">Validación</a><b>Para programar</b><a href="python.html">Python</a><a href="manual-de-mantenimiento.html" aria-current=page>Mantenimiento</a><ul><li><a href="#la-idea-en-una-pagina">La idea en una página</a></li><li><a href="#donde-esta-cada-cosa">Dónde está cada cosa</a></li><li><a href="#c-para-quien-viene-de-python">C++ para quien viene de Python</a></li><li><a href="#agregar-un-metodo-paso-a-paso">Agregar un método, paso a paso</a></li><li><a href="#los-siete-requisitos-de-un-metodo">Los siete requisitos de un método</a></li><li><a href="#cambiar-un-metodo-que-ya-existe">Cambiar un método que ya existe</a></li><li><a href="#pruebas">Pruebas</a></li><li><a href="#cambiar-la-ventana">Cambiar la ventana</a></li><li><a href="#el-archivo-de-proyecto">El archivo de proyecto</a></li><li><a href="#publicar-una-version">Publicar una versión</a></li><li><a href="#la-pagina-web">La página web</a></li><li><a href="#trabajar-con-git">Trabajar con Git</a></li><li><a href="#rutina">Rutina</a></li><li><a href="#licencias">Licencias</a></li><li><a href="#problemas-conocidos">Problemas conocidos</a></li></ul><a href="compilacion.html">Compilación</a></nav>
+<main id="texto">
+<h1 id="manual-de-mantenimiento">Manual de mantenimiento</h1>
+<p>Para quien va a cambiar YakuSheds. Supone que programa en Python y que está empezando con C++.</p>
+<h2 id="la-idea-en-una-pagina">La idea en una página</h2>
+<p>Todo cálculo es una función en C++ que recibe datos ya revisados y devuelve un resultado. Junto a la función va su <strong>ficha</strong>: qué datos pide, en qué unidades, en qué intervalo, de qué publicación sale y cuáles son sus límites.</p>
+<p>De la ficha salen solos:</p>
+<ul>
+<li>la revisión de los datos,</li>
+<li>el formulario de la ventana,</li>
+<li>la ayuda de Python,</li>
+<li>la guía científica,</li>
+<li>la parte del informe que dice datos y fuentes.</li>
+</ul>
+<p>Por eso <strong>agregar un método no obliga a tocar la ventana</strong>.</p>
+<h2 id="donde-esta-cada-cosa">Dónde está cada cosa</h2>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Carpeta</th>
+<th>Qué contiene</th>
+<th>¿Usa Qt?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/core</code></td>
+<td>Tipos, registro de métodos, validación, rutinas numéricas. <code>expresion</code>: lee las fórmulas que escribe el usuario</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>src/statistics</code>, <code>meteorology</code>, <code>hydrology</code>, <code>groundwater</code>, <code>modeling</code></td>
+<td>Los métodos, varios archivos por carpeta: <code>hydrology/campo</code> son los aforos y cauces, <code>meteorology/lluvias</code> y <code>escenarios</code> las tormentas y el clima futuro, <code>statistics/datos</code> la estadística de la 0.5 y <code>modeling/propios</code> las ecuaciones del usuario</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>src/geospatial</code></td>
+<td><code>terreno</code>: abrir, D8, cuenca, capas. <code>productos</code>: morfología, mapas temáticos, estaciones. <code>limites</code>: INEI y NetCDF. <code>libro</code>: lee Excel</td>
+<td>No, usa GDAL</td>
+</tr>
+<tr>
+<td><code>src/data</code></td>
+<td>CSV, calendario y <code>reconoce</code>: qué es cada columna de un archivo</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>src/projects</code></td>
+<td><code>proyecto</code>: archivo <code>.yks</code> y datos que pasan de un método a otro. <code>estudio</code>: las crecidas y los caudales que se calculan de una vez, con aforos o sin ellos. <code>series</code>: pone las series del proyecto como las pide cada método</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>src/api</code></td>
+<td>Biblioteca C que usa Python</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>src/cli</code></td>
+<td>Línea de órdenes y servicio para asistentes (<code>mcp</code>)</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>src/visualization</code></td>
+<td>Mapa, láminas, 3D, gráficos, ecuaciones, colores, iconos</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><code>src/reports</code></td>
+<td><code>informe</code>: PDF, HTML y ODT. <code>oficina</code>: Word y Excel. <code>zip</code>: el archivo comprimido que usan los dos y el paquete</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><code>src/ui</code></td>
+<td>Ventana y formularios</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><code>python</code></td>
+<td>Módulo de Python</td>
+<td></td>
+</tr>
+<tr>
+<td><code>pruebas</code></td>
+<td>Pruebas y casos, con sus dos terrenos en <code>pruebas/datos</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>datos</code></td>
+<td>Ejemplo del río Lurín y límites del INEI. <code>LEAME.txt</code> dice de dónde sale cada uno</td>
+<td></td>
+</tr>
+<tr>
+<td><code>docs</code></td>
+<td>Página web y manuales</td>
+<td></td>
+</tr>
+<tr>
+<td><code>instalador</code></td>
+<td>Instalador y compilación para Windows</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Regla que no se rompe:</strong> en <code>ui</code>, <code>visualization</code> y <code>reports</code> no hay ecuaciones hidrológicas. Si necesita una cuenta nueva, es un método.</p>
+<h2 id="c-para-quien-viene-de-python">C++ para quien viene de Python</h2>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Python</th>
+<th>Aquí</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x = 3.5</code></td>
+<td><code>double x = 3.5;</code></td>
+</tr>
+<tr>
+<td><code>lista = [1.0, 2.0]</code></td>
+<td><code>Vec lista{1.0, 2.0};</code></td>
+</tr>
+<tr>
+<td><code>lista.append(v)</code></td>
+<td><code>lista.push_back(v);</code></td>
+</tr>
+<tr>
+<td><code>len(lista)</code></td>
+<td><code>lista.size()</code></td>
+</tr>
+<tr>
+<td><code>for v in lista:</code></td>
+<td><code>for (double v : lista)</code></td>
+</tr>
+<tr>
+<td><code>x ** 0.3</code></td>
+<td><code>std::pow(x, 0.3)</code></td>
+</tr>
+<tr>
+<td><code>float("nan")</code>, <code>math.isnan(x)</code></td>
+<td><code>NaN</code>, <code>std::isnan(x)</code></td>
+</tr>
+<tr>
+<td><code>lambda t: a * t</code></td>
+<td><code>[&amp;](double t) { return a * t; }</code></td>
+</tr>
+<tr>
+<td><code>raise ValueError("…")</code></td>
+<td><code>throw Error("dato", "…", "campo");</code></td>
+</tr>
+<tr>
+<td><code>f"{x:.5g}"</code></td>
+<td><code>cifra(x)</code></td>
+</tr>
+<tr>
+<td><code>scipy.optimize.brentq</code></td>
+<td><code>raiz(f, a, b)</code></td>
+</tr>
+<tr>
+<td><code>scipy.optimize.minimize</code> (Nelder-Mead)</td>
+<td><code>simplex(f, x0, paso)</code></td>
+</tr>
+<tr>
+<td><code>np.interp</code></td>
+<td><code>interpola(x, xs, ys)</code></td>
+</tr>
+<tr>
+<td><code>scipy.stats.norm.ppf</code></td>
+<td><code>normal_q(p)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Tres tropiezos frecuentes:</p>
+<ol>
+<li><code>1 / 3</code> es 0 en C++, porque son enteros. Escriba <code>1.0 / 3</code>.</li>
+<li>Cada instrucción termina en <code>;</code>.</li>
+<li>Después de cambiar un archivo hay que compilar otra vez: <code>cmake --build build</code>.</li>
+</ol>
+<h2 id="agregar-un-metodo-paso-a-paso">Agregar un método, paso a paso</h2>
+<p>Se usa como ejemplo real <code>hid.fuller</code>, que pasa del caudal medio de un día al instantáneo. Puede ver el resultado en <code>src/hydrology/metodos.cpp</code>.</p>
+<h3 id="1-leer-la-fuente">1. Leer la fuente</h3>
+<p>Consiga la publicación original. Anote la ecuación, las unidades y las cuencas con que se dedujo. Si solo tiene una copia de segunda mano, no siga.</p>
+<h3 id="2-escribir-la-prueba-primero">2. Escribir la prueba primero</h3>
+<p>En <code>pruebas/referencia/genera.py</code>, programe el método otra vez, en Python y sin mirar el C++:</p>
+<pre><code class="language-python">caso(&quot;hid.fuller&quot;, dict(caudal_dia=46.1, area=375.354),
+     dict(q=46.1 * (1 + 2.66 * 375.354**-.3)))
+</code></pre>
+<p>Si el libro trae un ejemplo resuelto, póngalo en <code>publicados.py</code> con el valor impreso y su tolerancia. Genere los casos:</p>
+<pre><code>python pruebas/referencia/genera.py
+python pruebas/referencia/publicados.py
+</code></pre>
+<h3 id="3-escribir-la-funcion">3. Escribir la función</h3>
+<p>En el <code>metodos.cpp</code> que corresponda:</p>
+<pre><code class="language-cpp">static Resultado fuller(const Datos&amp; d, Contexto&amp;) {
+  Resultado r;
+  double qd = d.num(&quot;caudal_dia&quot;), A = d.num(&quot;area&quot;);
+  double k = 1 + 2.66 / std::pow(A, 0.3);
+  r.da(&quot;q&quot;, &quot;Caudal máximo instantáneo&quot;, &quot;m³/s&quot;, qd * k);
+  r.da(&quot;razon&quot;, &quot;Instantáneo entre medio del día&quot;, &quot;&quot;, k);
+  if (A &lt; 10) r.avisa(&quot;aviso&quot;, &quot;En cuencas de menos de 10 km² la razón crece mucho y la fórmula exagera.&quot;, &quot;area&quot;);
+  r.paso(&quot;Fuller&quot;, &quot;Q = Qd·(1 + 2.66/A^0.3)&quot;, &quot;Q = &quot; + cifra(qd * k) + &quot; m³/s&quot;);
+  return r;
+}
+</code></pre>
+<ul>
+<li><code>d.num</code>, <code>d.ent</code>, <code>d.op</code>, <code>d.lista</code> y <code>d.tabla</code> leen los datos. Ya llegan revisados.</li>
+<li><code>r.da(id, nombre, unidad, valor)</code> agrega un resultado.</li>
+<li><code>r.avisa(nivel, texto, campo)</code> avisa. Niveles: <code>nota</code>, <code>aviso</code> y <code>grave</code>. Un aviso <code>grave</code> marca el resultado como <strong>No adoptar</strong>.</li>
+<li><code>r.paso(qué, fórmula, sustitución)</code> llena la pestaña Paso a paso. La sustitución lleva los números; la ventana la dibuja como ecuación.</li>
+<li><code>r.tabla(...)</code> crea una tabla y <code>r.graficos.push_back(...)</code> dice qué columnas dibujar.</li>
+</ul>
+<h3 id="4-inscribirlo-con-su-ficha">4. Inscribirlo con su ficha</h3>
+<p>Al final del mismo archivo, dentro de <code>inscribe_hydrology</code>:</p>
+<pre><code class="language-cpp">R.inscribe({&quot;hid.fuller&quot;, &quot;Caudal instantáneo desde el medio de un día: Fuller&quot;, M, &quot;Caudal máximo&quot;,
+            &quot;Pasa del caudal máximo medio de un día al instantáneo cuando solo hay aforos diarios.&quot;,
+            &quot;Q = Qd·(1 + 2.66/A^0.3)&quot;,
+            {numero(&quot;caudal_dia&quot;, &quot;Caudal máximo medio de un día&quot;, &quot;m³/s&quot;, 46.1, 0, 100000), AREA},
+            {&quot;La cuenca se parece a las de Estados Unidos con que se dedujo.&quot;},
+            {&quot;Es una fórmula de 1914 sin calibrar en el Perú: compárela con registros horarios si los hay.&quot;},
+            {{&quot;Fuller, W. E. (1914). Flood flows. Trans. ASCE, 77, 564-617.&quot;, &quot;&quot;}, CHOW}},
+           fuller);
+</code></pre>
+<p>El orden es: identificador, nombre, módulo, grupo, para qué sirve, ecuación, datos, supuestos, límites y fuentes. En <code>numero</code>, los últimos tres valores son el ejemplo, el mínimo y el máximo.</p>
+<p>El formulario sale vacío: el ejemplo solo se pone si el usuario lo pide. Si el ejemplo es el valor de costumbre, como λ = 0.2, agregue <code>.usual()</code> y saldrá puesto. Si el dato manda en el resultado, agregue <code>.exige_origen()</code>. No se pueden usar los dos a la vez.</p>
+<p>Además de <code>numero</code>, hay <code>lista</code>, <code>tabla</code>, <code>opcion</code> y <code>texto</code>. Con <code>texto</code> el usuario escribe ecuaciones, que se leen con <code>Expresion</code>.</p>
+<p>El método aparece solo en la hoja <strong>Métodos</strong> y en el buscador. Si además quiere un botón en la cinta, agregue su identificador a la lista que le toque en <code>Ventana::arma_cinta</code>, en <code>src/ui/ventana_cinta.cpp</code>.</p>
+<h3 id="5-compilar-y-probar">5. Compilar y probar</h3>
+<pre><code>cmake --build build
+ctest --test-dir build --output-on-failure
+</code></pre>
+<p>Una prueba revisa que toda ficha esté completa, que su ejemplo corra y que el método tenga al menos un caso de referencia. Si falta algo, lo dice.</p>
+<h3 id="6-enlazarlo-con-los-demas">6. Enlazarlo con los demás</h3>
+<p>Si recibe un dato que ya da otro método, como el área, agregue el par en <code>datos_comunes()</code>, en <code>src/projects/proyecto.cpp</code>:</p>
+<pre><code class="language-cpp">{&quot;hid.fuller&quot;, &quot;area&quot;},
+</code></pre>
+<h3 id="7-que-se-llene-con-las-series">7. Que se llene con las series</h3>
+<p>Si el método usa lluvia, ETP, temperatura o caudal, agréguelo en <code>llena_de_series()</code>, en <code>src/projects/series.cpp</code>. Una prueba corre cada método con lo que esa función le da.</p>
+<h3 id="8-actualizar-la-documentacion">8. Actualizar la documentación</h3>
+<pre><code>python docs/herramientas/construye.py
+</code></pre>
+<p>La guía científica se rehace sola desde las fichas. Agregue una línea en <code>CAMBIOS.md</code>.</p>
+<h2 id="los-siete-requisitos-de-un-metodo">Los siete requisitos de un método</h2>
+<p>Un método no se publica si le falta uno:</p>
+<ol>
+<li>Se leyó la fuente original.</li>
+<li>Declara unidades e intervalo de cada dato.</li>
+<li>Revisa los datos y no pone valor de fábrica a los que mandan en el resultado.</li>
+<li>Vive en un solo sitio, con identificador y versión.</li>
+<li>Se comparó con una segunda implementación y, si existe, con un ejemplo publicado.</li>
+<li>La tolerancia se escribió antes de comparar.</li>
+<li>Sus límites producen avisos, no solo están en el manual.</li>
+</ol>
+<p>Los métodos de esta versión cumplen del 2 al 7. El primero está pendiente: se programaron sin tener a la vista todas las publicaciones. Es la primera tarea de mantenimiento. Lleve la cuenta en <a href="validacion.html">Validación</a>.</p>
+<h2 id="cambiar-un-metodo-que-ya-existe">Cambiar un método que ya existe</h2>
+<ul>
+<li>Si el resultado cambia, suba su versión: es el último campo de la ficha (<code>"1.1"</code>). Los informes viejos seguirán diciendo con qué versión se hicieron.</li>
+<li>No cambie el identificador de un método, de un dato ni de un resultado: los proyectos guardados los usan.</li>
+<li>Si corrige un error, agregue primero un caso que falle y después arréglelo.</li>
+</ul>
+<h2 id="pruebas">Pruebas</h2>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Qué revisa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build/pruebas</code></td>
+<td>Motor, proyecto, CSV. Compara con los casos de <code>pruebas/casos</code></td>
+</tr>
+<tr>
+<td><code>build/pruebas-terreno</code></td>
+<td>Terreno: figuras de solución conocida y dos cuencas de Lima</td>
+</tr>
+<tr>
+<td><code>pytest pruebas/prueba_python.py</code></td>
+<td>Los mismos casos desde Python</td>
+</tr>
+<tr>
+<td><code>YakuSheds --prueba carpeta</code></td>
+<td>Recorrido por la ventana, con capturas</td>
+</tr>
+<tr>
+<td><code>ctest --test-dir build</code></td>
+<td>Las tres primeras juntas</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cuando falla un caso, el mensaje dice el archivo, el número del caso, el método y los dos valores. Decida cuál está mal <strong>mirando la fuente</strong>. No cambie la tolerancia para que pase.</p>
+<h2 id="cambiar-la-ventana">Cambiar la ventana</h2>
+<ul>
+<li><strong>Colores y letra:</strong> <code>src/visualization/tema.cpp</code>. Hay dos paletas: <code>CLARO</code> y <code>NOCHE</code>.</li>
+<li><strong>Iconos:</strong> <code>src/visualization/iconos_color.inc</code> los de color, en una cuadrícula de 24 × 24, e <code>iconos.inc</code> los de un trazo, en una de 20 × 20.</li>
+<li><strong>Logo:</strong> <code>recursos/marca</code>. Son archivos SVG. El icono de Windows es <code>recursos/yakusheds.ico</code>.</li>
+<li><strong>Cinta:</strong> <code>src/ui/ventana_cinta.cpp</code>. Cada hoja son grupos de botones grandes y chicos.</li>
+<li><strong>Mapa, cuencas y mapas temáticos:</strong> <code>src/ui/ventana_mapa.cpp</code>. <strong>Estaciones, límites y sistema de coordenadas:</strong> <code>ventana_estaciones.cpp</code>. <strong>Series y estudios:</strong> <code>ventana_datos.cpp</code>. <strong>Excel e incertidumbre:</strong> <code>ventana_salidas.cpp</code>. <strong>Puntos en lote, hojas por subcuenca, corregir un dato, paquete y enlaces oficiales:</strong> <code>ventana_mas.cpp</code>.</li>
+<li><strong>Figuras, paso a paso, fuentes, guía y cuadros de ejemplo:</strong> <code>src/ui/hojas.cpp</code>.</li>
+<li><strong>Láminas:</strong> la página está en <code>src/ui/laminas.cpp</code> y el dibujo en <code>src/visualization/lamina.cpp</code>.</li>
+<li><strong>Formulario:</strong> <code>src/ui/formulario.cpp</code>. Se arma desde la ficha; casi nunca hay que tocarlo.</li>
+</ul>
+<p>Los cálculos corren fuera de la ventana con <code>tareas_-&gt;lanza(...)</code>. No llame al motor directamente desde un botón si puede tardar más de un instante.</p>
+<h2 id="el-archivo-de-proyecto">El archivo de proyecto</h2>
+<p>Un <code>.yks</code> es texto JSON. Puede abrirlo con cualquier editor.</p>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Clave</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>terreno</code></td>
+<td>Ruta del terreno, absoluta y relativa. El terreno no se copia dentro</td>
+</tr>
+<tr>
+<td><code>cuencas</code>, <code>activa</code></td>
+<td>Cada cuenca con su salida, sus medidas y su morfología, y cuál está en uso</td>
+</tr>
+<tr>
+<td><code>cuenca</code></td>
+<td>Copia de la que está en uso</td>
+</tr>
+<tr>
+<td><code>comunes</code></td>
+<td>Datos que comparten los métodos, con origen y nota</td>
+</tr>
+<tr>
+<td><code>series</code></td>
+<td>Series diarias y máximos anuales. Cada una guarda sus <code>correcciones</code> con el valor de antes y el motivo</td>
+</tr>
+<tr>
+<td><code>estudios</code></td>
+<td>Crecidas y caudales calculados de una vez</td>
+</tr>
+<tr>
+<td><code>estaciones</code>, <code>capas</code>, <code>puntos</code></td>
+<td>Estaciones con su valor, capas propias y puntos de interés</td>
+</tr>
+<tr>
+<td><code>membrete</code></td>
+<td>Empresa, logo y responsables del cajetín</td>
+</tr>
+<tr>
+<td><code>resultados</code></td>
+<td>Cada resultado con sus datos, su traza y su huella</td>
+</tr>
+<tr>
+<td><code>registro</code></td>
+<td>Historial</td>
+</tr>
+</tbody>
+</table></div>
+<p>Se escribe en un archivo temporal y después se reemplaza. Un corte de luz no daña el proyecto anterior.</p>
+<p>Si cambia el formato, suba <code>version</code> en <code>Proyecto::nuevo</code> y escriba en <code>Proyecto::abre</code> cómo leer la anterior.</p>
+<blockquote>
+<p>Se usa JSON porque se puede leer y reparar a mano. Si algún día un proyecto pesa cientos de MB, conviene pasar a SQLite.</p>
+</blockquote>
+<h2 id="publicar-una-version">Publicar una versión</h2>
+<ol>
+<li>Cambie el número en <code>CMakeLists.txt</code>, <code>src/core/tipos.h</code>, <code>python/pyproject.toml</code>, <code>python/yakusheds/__init__.py</code>, <code>recursos/yakusheds.rc</code>, <code>instalador/yakusheds.nsi</code>, <code>docs/index.html</code> y en los manuales que nombran el instalador.</li>
+<li>Escriba los cambios en <code>CAMBIOS.md</code>.</li>
+<li>Corra <code>ctest</code>. Todo debe pasar.</li>
+<li>Rehaga los manuales: <code>python docs/herramientas/construye.py</code>.</li>
+<li>Construya el instalador: <code>instalador/cruzada/construye.sh</code>.</li>
+<li>Instálelo en un Windows limpio y corra <code>YakuSheds --prueba</code>.</li>
+<li>Escriba el peso y la huella en la página web: <code>python instalador/publica.py instalador.exe datos.zip</code>.</li>
+<li>Marque la versión y súbala: <code>git tag v0.7.0</code>, <code>git push --follow-tags</code>.</li>
+<li>En GitHub, <strong>Releases, Draft a new release</strong>, elija esa marca y adjunte el instalador y los datos del tutorial con los mismos nombres que pide <code>docs/index.html</code>.</li>
+</ol>
+<h2 id="la-pagina-web">La página web</h2>
+<p>La sirve GitHub Pages desde la carpeta <code>docs</code> de la rama <code>main</code>. Se enciende en el repositorio, en <strong>Settings, Pages</strong>: <em>Deploy from a branch</em>, <code>main</code>, <code>/docs</code>. Cada <code>git push</code> la actualiza en un par de minutos.</p>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Qué cambiar</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Textos, enlaces y orden de la portada</td>
+<td><code>docs/index.html</code>. Cada sección tiene su comentario o su <code>id</code></td>
+</tr>
+<tr>
+<td>Enlace de PayPal y QR de Yape o Plin</td>
+<td>Las primeras líneas de <code>docs/estilo/portada.js</code>. Mientras estén vacías, el recuadro de donaciones no sale</td>
+</tr>
+<tr>
+<td>Colores, tamaños y pantallas chicas</td>
+<td><code>docs/estilo/portada.css</code>, con una parte por sección. Las letras y los colores de los manuales, en <code>tipos.css</code> y <code>manual.css</code></td>
+</tr>
+<tr>
+<td>Menú, avance lateral y entradas al bajar</td>
+<td><code>docs/estilo/portada.js</code></td>
+</tr>
+<tr>
+<td>Módulos, etapas, resultados y visor de capturas</td>
+<td><code>docs/estilo/secciones.js</code></td>
+</tr>
+<tr>
+<td>Explorador de métodos</td>
+<td><code>docs/estilo/explorador.js</code>. Sus datos, <code>metodos.js</code> y <code>fichas.js</code>, los escribe <code>construye.py</code> desde el programa</td>
+</tr>
+<tr>
+<td>Gráficas</td>
+<td><code>docs/estilo/graficas.js</code>. Sus números, <code>datos.js</code>, los escribe <code>docs/herramientas/portada.py</code> con el Excel que exporta el programa</td>
+</tr>
+<tr>
+<td>Manuales</td>
+<td>Los <code>.md</code> de <code>docs/manuales</code>. Después corra <code>construye.py</code>, que rehace <code>docs/manual</code> y avisa de enlaces rotos, también en la portada</td>
+</tr>
+<tr>
+<td>Imágenes</td>
+<td><code>docs/imagenes</code>, y <code>docs/imagenes/portada</code> para la portada. Son capturas del programa en WebP. Si cambia la ventana, reemplácelas con el mismo nombre y tamaño</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las capas que se separan en la primera pantalla (<code>capa-terreno</code>, <code>capa-rios</code>, <code>capa-limite</code> y <code>capa-relieve</code>) son la misma captura con una sola capa encendida. Su lugar sobre la ventana está en porcentajes, en la parte 4 de <code>portada.css</code>. La red de ríos sale de <code>docs/estilo/lurin.js</code>, sacada del terreno del ejemplo.</p>
+<p>Para verla en su computadora antes de subirla: <code>python -m http.server -d docs</code> y abra <code>http://localhost:8000</code>.</p>
+<h2 id="trabajar-con-git">Trabajar con Git</h2>
+<p>Lo mínimo:</p>
+<pre><code>git status                       qué cambió
+git switch -c metodo-kostiakov   trabajar aparte
+git add -A
+git commit -m &quot;Agrega Kostiakov&quot;
+git push -u origin metodo-kostiakov
+</code></pre>
+<p>GitHub ofrece entonces abrir una propuesta (<em>pull request</em>). El archivo <code>.github/workflows/pruebas.yml</code> compila y prueba cada cambio en Linux. Todavía no se ha ejecutado: la primera vez revise que termine bien.</p>
+<p>Cómo recibir cambios de otras personas está en <code>CONTRIBUTING.md</code>.</p>
+<h2 id="rutina">Rutina</h2>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Cada cuánto</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ahora, una vez</td>
+<td>Cotejar cada ecuación de la guía científica con su publicación</td>
+</tr>
+<tr>
+<td>Con cada cambio</td>
+<td><code>ctest</code></td>
+</tr>
+<tr>
+<td>Cada mes</td>
+<td>Copia de seguridad del repositorio</td>
+</tr>
+<tr>
+<td>Cada seis meses</td>
+<td>Revisar versiones nuevas de Qt, GDAL y PROJ. Actualizar solo si arreglan algo que le afecta, y repetir todas las pruebas</td>
+</tr>
+<tr>
+<td>Cuando cambie una norma</td>
+<td>Revisar los métodos que la citan</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="licencias">Licencias</h2>
+<ul>
+<li><strong>El código</strong> es Apache 2.0: se puede usar, cambiar, repartir y vender, conservando <code>LICENSE</code> y <code>NOTICE</code>. Quien envía un cambio lo entrega con esa misma licencia.</li>
+<li><strong>Datos.</strong> No son Apache 2.0. Las citas completas están en <code>datos/LEAME.txt</code>.</li>
+</ul>
+<div class="ancha"><table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>Licencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terreno del Lurín, SRTMGL1</td>
+<td>Sin restricciones</td>
+</tr>
+<tr>
+<td>Series diarias, CAMELS-PE 2.0</td>
+<td>CC BY 4.0: se cita la fuente</td>
+</tr>
+<tr>
+<td>Máximos anuales de lluvia, PISCOp 3.0</td>
+<td>GPL 3.0 o posterior: quien reparta ese archivo mantiene esa licencia. No alcanza al programa</td>
+</tr>
+<tr>
+<td>Límites políticos, INEI</td>
+<td>Se cita la fuente. Falta que el INEI confirme por escrito que se pueden redistribuir</td>
+</tr>
+<tr>
+<td>Terrenos de prueba, Copernicus GLO-30</td>
+<td>Con su aviso. No van en el instalador</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>No agregue bibliotecas con licencia GPL ni datos de «solo uso no comercial»: cambiarían lo que otros pueden hacer con el programa.</li>
+<li>Qt se usa con licencia LGPL. Debe entregarse como DLL separadas y con su licencia, como hace el instalador. No enlace Qt de forma estática. No use Qt Charts: su licencia es GPL o comercial.</li>
+<li>Las demás bibliotecas son MIT, BSD, Boost o dominio público. Los textos están en <code>licencias</code>.</li>
+<li>La tipografía de la web y de los manuales es Archivo, de Omnibus-Type, con licencia OFL.</li>
+<li>No copie código, textos ni iconos de otros programas. Programe desde las publicaciones.</li>
+</ul>
+<h2 id="problemas-conocidos">Problemas conocidos</h2>
+<ul>
+<li>Los tipos de tormenta SCS se transcribieron de tablas publicadas y solo se comprobó que sean continuos y sumen 1. Coteje los números con el libro antes de usarlos en un estudio.</li>
+<li>El mapa se dibuja con el procesador, en varios hilos. Un terreno de 7200 × 7200 celdas llegó a 2.5 GB de memoria en la prueba de la 0.4. El ejemplo del Lurín usa unos 335 MB.</li>
+<li>HBV, el modelo de tanques y TOPMODEL solo se compararon con una segunda implementación propia.</li>
+<li><strong>Referencias colgadas.</strong> No recorra con <code>for</code> algo que devuelve una función, como <code>r.value("origenes", json::object()).items()</code>: guárdelo antes en una variable. Fue el error más repetido al hacer la 0.5. Lo mismo al agregar una clave a un <code>json</code>: mueve las demás.</li>
+<li><strong>La rueda del ratón</strong> no cambia listas ni números: la clase <code>Aplicacion</code>, en <code>src/ui/main.cpp</code>, la pasa al panel. Ahí mismo se atrapan los fallos no previstos, para que no cierren la ventana. Uno así sigue siendo un error: corríjalo.</li>
+<li>El PDSI autocalibrado se acerca a la versión de referencia, pero no coincide cifra a cifra.</li>
+<li>Lo que falta comprobar está en <a href="validacion.html">Validación</a>.</li>
+</ul>
+<div class="sigue"><a href="python.html">Antes: Python</a><a href="compilacion.html">Sigue: Compilación</a></div>
+</main>
+</div>
+<script>
+const enlaces = new Map([...document.querySelectorAll("nav.lado li a")].map(a => [a.hash.slice(1), a]));
+const mira = new IntersectionObserver(v => v.forEach(e => { if (e.isIntersecting) { enlaces.forEach(a => a.classList.remove("aqui")); enlaces.get(e.target.id)?.classList.add("aqui"); } }), {rootMargin: "-70px 0px -75% 0px"});
+enlaces.forEach((a, k) => { const h = document.getElementById(k); if (h) mira.observe(h); });
+</script>
+</body>
+</html>
