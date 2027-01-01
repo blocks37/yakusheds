@@ -186,7 +186,7 @@ def paginas():
     usadas = {s for f in MD.glob("*.md") for s in re.findall(r"imagenes/([\w-]+\.webp)", f.read_text(encoding="utf-8"))}
     portada = (DOCS / "index.html").read_text(encoding="utf-8")
     usadas |= set(re.findall(r"([\w-]+\.webp)", portada))
-    for s, ancla in re.findall(r'(?:src|href)="((?!https?:)[^"#]*)(?:#([^"]*))?"', portada):
+    for s, ancla in re.findall(r'(?:src|href)="((?!https?:)[^"#?]*)(?:\?[^"#]*)?(?:#([^"]*))?"', portada):
         d = DOCS / s if s else DOCS / "index.html"
         if not d.exists() or (ancla and f'id="{ancla}"' not in d.read_text(encoding="utf-8")):
             faltan.append(("index.html", s, ancla))
