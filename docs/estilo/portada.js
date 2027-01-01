@@ -1,5 +1,5 @@
 // ---------- Lo que se cambia a mano
-// PayPal: el correo de la cuenta, o un enlace como "https://paypal.me/su-usuario". Yape y Plin: la imagen de cada QR.
+// PayPal: el correo de la cuenta. Yape y Plin: la imagen de cada QR.
 // Lo que quede vacío no sale. Si está todo vacío, la página no enseña el recuadro de donaciones.
 const DONAR = { paypal: ["juanchavarriacastillo", "gmail.com"].join("@"), yape: "imagenes/yape.png", plin: "imagenes/plin.png" };
 // Peso y huella de lo que se descarga. Los escribe instalador/publica.py
@@ -23,9 +23,11 @@ $("[data-huella]").textContent = DESCARGA.huella || "se publica con cada versió
 if (DONAR.paypal || DONAR.yape || DONAR.plin) {
   $("#donar").hidden = $("#apoya").hidden = false;
   if (DONAR.paypal) {
-    const f = $("#paypal"); f.hidden = false;
-    if (DONAR.paypal.includes("@")) for (const [name, value] of Object.entries({ business: DONAR.paypal, item_name: "YakuSheds", no_recurring: "0", currency_code: "USD" })) f.append(Object.assign(document.createElement("input"), { type: "hidden", name, value }));
-    else Object.assign(f, { action: DONAR.paypal, method: "get" });
+    const caja = $("#paypal"), b = $("button", caja); caja.hidden = false; $(".correo", caja).textContent = DONAR.paypal;
+    b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(DONAR.paypal); b.textContent = "Correo copiado"; setTimeout(() => b.textContent = "Copiar correo", 2500); }
+      catch { getSelection().selectAllChildren($(".correo", caja)); }
+    });
   }
   for (const k of ["yape", "plin"]) if (DONAR[k]) { const a = $("#" + k); Object.assign(a, { href: DONAR[k], download: `YakuSheds-${k}.png`, hidden: false }); $("img", a).src = DONAR[k]; }
 }

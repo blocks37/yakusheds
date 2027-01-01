@@ -510,7 +510,11 @@
     <div class="apoyo">
       <h3 id="donar-t">Apoyar el proyecto</h3>
       <p>YakuSheds es gratis. Si te ahorró trabajo, puedes ayudar a mantenerlo con el monto que quieras.</p>
-      <form id="paypal" action="https://www.paypal.com/donate" method="post" target="_blank" hidden><button class="boton claro" type="submit">Donar con PayPal</button></form>
+      <div id="paypal" hidden>
+        <p>Por <b>PayPal</b>, envía tu aporte a este correo:</p>
+        <p class="correo"></p>
+        <button class="boton claro" type="button">Copiar correo</button>
+      </div>
     </div>
     <div class="codigos">
       <a id="yape" hidden><img alt="Código QR de Yape" width="220" height="220" loading="lazy"><b>Yape</b></a>
