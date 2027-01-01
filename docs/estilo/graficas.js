@@ -20,17 +20,6 @@
     M.forEach(([n, , v], i) => { const y = 26 + i * 42, f = i ? "#9dbbc6" : "#0071ad"; texto(s, 64, y + 5, n, { class: "fuerte", "text-anchor": "end" }); crece(svg("rect", { x: x(-.41), y: y - 2, height: 4, width: 0, fill: f }, s), 0, x(v) - x(-.41), "width", 900, i * 100); crece(svg("circle", { cx: x(-.41), cy: y, r: 8, fill: f }, s), x(-.41), x(v), "cx", 900, i * 100); texto(s, x(v) + 16, y + 5, v.toFixed(2), { class: "fuerte" }); });
   }));
 
-  // ---------- Peor diferencia de cada método con la segunda implementación
-  alVer($("#g-dif"), c => carga("estilo/fichas.js").then(() => {
-    const nombre = Object.fromEntries(METODOS.flatMap(([, ms]) => ms.map(m => [m[0], m[1]]))), P = Object.entries(FICHAS).filter(([, f]) => f.c).map(([id, f]) => ({ n: nombre[id], v: f.c[0], d: f.c[1], k: f.c[1] ? Math.max(-16, Math.floor(Math.log10(f.c[1]) + 1e-9)) : -17 }));
-    const W = 640, chica = c.clientWidth < 480, H = chica ? 292 : 270, piso = 222, x = k => 20 + (k + 17) * 37.5, s = lienzo(c, W, H, `Peor diferencia relativa de ${P.length} métodos. ${P.filter(p => p.d < 1e-6).length} quedan por debajo de una millonésima`), g = globo(c), col = {};
-    svg("line", { x1: 0, x2: W, y1: piso + 8, y2: piso + 8, class: "eje" }, s);
-    P.sort((a, b) => a.k - b.k).forEach((p, i) => { const q = col[p.k] = (col[p.k] ?? -1) + 1, e = svg("circle", { cx: x(p.k) + (q % 2) * 10 - 5, cy: piso - Math.floor(q / 2) * 10, r: 4.1, fill: p.k < -6 ? "#0071ad" : "#7aa3b5" }, s); if (!QUIETO) { e.style.opacity = 0; e.style.transition = `opacity .3s ${i * 6}ms`; requestAnimationFrame(() => requestAnimationFrame(() => e.style.opacity = 1)); }
-      e.addEventListener("pointerenter", () => { const r = e.getBoundingClientRect(), b = c.getBoundingClientRect(); g.pon(r.left - b.left + 4, r.top - b.top, `<b>${p.n}</b>${p.v} ${p.v === 1 ? "valor" : "valores"}, peor diferencia ${p.d ? p.d.toExponential(0).replace("e", " × 10^").replace("-", "−") : "0"}`); }); e.addEventListener("pointerleave", () => g.quita()); });
-    for (const [k, t] of [[-17, "0"], ...(chica ? [] : [[-16, "10⁻¹⁶"]]), [-12, "10⁻¹²"], [-6, "10⁻⁶"], [-2, "10⁻²"]]) texto(s, x(k), piso + (chica ? 34 : 27), t, { "text-anchor": "middle" });
-    texto(s, 0, H - 4, "Peor diferencia relativa de cada método", { class: "fuerte" });
-  }));
-
   // ---------- Caudal medido y simulado, por semanas
   alVer($("#g-caudal"), c => carga("estilo/datos.js").then(() => {
     const D = DATOS.caudal, N = D.obs.length, t0 = Date.parse(D.inicio + "T00:00:00Z"), dia = 864e5, fecha = i => new Date(t0 + i * 7 * dia), chica = !ANCHA.matches;

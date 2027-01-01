@@ -179,7 +179,7 @@ main>.flujo{background:var(--niebla);padding-bottom:var(--aire)}.flujo .estacion
 .transparencia ul{grid-column:6/-1;display:grid;grid-template-columns:1fr 1fr;gap:26px var(--hueco)}.transparencia li{font-size:16.5px;line-height:1.5;color:var(--suave)}.transparencia li b{display:block;color:var(--noche);font-weight:620;font-stretch:90%;font-size:18px}
 .transparencia>p{grid-column:6/-1;margin-top:34px}
 .grafica{position:relative}/* El lugar de cada gráfica se reserva antes de dibujarla, para que la página no salte */
-#g-area{aspect-ratio:640/150}#g-kge{aspect-ratio:640/200}#g-dif{aspect-ratio:640/270}#g-caudal{aspect-ratio:1200/380}
+#g-area{aspect-ratio:640/150}#g-kge{aspect-ratio:640/200}#g-caudal{aspect-ratio:1200/380}
 .grafica svg{width:100%;height:auto;overflow:visible;font:500 13px var(--letra);font-stretch:88%}.grafica text{fill:var(--suave)}.grafica .fuerte{fill:var(--noche);font-weight:640}.grafica .eje{stroke:var(--linea);stroke-width:1}
 .globo{position:absolute;z-index:3;pointer-events:none;padding:8px 12px;background:var(--noche);color:#fff;font-size:14.5px;line-height:1.35;font-stretch:92%;max-width:250px;opacity:0;transition:opacity .15s}.globo b{display:block;font-weight:640}
 
@@ -264,7 +264,7 @@ main>section>.red{position:absolute;grid-column:auto;right:-6%;top:4%;width:74%;
   .razones{row-gap:34px}.rasgos{grid-template-columns:1fr 1fr}
   main>.capacidades>.nota{grid-column:1/-1;padding:0}.modulos{display:block}.modulo{display:block}.modulo .panel{display:none;padding:4px 0 34px}.modulo.on .panel{display:block}.puntos{columns:1}@media(min-width:560px){.puntos{columns:2}}
   .total{font-size:46vw;margin-bottom:44px}.regla button{grid-template-columns:118px 26px minmax(0,1fr);gap:10px;font-size:16px}
-  #g-caudal{aspect-ratio:700/400}@media(max-width:519px){#g-dif{aspect-ratio:640/292}}
+  #g-caudal{aspect-ratio:700/400}
   .explorador{height:auto;grid-template-columns:1fr;margin-inline:-20px;width:auto}.busca{border:0;max-height:420px}.ficha{max-height:none;border-top:3px solid var(--noche)}.busca label{padding-inline:20px}.busca input{margin-inline:20px}#cuantos,#lista button{padding-inline:20px}
   .trazable{row-gap:30px}
   .linea{grid-template-columns:repeat(6,minmax(112px,1fr));overflow-x:auto;margin-inline:-20px;padding:5px 20px 8px;scrollbar-width:none}.linea::before,.linea::after{left:27px;top:11px;right:auto;width:672px}
