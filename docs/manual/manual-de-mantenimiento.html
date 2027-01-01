@@ -377,7 +377,7 @@ ctest --test-dir build --output-on-failure
 <li>Instálelo en un Windows limpio y corra <code>YakuSheds --prueba</code>.</li>
 <li>Escriba el peso y la huella en la página web: <code>python instalador/publica.py instalador.exe datos.zip</code>.</li>
 <li>Marque la versión y súbala: <code>git tag v0.7.0</code>, <code>git push --follow-tags</code>.</li>
-<li>En GitHub, <strong>Releases, Draft a new release</strong>, elija esa marca y adjunte el instalador y los datos del tutorial con los mismos nombres que pide <code>docs/index.html</code>.</li>
+<li>Suba el instalador y los datos del tutorial a la rama <code>descargas</code>, que solo tiene esos archivos, y cambie el nombre en los enlaces de <code>docs/index.html</code>. También puede usar <strong>Releases, Draft a new release</strong>; en ese caso los enlaces llevan <code>releases/download/</code> y la marca.</li>
 </ol>
 <h2 id="la-pagina-web">La página web</h2>
 <p>La sirve GitHub Pages desde la carpeta <code>docs</code> de la rama <code>main</code>. Se enciende en el repositorio, en <strong>Settings, Pages</strong>: <em>Deploy from a branch</em>, <code>main</code>, <code>/docs</code>. Cada <code>git push</code> la actualiza en un par de minutos.</p>

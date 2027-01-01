@@ -240,7 +240,7 @@ Si cambia el formato, suba `version` en `Proyecto::nuevo` y escriba en `Proyecto
 6. Instálelo en un Windows limpio y corra `YakuSheds --prueba`.
 7. Escriba el peso y la huella en la página web: `python instalador/publica.py instalador.exe datos.zip`.
 8. Marque la versión y súbala: `git tag v0.7.0`, `git push --follow-tags`.
-9. En GitHub, **Releases, Draft a new release**, elija esa marca y adjunte el instalador y los datos del tutorial con los mismos nombres que pide `docs/index.html`.
+9. Suba el instalador y los datos del tutorial a la rama `descargas`, que solo tiene esos archivos, y cambie el nombre en los enlaces de `docs/index.html`. También puede usar **Releases, Draft a new release**; en ese caso los enlaces llevan `releases/download/` y la marca.
 
 ## La página web
 

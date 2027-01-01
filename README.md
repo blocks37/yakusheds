@@ -2,7 +2,7 @@
 
 Programa gratuito y de código libre para hacer estudios hidrológicos de cuencas en Windows. Delimita la cuenca, analiza lluvias y caudales, calcula crecidas, calibra modelos y arma las láminas y el informe. Funciona sin internet.
 
-**[Página web](https://blocks37.github.io/yakusheds/)** · **[Descargar](https://github.com/blocks37/yakusheds/releases/latest)** · **[Tutorial](https://blocks37.github.io/yakusheds/manual/tutorial-antapucro.html)** · **[Manual](https://blocks37.github.io/yakusheds/manual/manual-de-usuario.html)**
+**[Página web](https://blocks37.github.io/yakusheds/)** · **[Descargar](https://blocks37.github.io/yakusheds/#descargar)** · **[Tutorial](https://blocks37.github.io/yakusheds/manual/tutorial-antapucro.html)** · **[Manual](https://blocks37.github.io/yakusheds/manual/manual-de-usuario.html)**
 
 ![La cuenca del río Lurín en la estación Antapucro](docs/imagenes/web-cuenca.webp)
 
