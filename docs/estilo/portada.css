@@ -230,7 +230,7 @@ main>section>.red{position:absolute;grid-column:auto;right:-6%;top:4%;width:74%;
 .respuestas summary::before,.respuestas summary::after{content:"";position:absolute;right:6px;top:30px;width:16px;height:2px;background:currentColor;transition:rotate .3s var(--sale)}.respuestas summary::after{rotate:90deg}[open]>summary::after{rotate:0deg}
 .respuestas p{padding:0 44px 24px 0;font:400 17px/1.55 var(--letra);max-width:66ch}
 .pie{display:grid;grid-template-columns:6fr 3fr 3fr;gap:44px var(--hueco);margin-top:var(--aire);padding:clamp(44px,5vw,80px) var(--margen) 34px;background:var(--noche);color:#b9cddb;font-size:16px}
-.pie img{width:230px;height:auto;margin-bottom:20px}.pie-marca p{font:400 17.5px/1.48 var(--letra);max-width:38ch}.pie nav p{font-weight:620;font-stretch:88%;color:#fff;margin-bottom:10px}.pie nav a{display:block;padding:5px 0;text-decoration:none}.pie a{color:#dcebf4}.pie a:hover{color:#fff;text-decoration:underline}.pie :focus-visible{outline-color:#fff}
+.pie img{width:230px;height:auto;margin-bottom:20px}.pie-marca p{font:400 17.5px/1.48 var(--letra);max-width:38ch}.pie-marca .visitas{margin-top:22px;font-size:16px}.visitas b{display:block;font-weight:620;font-size:clamp(2rem,3vw,2.75rem);line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}.visitas[hidden]{display:none}.pie nav p{font-weight:620;font-stretch:88%;color:#fff;margin-bottom:10px}.pie nav a{display:block;padding:5px 0;text-decoration:none}.pie a{color:#dcebf4}.pie a:hover{color:#fff;text-decoration:underline}.pie :focus-visible{outline-color:#fff}
 .legal{grid-column:1/-1;border-top:1px solid #3a5a76;padding-top:18px;font-size:15px;line-height:1.5;max-width:none}
 
 /* ---------- 16. Visor de capturas ---------- */

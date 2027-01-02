@@ -19,8 +19,8 @@
 <link rel="icon" href="manual/logo.svg" type="image/svg+xml">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="preload" href="estilo/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo/tipos.css?v=0.7.0-4">
-<link rel="stylesheet" href="estilo/portada.css?v=0.7.0-4">
+<link rel="stylesheet" href="estilo/tipos.css?v=0.7.0-5">
+<link rel="stylesheet" href="estilo/portada.css?v=0.7.0-5">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"YakuSheds","softwareVersion":"0.7.0","applicationCategory":"ScientificApplication","operatingSystem":"Windows 10, Windows 11 (64 bits)","fileSize":"43 MB","inLanguage":"es","isAccessibleForFree":true,"license":"https://www.apache.org/licenses/LICENSE-2.0","url":"https://blocks37.github.io/yakusheds/","downloadUrl":"https://github.com/blocks37/yakusheds/raw/descargas/YakuSheds-0.7.0-instalador.exe","softwareHelp":"https://blocks37.github.io/yakusheds/manual/manual-de-usuario.html","screenshot":"https://blocks37.github.io/yakusheds/imagenes/portada/ventana.webp","image":"https://blocks37.github.io/yakusheds/imagenes/portada.png","description":"Software gratuito y de código abierto para el análisis, procesamiento y modelación hidrológica de cuencas hidrográficas.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Juan Pablo Sebastián Chavarría Castillo"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué necesita mi computadora?","acceptedAnswer":{"@type":"Answer","text":"Windows 10 (versión 1809 o más nueva) o Windows 11, de 64 bits; 4 GB de memoria y 150 MB libres en disco. Con terrenos de más de 20 millones de celdas conviene tener 8 GB."}},{"@type":"Question","name":"¿Cómo se instala?","acceptedAnswer":{"@type":"Answer","text":"Descarga el instalador, ábrelo y sigue los pasos. No pide permisos de administrador. Windows puede mostrar «Windows protegió su PC», porque el instalador no lleva firma digital: pulsa Más información y Ejecutar de todas formas. Está explicado en Instalación."}},{"@type":"Question","name":"¿Funciona sin internet?","acceptedAnswer":{"@type":"Answer","text":"Sí. Los cálculos se hacen en tu computadora y tus datos no salen de ella. La conexión solo hace falta para el mapa base y para abrir los enlaces de tus fuentes de datos."}},{"@type":"Question","name":"¿Qué formatos de entrada acepta?","acceptedAnswer":{"@type":"Answer","text":"Terreno en GeoTIFF o ASCII Grid. Series en CSV o Excel, y rejillas de clima en NetCDF. Capas en Shapefile, GeoPackage, GeoJSON, KML y KMZ."}},{"@type":"Question","name":"¿Sirve para cuencas distintas del río Lurín?","acceptedAnswer":{"@type":"Answer","text":"Sí. El Lurín es el ejemplo que acompaña al programa. Para trabajar en otra cuenca se abre su terreno y se cargan sus series. Los límites políticos que salen en las láminas son del Perú; en otro país se pueden agregar capas propias."}},{"@type":"Question","name":"¿Y si no tengo caudales medidos?","acceptedAnswer":{"@type":"Answer","text":"Las crecidas salen con el número de curva por uso del suelo. También se puede generar un caudal diario simulado, pero en la prueba con el Lurín no acertó el día a día: orienta sobre el volumen y no reemplaza a una estación de aforo."}},{"@type":"Question","name":"¿Qué métodos hidrológicos incluye?","acceptedAnswer":{"@type":"Answer","text":"La versión 0.7.0 tiene 157, entre estadística, hidrología, meteorología, agua subterránea y modelación. Puedes buscarlos en el explorador de métodos o leerlos completos en la guía científica. SWAT+ y MODFLOW no están incluidos."}},{"@type":"Question","name":"¿Cómo calibra los modelos?","acceptedAnswer":{"@type":"Answer","text":"Eliges los años de calibración y el programa busca los parámetros con evolución diferencial u otro buscador, para acercarse al KGE, al NSE o a un punto medio entre crecidas y estiaje. El resto de los años sirve para comprobar. Si un modelo no alcanza un KGE de 0.5 en la comprobación, sale marcado «No adoptar»."}},{"@type":"Question","name":"¿Qué puedo exportar?","acceptedAnswer":{"@type":"Answer","text":"Láminas en PDF o PNG, el informe en Word, PDF o página web, las tablas en Excel o CSV, los mapas en GeoTIFF y las cuencas en formatos de SIG. Un paquete aparte reúne datos, resultados y un programa de Python que repite los cálculos."}},{"@type":"Question","name":"¿Puedo usarlo en trabajos pagados?","acceptedAnswer":{"@type":"Answer","text":"Sí. YakuSheds es gratuito y su licencia Apache 2.0 permite usarlo, modificarlo y repartirlo, también con fines comerciales, si se conservan los avisos de autoría. Se entrega sin garantía: quien firma el estudio responde por él. El texto completo está en la licencia."}},{"@type":"Question","name":"¿Qué limitaciones tiene hoy?","acceptedAnswer":{"@type":"Answer","text":"Los modelos se contrastaron con aforos en una sola cuenca. Varias ecuaciones esperan el cotejo con su publicación original. El mapa base todavía no se ha probado con los servidores de internet. La lista completa está en Validación y en lo que esta versión no hace."}},{"@type":"Question","name":"¿Hay versión para Linux o Mac?","acceptedAnswer":{"@type":"Answer","text":"No hay instalador. En Linux se compila desde el código y pasa sus pruebas: los pasos están en Compilación. En Mac no se ha probado."}}]}]}</script>
 </head>
@@ -548,7 +548,7 @@
 </main>
 
 <footer class="pie">
-  <div class="pie-marca"><img src="imagenes/portada/logotipo-oscuro.svg" alt="YakuSheds" width="1000" height="260" loading="lazy"><p>Software de análisis y modelación hidrológica de cuencas. <i>Yaku</i> es «agua» en quechua.</p></div>
+  <div class="pie-marca"><img src="imagenes/portada/logotipo-oscuro.svg" alt="YakuSheds" width="1000" height="260" loading="lazy"><p>Software de análisis y modelación hidrológica de cuencas. <i>Yaku</i> es «agua» en quechua.</p><p class="visitas" id="visitas" hidden><b></b> <span>visitas</span> desde el 2 de enero de 2027</p></div>
   <nav aria-label="Documentación"><p>Documentación</p>
     <a href="manual/tutorial-antapucro.html">Tutorial del río Lurín</a>
     <a href="manual/manual-de-usuario.html">Manual de usuario</a>
@@ -575,10 +575,10 @@
   <div class="visor-pie"><button type="button" id="visor-antes">Anterior</button><p id="visor-pie"></p><button type="button" id="visor-sigue">Siguiente</button></div>
 </dialog>
 
-<script src="estilo/metodos.js?v=0.7.0-4" defer></script>
-<script src="estilo/portada.js?v=0.7.0-4" defer></script>
-<script src="estilo/secciones.js?v=0.7.0-4" defer></script>
-<script src="estilo/explorador.js?v=0.7.0-4" defer></script>
-<script src="estilo/graficas.js?v=0.7.0-4" defer></script>
+<script src="estilo/metodos.js?v=0.7.0-5" defer></script>
+<script src="estilo/portada.js?v=0.7.0-5" defer></script>
+<script src="estilo/secciones.js?v=0.7.0-5" defer></script>
+<script src="estilo/explorador.js?v=0.7.0-5" defer></script>
+<script src="estilo/graficas.js?v=0.7.0-5" defer></script>
 </body>
 </html>

@@ -250,6 +250,7 @@ La sirve GitHub Pages desde la carpeta `docs` de la rama `main`. Se enciende en 
 |---|---|
 | Textos, enlaces y orden de la portada | `docs/index.html`. Cada sección tiene su comentario o su `id` |
 | PayPal y los QR de Yape y Plin | Las primeras líneas de `docs/estilo/portada.js`. Lo que quede vacío no sale |
+| El contador de visitas | Las últimas líneas de `docs/estilo/portada.js`. El número lo guarda un servicio externo, Abacus |
 | Colores, tamaños y pantallas chicas | `docs/estilo/portada.css`, con una parte por sección. Las letras y los colores de los manuales, en `tipos.css` y `manual.css` |
 | Menú, avance lateral y entradas al bajar | `docs/estilo/portada.js` |
 | Módulos, etapas, resultados y visor de capturas | `docs/estilo/secciones.js` |

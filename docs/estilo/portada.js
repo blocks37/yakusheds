@@ -113,3 +113,16 @@ const SECCIONES = $$("#menu a").map(a => ({ id: a.hash.slice(1), nombre: a.lastC
   };
   if (!QUIETO) $$("[data-cuenta]").forEach(e => alVer(e, cuenta));
 }
+
+// ---------- Contador de visitas ----------
+// Lo lleva Abacus (abacus.jasoncameron.dev), gratuito y sin cuenta. Suma una vez por visita, no por recarga.
+// Solo cuenta en la página publicada. Si el servicio no responde, el contador no sale.
+if (location.hostname === "blocks37.github.io") (async () => {
+  let vista = false; try { vista = sessionStorage.getItem("visita") === "1"; } catch {}
+  try {
+    const r = await fetch(`https://abacus.jasoncameron.dev/${vista ? "get" : "hit"}/blocks37.github.io/yakusheds`, { referrerPolicy: "no-referrer" });
+    const { value } = await r.json(); if (!r.ok || !Number.isFinite(value)) return;
+    try { sessionStorage.setItem("visita", "1"); } catch {}
+    const v = $("#visitas"); $("b", v).textContent = value.toLocaleString("es-PE"); $("span", v).textContent = value === 1 ? "visita" : "visitas"; v.hidden = false;
+  } catch {}
+})();
